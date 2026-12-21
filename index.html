@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<title>Clocked Detective Agency</title>
+<title>Clocked Detective Agency — тестовая версия</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <meta name="claude:search" content="A retro 1950s-style logic puzzle game where you place suspects on a house floor plan so each row and column holds exactly one person, then name the murderer — the only one who shared a room with the victim. Includes lives, hints, a detective agency to renovate with earned stars, achievements, a weekly tournament, a shop and an avatar editor. Similar to sudoku, Murdoku and Cluedo-style deduction games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -617,6 +617,31 @@ body.calm #decor{display:none}
 .midl.v{top:-6px;bottom:-6px;left:50%;border-width:0 0 0 2px;transform:translateX(-1px)}
 .hop{font-style:normal;font-weight:800;color:var(--red)}
 .hintc span{line-height:1.35}
+.pfil{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+@media (max-width:360px){#hud .pill{padding:0 8px;font-size:15px;gap:4px}#hud .pill small{font-size:10px}.tools button{font-size:12px;gap:4px}.tools .tico.pp,.tools .tico.pn{width:20px;height:20px}.gsel button{font-size:13px;padding:0 6px}.gb{font-size:13px}}
+.gtop{display:flex;align-items:center;gap:8px}.gtop h2{flex:1}
+.gtime{font-variant-numeric:tabular-nums;background:var(--ink);color:#F5ECD7;border-radius:999px;padding:4px 10px;font-size:14px;white-space:nowrap}
+.wtime{margin:6px 0 2px;font-size:17px}.wtime small{opacity:.7}.wtime .rec{background:var(--mus);border:2px solid var(--ink);border-radius:999px;padding:1px 8px;font-size:13px;font-weight:800}
+.ctm{font-size:11px;opacity:.75;margin-right:6px;white-space:nowrap}
+.btimes{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 8px}
+.btimes span{display:flex;flex-direction:column;align-items:center;border:2px solid var(--ink);border-radius:12px;padding:3px 8px;background:var(--card);font-size:12px}
+.btimes i{font-style:normal;font-weight:800;font-size:10px;background:var(--cc,var(--ink));color:var(--cf,#fff);border-radius:6px;padding:0 5px}
+.tourov{position:fixed;inset:0;z-index:900}
+html.touring,html.touring body{overscroll-behavior:none}
+.tourhl{position:absolute;z-index:901;border-radius:16px;box-shadow:0 0 0 9999px rgba(20,16,12,.72);border:3px solid var(--mus);pointer-events:none;animation:tpulse 1.4s infinite}
+@keyframes tpulse{50%{border-color:#fff}}
+.tourbub{position:absolute;left:12px;right:12px;z-index:902;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.tourbub .tin{background:#FFF8E8;border:3px solid var(--ink);border-radius:18px;padding:12px 14px;font-size:15px;line-height:1.4}
+.tourbub .tin p{margin:0 0 10px}
+.trow{display:flex;align-items:center;gap:8px}.trow small{flex:1;opacity:.6;font-weight:700}.trow .btn{width:auto}
+.tarrow{position:absolute;width:32px;height:32px;animation:tbounce 1s infinite}
+.tourbub.below .tarrow{top:-30px}.tourbub.above .tarrow{bottom:-30px}
+.tarrow::before{content:'';position:absolute;left:4px;width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent}
+.tourbub.below .tarrow::before{bottom:2px;border-bottom:20px solid var(--mus)}
+.tourbub.above .tarrow::before{top:2px;border-top:20px solid var(--mus)}
+@keyframes tbounce{50%{transform:translateY(-6px)}}
+.tourbub.above .tarrow{animation-name:tbounce2}@keyframes tbounce2{50%{transform:translateY(6px)}}
+body.calm .tourhl,body.calm .tarrow{animation:none}
 </style>
 <script>
 /* ===== Engine: level generation, solver, clue text ===== */
@@ -1917,7 +1942,7 @@ const TX={
  ru:{home:'Главная',agency:'Агентство',friends:'Друзья',shop:'Магазин',profile:'Профиль',tag:'Расставь подозреваемых — найди преступника',case:'Дело',start:'Начать расследование',allCases:'Все дела',ch:'Глава',cases:'дела',
   agencyTile:'Ремонт агентства',tourn:'Турнир недели',place:'место',daily:'Награда дня',dailyGet:'Забрать',dailyDone:'Завтра будет ещё',ach:'Достижения',
   quick:'Быстрая игра',quickD:'Случайное дело или свои настройки',quickIntro:'Дело вне сюжета: каждый раз новое. Даёт монеты, но не звёзды.',qRand:'Случайное дело',qOwn:'Свои настройки',qDiff:'Сложность',qSize:'Поле и персонажи',qPeople:'персонажей',qRooms:'Комнаты',qCrime:'Преступление',qAny:'Любое',qGo:'Начать',
-  suspects:'Подозреваемые',rulesT:'Правила',r1:'В каждом ряду и каждом столбце — ровно один человек.',r2:'На мебель-препятствия (растения, шкафы, техника) вставать нельзя. На стулья, кровати, диваны, в ванну и на клумбу — можно.',r3:'«Рядом с предметом» — по вертикали или горизонтали и только в той же комнате. «Строго к северу от предмета» — в том же столбце, выше него.',
+  suspects:'Подозреваемые',rulesT:'Правила',r1:'В каждом ряду и каждом столбце — ровно один человек.',r2:'На мебель-препятствия (растения, клумбы, деревья, статуи, шкафы, техника) вставать нельзя. На стулья, кресла, кровати, диваны, ковры, скамейки и в ванну — можно. Список есть под полем.',r3:'«Рядом с предметом» — по вертикали или горизонтали и только в той же комнате. «Строго к северу от предмета» — в том же столбце, выше него.',
   mPlace:'Поставить',mX:'Крестик',mPen:'Заметка',undo:'Назад',hint:'Подсказка',free:'бесплатно',restart:'Заново',reveal:'Раскрыть дело',placeAll:'Расставь всех',
   vList:'Список',vBoard:'Доска',win:'Дело раскрыто!',next:'Следующее дело',again:'Ещё одно дело',toAgency:'В агентство',wrongT:'Дело не сходится',wrongD:'Кто-то стоит не на своём месте. Перепроверь улики.',cont:'Продолжить расследование',restartL:'Начать заново',
   deadWrong:'Смертельная ошибка: сгорели все жизни.',passSaved:'Пропуск активен — жизни не сгорают. Продолжай расследование!',deadT:'Смертельно ☠️',deadD:'Это дело для хардкорных детективов. Если раскрыть его с ошибкой, сгорят <b>все жизни сразу</b>, а не одна.',deadOk:'Я готов(а) рискнуть',
@@ -1934,7 +1959,7 @@ const TX={
   name:'Имя детектива',random:'Случайный',solved:'дел',perfect:'на 3★',starsT:'звёзд',hints:'подсказок',
   gBase:'Основа',gFace:'Лицо',gHair:'Волосы',gAcc:'Аксессуары',gCloth:'Одежда',gBg:'Фон',gPacks:'Наборы',
   gender:'Пол',female:'Женский',male:'Мужской',skin:'Кожа',eyes:'Глаза',lash:'Ресницы',brows:'Брови',mouth:'Рот',lipc:'Цвет губ',face:'Детали',hair:'Причёска',hcol:'Цвет волос',beard:'Борода',mus:'Усы',hat:'Головной убор',glasses:'Очки',jewel:'Украшения',outfit:'Фасон',top:'Цвет одежды',bg:'Фон',premium:'набор',
-  settings:'Настройки',lang:'Язык',sound:'Звук',autoX:'Авто-крестики',theme:'Тема',howto:'Как играть',reset:'Сбросить прогресс',resetQ:'Удалить весь прогресс?',yes:'Да, сбросить',version:'Тестовая версия 0.3',claim:'Забрать',ok:'Понятно',
+  settings:'Настройки',lang:'Язык',sound:'Звук',autoX:'Авто-крестики',theme:'Тема',howto:'Как играть',reset:'Сбросить прогресс',resetQ:'Удалить весь прогресс?',yes:'Да, сбросить',version:'Тестовая версия 0.5',claim:'Забрать',ok:'Понятно',
   locked:'Закрыто',lifeAd:'+1 жизнь',north:'Север',south:'Юг',west:'Запад',east:'Восток',
   chs:['Особняк Блэквуд','Отель «Ривьера»','Ночной экспресс'],chTag:['туманная Англия, 1952','Лазурный берег, 1958','через Альпы, 1961'],unlockAfter:'Откроется после дела №',
   dailyHow:'Заходи каждый день — награда растёт. Пропустишь день — серия начнётся заново с первого дня.',dailyToday:'Сегодня',dayN:'День',dailyCome:'Награда получена — приходи завтра!',
@@ -1942,7 +1967,7 @@ const TX={
  en:{home:'Home',agency:'Agency',friends:'Friends',shop:'Shop',profile:'Profile',tag:'Place the suspects — find the culprit',case:'Case',start:'Start investigating',allCases:'All cases',ch:'Chapter',cases:'cases',
   agencyTile:'Agency makeover',tourn:'Weekly tournament',place:'place',daily:'Daily reward',dailyGet:'Claim',dailyDone:'More tomorrow',ach:'Achievements',
   quick:'Quick play',quickD:'A random case or your own settings',quickIntro:'A case outside the story, new every time. Gives coins, not stars.',qRand:'Random case',qOwn:'Your settings',qDiff:'Difficulty',qSize:'Board and people',qPeople:'people',qRooms:'Rooms',qCrime:'Crime',qAny:'Any',qGo:'Start',
-  suspects:'Suspects',rulesT:'Rules',r1:'Each row and each column holds exactly one person.',r2:'Nobody can stand on obstacles (plants, cupboards, appliances). Chairs, beds, sofas, the bathtub and flowerbeds are fine.',r3:'"Next to an object" means up, down, left or right, and only in the same room. "Due north of an object" means the same column, above it.',
+  suspects:'Suspects',rulesT:'Rules',r1:'Each row and each column holds exactly one person.',r2:'Nobody can stand on obstacles (plants, flowerbeds, trees, statues, cupboards, appliances). Chairs, armchairs, beds, sofas, rugs, benches and the bathtub are fine. The list is under the board.',r3:'"Next to an object" means up, down, left or right, and only in the same room. "Due north of an object" means the same column, above it.',
   mPlace:'Place',mX:'Cross',mPen:'Note',undo:'Undo',hint:'Hint',free:'free',restart:'Restart',reveal:'Solve the case',placeAll:'Place everyone',
   vList:'List',vBoard:'Board',win:'Case closed!',next:'Next case',again:'Another case',toAgency:'To the agency',wrongT:'Something doesn\'t add up',wrongD:'Someone is in the wrong place. Check the clues again.',cont:'Keep investigating',restartL:'Start over',
   deadWrong:'Deadly mistake: all lives are gone.',passSaved:'Your pass is active — no lives lost. Keep investigating!',deadT:'Deadly ☠️',deadD:'This case is for hardcore detectives. Solve it with a mistake and you lose <b>all your lives at once</b>, not just one.',deadOk:'I\'ll take the risk',
@@ -1959,7 +1984,7 @@ const TX={
   name:'Detective name',random:'Random',solved:'cases',perfect:'3★',starsT:'stars',hints:'hints',
   gBase:'Basics',gFace:'Face',gHair:'Hair',gAcc:'Accessories',gCloth:'Clothes',gBg:'Backdrop',gPacks:'Packs',
   gender:'Gender',female:'Female',male:'Male',skin:'Skin',eyes:'Eyes',lash:'Lashes',brows:'Brows',mouth:'Mouth',lipc:'Lip colour',face:'Details',hair:'Hairstyle',hcol:'Hair colour',beard:'Beard',mus:'Moustache',hat:'Headwear',glasses:'Glasses',jewel:'Jewellery',outfit:'Cut',top:'Outfit colour',bg:'Backdrop',premium:'pack',
-  settings:'Settings',lang:'Language',sound:'Sound',autoX:'Auto crosses',theme:'Theme',howto:'How to play',reset:'Reset progress',resetQ:'Delete all progress?',yes:'Yes, reset',version:'Test build 0.3',claim:'Claim',ok:'Got it',
+  settings:'Settings',lang:'Language',sound:'Sound',autoX:'Auto crosses',theme:'Theme',howto:'How to play',reset:'Reset progress',resetQ:'Delete all progress?',yes:'Yes, reset',version:'Test build 0.5',claim:'Claim',ok:'Got it',
   locked:'Locked',lifeAd:'+1 life',north:'North',south:'South',west:'West',east:'East',
   chs:['Blackwood Manor','Hotel Riviera','The Night Express'],chTag:['foggy England, 1952','French Riviera, 1958','across the Alps, 1961'],unlockAfter:'Unlocks after case #',
   dailyHow:'Come back every day — the reward grows. Miss a day and the streak starts over from day 1.',dailyToday:'Today',dayN:'Day',dailyCome:'Claimed — come back tomorrow!',
@@ -2181,7 +2206,7 @@ function cartItems(){const a=[];if(prevTheme!==null&&!S.themes[prevTheme])a.push
 const cartTotal=()=>cartItems().reduce((s,x)=>s+eurN(x.p),0);
 function pbar(){let b=$('pbar');const it=cartItems();if(!it.length){if(b)b.remove();return}if(!b){b=document.createElement('div');b.id='pbar';document.body.appendChild(b)}
  b.innerHTML=`<span><small>${prevPack&&it.length===1?t('trying'):t('previewT')}</small><b>${it.map(x=>x.n).join(' + ')}</b></span><button class="btn sm y" data-a="${it.length>1?'buyall':'buy'}" data-id="${it[0].id}">${it.length>1?t('buy')+' · '+eur(cartTotal()):t('buy')+' · '+it[0].p}</button><button class="btn sm w" data-a="tprevx" aria-label="${t('close')}">✕</button>`}
-function go(s,o){if(s!=='shop'){if(prevTheme!==null||prevLux){prevTheme=null;prevLux=false;prevLuxAll=false;prevDec=null}}if(s!=='profile'&&s!=='shop')prevPack=null;screen=s;sub=o||{};render();window.scrollTo(0,0);if(sub.a)setTimeout(()=>{const e=$(sub.a);if(e)e.scrollIntoView({block:'start'})},30)}
+function go(s,o){if(screen==='game'&&s!=='game'&&G&&G.t0){G.el=elapsed();G.t0=null;if(S.cur)S.cur.el=G.el}if(s!=='shop'){if(prevTheme!==null||prevLux){prevTheme=null;prevLux=false;prevLuxAll=false;prevDec=null}}if(s!=='profile'&&s!=='shop')prevPack=null;screen=s;sub=o||{};render();window.scrollTo(0,0);if(sub.a)setTimeout(()=>{const e=$(sub.a);if(e)e.scrollIntoView({block:'start'})},30)}
 function toast(msg,ms){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),ms||2000)}
 function modal(html,cls){closeModal();const o=document.createElement('div');o.className='ov';o.id='ov';o.innerHTML=`<div class="mo ${cls||''}">${html}</div>`;document.body.appendChild(o)}
 function closeModal(){const o=$('ov');if(o)o.remove()}
@@ -2221,7 +2246,7 @@ SCR.map=()=>{
    h+=`<div class="dgrp"><div class="dgh">${dbadge(d)}<span>${t('case')} ${i}${j>i?'–'+j:''} · ${cSize(i)}×${cSize(i)}${cSize(j)!==cSize(i)?'–'+cSize(j)+'×'+cSize(j):''}</span></div><div class="clist">`;
    for(let k=i;k<=j;k++){
     const b=S.best[k],cur=k===S.level,lock=k>S.level;
-    h+=`<button class="crow ${b?'done':cur?'cur':lock?'lock':''}" style="--dc:${DIFFS[d].c}" ${lock?'disabled':`data-a="open" data-l="${k}"`}><span class="node">${k}</span><span class="ctt">${lock?'? ? ?':'«'+stT(k)+'»'}${k%9===0?`<small>${t('actFinal')}</small>`:''}</span>${b?`<span class="st">${[1,2,3].map(z=>IC.star.replace('<svg',`<svg style="opacity:${z<=b?1:.25}"`)).join('')}</span>`:''}</button>`;
+    h+=`<button class="crow ${b?'done':cur?'cur':lock?'lock':''}" style="--dc:${DIFFS[d].c}" ${lock?'disabled':`data-a="open" data-l="${k}"`}><span class="node">${k}</span><span class="ctt">${lock?'? ? ?':'«'+stT(k)+'»'}${k%9===0?`<small>${t('actFinal')}</small>`:''}</span>${b&&S.times&&S.times.camp[k]?`<span class="ctm">⏱ ${fmtT(S.times.camp[k])}</span>`:''}${b?`<span class="st">${[1,2,3].map(z=>IC.star.replace('<svg',`<svg style="opacity:${z<=b?1:.25}"`)).join('')}</span>`:''}</button>`;
    }
    h+='</div></div>';i=j+1;
   }
@@ -2285,7 +2310,7 @@ SCR.quick=()=>{
 };
 SCR.game=()=>{
  const pz=G.pz,n=pz.n,all=G.place.every(c=>c>=0),C=CRIME[pz.crime];
- return `<div class="gtop"><h2>${G.daily?t('dcase'):G.quick?t('quickCase'):t('case')+' №'+G.l}</h2>${dbadge(pz.diff)}</div>
+ return `<div class="gtop"><h2>${G.daily?t('dcase'):G.quick?t('quickCase'):t('case')+' №'+G.l}</h2><span class="gtime" aria-label="timer">⏱ <b id="gtime">${fmtT(elapsed())}</b></span>${dbadge(pz.diff)}</div>
  <div class="ruleline">${cbadge(pz.crime)} ${t('r1')} <b>${L(C.rule)}</b></div>${pz.liar?`<div class="liarln"><b>💬 ${t('liarT')}.</b> ${t('liarRule')}</div>`:''}
  <div class="bwrap"><span class="cmp n">${t('north')}</span><span class="cmp s">${t('south')}</span><span class="cmp w">${t('west')}</span><span class="cmp e">${t('east')}</span>
  <div class="bframe"><span></span><div class="cn" style="grid-template-columns:repeat(${n},1fr)">${[...Array(n)].map((_,i)=>`<i>${i+1}</i>`).join('')}</div><div class="rn" style="grid-template-rows:repeat(${n},1fr)">${[...Array(n)].map((_,i)=>`<i>${i+1}</i>`).join('')}</div><div class="board" id="board" style="grid-template-columns:repeat(${n},1fr)"></div></div></div>
@@ -2356,7 +2381,9 @@ function drawBoard(){
  if(n%2===0&&pz.clues.some(c=>c.t==='half'||c.t==='quarter'))h+='<i class="midl h"></i><i class="midl v"></i>';
  el.innerHTML=h;
 }
-function saveCur(){S.cur={daily:G.daily,quick:G.quick,cfg:G.cfg,l:G.l,place:G.place,xs:G.xs,pen:G.pen,hints:G.hints,wrongs:G.wrongs,struck:G.struck};save()}
+const elapsed=()=>G?Math.floor((G.el||0)+(G.t0?(Date.now()-G.t0)/1000:0)):0;
+const fmtT=sec=>{sec=Math.max(0,sec|0);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),x=sec%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+function saveCur(){S.cur={el:elapsed(),daily:G.daily,quick:G.quick,cfg:G.cfg,l:G.l,place:G.place,xs:G.xs,pen:G.pen,hints:G.hints,wrongs:G.wrongs,struck:G.struck};save()}
 function refreshGame(){drawBoard();$('tray').innerHTML=tray();const tl=$('tools');if(tl)tl.innerHTML=toolsHTML();const pz=G.pz,all=G.place.every(c=>c>=0),b=document.querySelector('.reveal');b.disabled=!all;b.textContent=all?t('reveal'):t('placeAll')+' · '+G.place.filter(c=>c>=0).length+'/'+pz.n;saveCur()}
 function refreshClues(){$('clues').innerHTML=cluesHTML();requestAnimationFrame(drawStrings);saveCur()}
 
@@ -2516,7 +2543,8 @@ function optFace(tab,o,prev){
  return avatar(prev(tab,o.v),{crop:['outfit','pat','neck'].includes(tab)?'body':crop});
 }
 const packWorn=id=>{const st=PACKS[id].set;return Object.keys(st).every(k=>String(S.av[k]??'')===String(st[k]??''))};
-function packsStrip(){return `<div class="pstrip">${Object.keys(PACKS).map(id=>{const pk=PACKS[id],own=S.owned[id],worn=own&&packWorn(id);return `<div class="pcard ${prevPack===id||worn?'on':''} ${worn?'worn':''}">${avatar(withPack(S.av,id),{bg:1})}<b>${L(pk)}</b>${own?(worn?`<span class="wornb">✓ ${t('worn')}</span>`:`<button class="btn sm y" data-a="wear" data-id="${id}">${t('wear')}</button>`):`<button class="btn sm w" data-a="tryon" data-id="${id}">${prevPack===id?t('trying'):t('tryOn')}</button><button class="btn sm y" data-a="buy" data-id="${id}">${t('buy')} · ${pk.p}</button>`}</div>`}).join('')}</div>`}
+function packsStrip(){const f=S.pf||'all',ids=Object.keys(PACKS).filter(id=>f==='all'||(f==='own'?S.owned[id]:!S.owned[id])),cnt=Object.keys(PACKS).filter(id=>S.owned[id]).length;
+ return `<div class="pfil">${[['all',(S.lang==='ru'?'Все':'All')+' · '+Object.keys(PACKS).length],['own',(S.lang==='ru'?'Куплено':'Owned')+' · '+cnt],['buy',(S.lang==='ru'?'Не куплено':'Not owned')+' · '+(Object.keys(PACKS).length-cnt)]].map(([k,l])=>`<button class="chip ${f===k?'on':''}" data-a="pfil" data-v="${k}">${l}</button>`).join('')}</div>`+(ids.length?`<div class="pstrip">${ids.map(id=>{const pk=PACKS[id],own=S.owned[id],worn=own&&packWorn(id);return `<div class="pcard ${prevPack===id||worn?'on':''} ${worn?'worn':''}">${avatar(withPack(S.av,id),{bg:1})}<b>${L(pk)}</b>${own?(worn?`<span class="wornb">✓ ${t('worn')}</span>`:`<button class="btn sm y" data-a="wear" data-id="${id}">${t('wear')}</button>`):`<button class="btn sm w" data-a="tryon" data-id="${id}">${prevPack===id?t('trying'):t('tryOn')}</button><button class="btn sm y" data-a="buy" data-id="${id}">${t('buy')} · ${pk.p}</button>`}</div>`}).join('')}</div>`:`<p class="mut" style="margin:4px 0 12px">${S.lang==='ru'?'Пока ни одного купленного набора — загляни во «Все».':'No packs yet — check “All”.'}</p>`)}
 SCR.profile=()=>{
  const m=S.av.g==='m';
  const gid=sub.g||'base',grp=GROUPS.find(x=>x[0]===gid)||GROUPS[0];
@@ -2535,7 +2563,7 @@ SCR.profile=()=>{
   <div class="avbtns"><button class="btn sm w" data-a="avundo" ${avHist.length?'':'disabled'}>${IC.undo} ${t('undo')}</button><button class="btn sm y" data-a="rand">${IC.dice} ${t('random')}</button><button class="btn sm w" data-a="lsave" ${prevPack&&!S.owned[prevPack]?'disabled':''}>${t('saveLook')}</button></div>
   ${S.looks.length?`<div class="looks">${S.looks.map((lk,i)=>`<div class="look"><button data-a="lload" data-i="${i}" aria-label="${t('look')} ${i+1}">${avatar(lk,{bg:1})}</button><button class="lx" data-a="ldel" data-i="${i}" aria-label="${t('close')}">×</button></div>`).join('')}</div>`:''}
   <label class="mut" for="nm" style="display:block;margin:12px 0 4px">${t('name')}</label><input class="inp" id="nm" maxlength="16" value="${esc(S.name)}" placeholder="${S.lang==='ru'?'Детектив':'Detective'}">
-  <div class="stt">${t('statsT')}</div><div class="stat"><div><b>${S.stats.solved}</b><span>${t('solved')}</span></div><div><b>${S.stats.perfect}</b><span>${t('perfect')}</span></div><div><b>${Object.values(S.best).reduce((a,b)=>a+b,0)}</b><span>${t('starsT')}</span></div><div><b>${S.stats.hints}</b><span>${t('hints')}</span></div></div></div>
+  <div class="stt">${t('statsT')}</div>${S.times&&S.times.n?`<div class="mut" style="font-size:12px;margin:-2px 0 4px">${S.lang==='ru'?'Лучшее время по сложности':'Best time by difficulty'}</div><div class="btimes">${DIFFS.map((d,i)=>S.times.diff[i]?`<span style="--cc:${d.c};--cf:${d.fg}"><i>${dname(i)}</i><b>⏱ ${fmtT(S.times.diff[i])}</b></span>`:'').join('')}<span><i>${S.lang==='ru'?'Среднее':'Average'}</i><b>⏱ ${fmtT(S.times.total/S.times.n)}</b></span></div>`:''}<div class="stat"><div><b>${S.stats.solved}</b><span>${t('solved')}</span></div><div><b>${S.stats.perfect}</b><span>${t('perfect')}</span></div><div><b>${Object.values(S.best).reduce((a,b)=>a+b,0)}</b><span>${t('starsT')}</span></div><div><b>${S.stats.hints}</b><span>${t('hints')}</span></div></div></div>
  <div class="sec" style="margin-top:4px">${t('packs')}</div><p class="mut" style="margin:-4px 0 8px;font-size:13px">€ ${t('packsLeg')} ${CO}</p>${packsStrip()}
  <div class="sec">${t('look')}</div>
  <div class="gwrap">${GROUPS.filter(x=>x[0]!=='packs').map(([id,l])=>`<button class="gb ${gid===id?'on':''}" data-a="go" data-s="profile" data-g="${id}">${t(l)}</button>`).join('')}</div>
@@ -2559,7 +2587,8 @@ SCR.settings=()=>`<h1 style="margin:4px 0 12px">${t('settings')}</h1><div class=
  <div class="set"><b>${t('autoX')}</b><button class="tg ${S.set.autoX?'on':''}" data-a="tog" data-k="autoX" aria-label="${t('autoX')}"></button></div>
  <div class="set"><b>${t('theme')}</b><span class="chips" style="justify-content:flex-end;margin:0">${THEMES.map((th,i)=>S.themes[i]?`<button class="chip ${S.theme===i?'on':''}" data-a="theme" data-v="${i}">${L(th)}</button>`:'').join('')}<button class="chip" data-a="go" data-s="shop">+</button></span></div>
  <div class="set"><b>${t('decorT')}</b><button class="btn sm w" data-a="go" data-s="shop">${t('shop')} ›</button></div>
- <div class="set"><b>${t('howto')}</b><button class="btn sm w" data-a="howto">?</button></div></div>
+ <div class="set"><b>${t('howto')}</b><button class="btn sm w" data-a="howto">?</button></div>
+ <div class="set"><b>${S.lang==='ru'?'Обучение заново':'Replay tutorial'}</b><button class="btn sm w" data-a="tourreset">▶</button></div></div>
  <div class="sec">${t('a11y')}</div><div class="card">${['big','cb','calm'].map(k=>`<div class="set"><b>${t(k)}</b><button class="tg ${S.set[k]?'on':''}" data-a="tog" data-k="${k}" role="switch" aria-checked="${!!S.set[k]}" aria-label="${t(k)}"></button></div>`).join('')}</div>
  <div class="sec">${t('saveT')}</div><div class="card"><p class="mut" style="margin:0 0 10px">${t('saveD')}</p><p class="okbox" style="margin:0 0 10px">${t('fair')}</p><div class="row"><button class="btn sm w" data-a="savecopy">${t('saveCopy')}</button><button class="btn sm w" data-a="saveload">${t('saveLoad')}</button></div></div>
  <button class="btn w" data-a="reset">${t('reset')}</button><p class="demo">${t('version')}</p>`;
@@ -2573,10 +2602,11 @@ function startGame(o,saved){prevTheme=null;prevLux=false;prevLuxAll=false;prevDe
  if(!saved&&!canPlay())return noLives();
  const pz=o.quick?quickPz(o.cfg):level(o.l);
  G={daily:o.cfg&&o.cfg.daily||null,quick:!!o.quick,cfg:o.quick?o.cfg:campaignCfg(o.l),l:o.l,pz,place:new Array(pz.n).fill(-1),xs:[],pen:{},hist:[],sel:0,mode:'place',hints:0,wrongs:0,struck:[]};
+ G.el=saved&&saved.el||0;G.t0=Date.now();
  if(saved)Object.assign(G,{place:saved.place.slice(),xs:saved.xs.slice(),pen:JSON.parse(JSON.stringify(saved.pen)),hints:saved.hints,wrongs:saved.wrongs,struck:saved.struck.slice()});
  G.sel=G.place.findIndex(c=>c<0);
  go('game');saveCur();
- if(!S.seenTut){S.seenTut=true;save();howto()}
+ if(!(S.tour&&S.tour.game)){S.seenTut=true;save();G.t0=null;setTimeout(()=>startTour('game',()=>{if(G&&!G.t0)G.t0=Date.now()}),400)}
 }
 function playFromIntro(){
  const o=sub.quick?{quick:true,cfg:sub.cfg}:{l:sub.l};
@@ -2685,6 +2715,10 @@ function reveal(){
 function win(){
  const pz=G.pz,l=G.l,q=G.quick;
  const st=Math.max(1,3-(G.hints?1:0)-(G.wrongs?1:0));const q0=q;
+ const sec=elapsed();G.t0=null;G.el=sec;S.times=S.times||{camp:{},diff:{},daily:{}};
+ const bucket=G.daily?['daily',G.daily]:q?['diff',pz.diff+'_'+pz.n]:['camp',l];const prevT=S.times[bucket[0]][bucket[1]];
+ const newRec=!prevT||sec<prevT;if(newRec)S.times[bucket[0]][bucket[1]]=sec;
+ const dk=String(pz.diff);if(!S.times.diff[dk]||sec<S.times.diff[dk])S.times.diff[dk]=sec;S.times.total=(S.times.total||0)+sec;S.times.n=(S.times.n||0)+1;
  let coins,prev=0;
  let dres=0;
  if(G.daily){coins=30+pz.diff*10;dres=dComplete(G.daily);S.dc.done[G.daily]=st;if(S.dc.streak%7===0)coins+=100}
@@ -2707,6 +2741,7 @@ function win(){
  const nt=nextTask();
  modal(`<h2>${t('win')}</h2><div class="culprit">${pav(pz,m)}<span class="stamp">${L(CRIME[pz.crime].cul)}</span></div><p>${txt}</p>
  ${q?'':`<div class="stars">${[1,2,3].map(k=>IC.star.replace('<svg',`<svg class="${k<=st?'':'off'}"`)).join('')}</div>`}
+ <div class="wtime">⏱ <b>${fmtT(sec)}</b>${newRec&&prevT?` <span class="rec">${S.lang==='ru'?'Новый рекорд!':'New record!'}</span>`:prevT?` <small>${S.lang==='ru'?'рекорд':'best'} ${fmtT(prevT)}</small>`:''}</div>
  <div class="rew"><span class="pill">${IC.coin}+${coins}</span>${!q&&st>prev?`<span class="pill">${IC.star}+${st-prev}</span>`:''}</div>
  <button class="btn k" data-a="explain">${IC.bulb} ${t('expl')}</button>
  ${G.daily?`<button class="btn" data-a="mgo" data-s="dcase">${t('dcase')}</button>`:q?`<button class="btn" data-a="qagain">${t('again')}</button>`:l<LEVELS?`<button class="btn" data-a="nextcase" data-l="${l+1}">${t('next')}</button>`:''}
@@ -2766,7 +2801,7 @@ SCR.dcase=()=>{
 function info(k){
  if(k==='lives'){
   const st=unlimited()?`∞ · ${mmss(S.passUntil-Date.now())}`:S.lives>=MAXL?t('livesFull'):`${t('nextLife')} <b id="nlt">${mmss(nextLifeIn())}</b>`;
-  modal(`<div class="bigic">${IC.heart}</div><h2>${t('livesT')}: ${unlimited()?'∞':S.lives}/${MAXL}</h2><p>${t('livesD')}</p><p><b>${st}</b></p>${S.lives<MAXL&&!unlimited()?`<button class="btn t" data-a="ad">${t('watchAd')} · ${t('lifeAd')}</button>`:''}<button class="btn y" data-a="mgo" data-s="shop" data-anchor="passes">${t('buyPass')}</button><button class="btn w" data-a="mclose">${t('ok')}</button>`);
+  modal(`<div class="bigic">${IC.heart}</div><h2>${t('livesT')}: ${unlimited()?'∞':S.lives>MAXL?MAXL+' + '+(S.lives-MAXL):S.lives+'/'+MAXL}</h2>${!unlimited()&&S.lives>MAXL?`<p class="mut" style="margin:-6px 0 6px">${S.lang==='ru'?'бонусные жизни сверх запаса':'bonus lives on top'}</p>`:''}<p>${t('livesD')}</p><p><b>${st}</b></p>${S.lives<MAXL&&!unlimited()?`<button class="btn t" data-a="ad">${t('watchAd')} · ${t('lifeAd')}</button>`:''}<button class="btn y" data-a="mgo" data-s="shop" data-anchor="passes">${t('buyPass')}</button><button class="btn w" data-a="mclose">${t('ok')}</button>`);
  }else if(k==='coins'){
   modal(`<div class="bigic">${IC.coin}</div><h2>${t('coinsT')}: ${S.coins}</h2><p>${t('coinsD')}</p><button class="btn y" data-a="mgo" data-s="shop">${t('toShop')}</button><button class="btn w" data-a="mclose">${t('ok')}</button>`);
  }else{
@@ -2823,6 +2858,9 @@ const A={
  hintok:()=>{G.hint=null;G.hl=null;$('hintbox').innerHTML='';drawBoard()},
  restart:()=>{closeModal();S.cur=null;startGame(G.quick?{quick:true,cfg:G.cfg}:{l:G.l},{place:new Array(G.pz.n).fill(-1),xs:[],pen:{},hints:G.hints,wrongs:G.wrongs,struck:[]})},
  reveal:reveal,
+ tournext:()=>{TOUR.i++;tourStep()},
+ tourskip:()=>tourEnd(),
+ tourreset:()=>{S.tour={};save();go('home');setTimeout(()=>startTour('home'),400)},
  cfok:d=>{const c=JSON.parse(d.c);if(c.k==='av'){const k=c.ak,o=AVO[k].find(x=>String(x.v)===String(c.av));if(S.coins<o.p){toast(t('coinsNot'));return}S.coins-=o.p;S.owned['i_'+o.v+k]=1;closeModal();toast(t('bought'));A.avset({k,v:c.av})}else if(c.k==='task')A.task({id:c.id,ok:1});else if(c.k==='dfreeze')A.dfreeze({ok:1})},
  homenew:()=>{const l=+S.cur.l;S.cur=null;save();go('intro',{l})},
  homecont:()=>{const c=S.cur;if(c.daily)return A.dplay();if(c.quick)return startGame({quick:true,cfg:c.cfg},c);openCase(c.l)},
@@ -2835,7 +2873,7 @@ const A={
  saveload:()=>modal(`<h2>${t('saveLoad')}</h2><textarea class="svc" id="svc"></textarea><button class="btn" data-a="saveloadok">${t('saveLoad')}</button><button class="btn w" data-a="mclose">${t('cancel')}</button>`),
  saveloadok:()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob($('svc').value.trim()))));if(!d||!d.ver)throw 0;load({S:d});closeModal();toast(t('saveOk'));go('home')}catch(e){toast(t('saveBad'))}},
  mclose:()=>closeModal(),
- mgo:d=>{closeModal();maybeAd(()=>go(d.s,d.anchor?{a:d.anchor}:{}))},
+ mgo:d=>{closeModal();const f=()=>go(d.s,d.anchor?{a:d.anchor}:{});if(d.s==='shop'||d.anchor)f();else maybeAd(f)},
  anchor:d=>{const e=$(d.v);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},
  nextcase:d=>{closeModal();maybeAd(()=>openCase(+d.l))},
  qagain:()=>{closeModal();maybeAd(()=>newQuick(Object.assign({},G.cfg,{seed:Math.floor(Math.random()*1e9)})))},
@@ -2885,6 +2923,7 @@ const A={
   hud();const y=window.scrollY;render();window.scrollTo(0,y)},
  rand:()=>{pushAv();S.av=randomAv(S.av.g);tune([600,800]);render()},
  avundo:()=>{if(avHist.length){S.av=avHist.pop();render()}},
+ pfil:d=>{S.pf=d.v;const y=window.scrollY;render();window.scrollTo(0,y)},
  lsave:()=>{if(prevPack&&!S.owned[prevPack])return;S.looks.unshift(JSON.parse(JSON.stringify(S.av)));S.looks=S.looks.slice(0,8);toast(t('lookSaved'));render()},
  lload:d=>{pushAv();S.av=JSON.parse(JSON.stringify(S.looks[+d.i]));render()},
  ldel:d=>{S.looks.splice(+d.i,1);render()},
@@ -2902,7 +2941,7 @@ document.addEventListener('click',e=>{if(e.target.id==='ov'&&!$('adc'))closeModa
 document.addEventListener('input',e=>{if(e.target.id==='nm'){S.name=e.target.value.slice(0,16);save()}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='agn')A.renameok()});
 window.addEventListener('resize',()=>requestAnimationFrame(()=>{drawStrings();drawSeasonStrings()}));
-setInterval(()=>{hud();const n=$('nlt');if(n)n.textContent=mmss(nextLifeIn())},1000);
+setInterval(()=>{const gt=$('gtime');if(gt&&G)gt.textContent=fmtT(elapsed());hud();const n=$('nlt');if(n)n.textContent=mmss(nextLifeIn())},1000);
 
 
 /* ================= Telegram Mini App ================= */
@@ -2945,8 +2984,72 @@ if(inTG){
     if(!S.name&&u.first_name)S.name=String(u.first_name).slice(0,16);save();document.documentElement.lang=S.lang;render()}})};
 }
 
+
+/* ================= onboarding tour ================= */
+const TOURS={
+ home:[
+  ['.hero .casebtn',{ru:'Это твоё первое дело. Нажми сюда, чтобы начать расследование по сюжету.',en:'This is your first case. Tap here to start the story investigation.'}],
+  ['#hud .pill:nth-of-type(1)',{ru:'Жизни. Одна сгорает, только если раскрыть дело с ошибкой. Восстанавливаются сами.',en:'Lives. You only lose one when you solve a case with a mistake. They refill on their own.'}],
+  ['#hud .pill:nth-of-type(2)',{ru:'Монеты — за раскрытые дела. На них можно купить подсказки и вещи для детектива.',en:'Coins — for solved cases. Spend them on hints and items for your detective.'}],
+  ['#hud .pill:nth-of-type(3)',{ru:'Звёзды — оценка дела. На них ты обставляешь своё агентство.',en:'Stars rate each case. You use them to furnish your agency.'}],
+  ['.dtile',{ru:'Дело дня — новое каждый день. Решай подряд и собирай серию.',en:'Case of the day — a new one every day. Solve them in a row to build a streak.'}],
+  ['.qtile',{ru:'Быстрая игра — случайное дело вне сюжета. Можно выбрать сложность и размер.',en:'Quick play — a random case outside the story. Pick difficulty and size.'}],
+  ['#nav [data-s=agency]',{ru:'Агентство: трать звёзды на мебель и обставляй офис.',en:'Agency: spend stars on furniture and decorate your office.'}],
+  ['#nav [data-s=profile]',{ru:'Профиль: здесь твой детектив — одевай его и меняй внешность.',en:'Profile: your detective — dress them up and change their look.'}]
+ ],
+ game:[
+  ['.ruleline',{ru:'Главное правило: в каждом ряду и каждом столбце стоит ровно один человек.',en:'The main rule: exactly one person in every row and every column.'}],
+  ['.bwrap',{ru:'Это план дома. Цветом и подписью отмечены комнаты. На растения, шкафы и другие препятствия вставать нельзя.',en:'This is the floor plan. Colours and labels mark rooms. Nobody can stand on plants, cupboards and other obstacles.'}],
+  ['#tray',{ru:'Это подозреваемые и жертва. Нажми на персонажа, чтобы выбрать его.',en:'These are the suspects and the victim. Tap someone to select them.'}],
+  ['#tools',{ru:'«Поставить» — нажми на клетку, и выбранный персонаж встанет туда. «Крестик» отмечает клетки, где точно никого нет. «Заметка» — маленькие пометки «может быть здесь».',en:'"Place" — tap a cell to put the selected person there. "Cross" marks cells where nobody can be. "Note" adds small "maybe here" marks.'}],
+  ['#clues',{ru:'Улики. Каждая говорит, где был персонаж. Прочитай их и найди клетку, где сходятся все. «Рядом с предметом» — соседняя клетка сверху, снизу, слева или справа, и обязательно в той же комнате. Нажми на улику, чтобы зачеркнуть её.',en:'Clues. Each one says where someone was. Find the cell where they all fit. "Next to an object" means the cell above, below, left or right of it, and always in the same room. Tap a clue to cross it out.'}],
+  ['[data-a=hint]',{ru:'Застряла? Подсказка: первые три в деле бесплатные. Нажми несколько раз — она объяснит всё подробнее.',en:'Stuck? Hints: the first three per case are free. Tap again for more detail.'}],
+  ['.reveal',{ru:'Когда все на местах — раскрывай дело. Преступник тот, кто оказался в одной комнате с жертвой.',en:'Once everyone is placed — solve the case. The culprit is whoever shared a room with the victim.'}]
+ ]
+};
+let TOUR=null;
+addEventListener('resize',()=>{if(TOUR&&TOUR.place)TOUR.place()});
+document.addEventListener('touchmove',e=>{if(TOUR)e.preventDefault()},{passive:false});
+document.addEventListener('wheel',e=>{if(TOUR)e.preventDefault()},{passive:false});
+function startTour(name,done){TOUR={name,i:0,done};S.tour=S.tour||{};S.tour[name]=1;save();tourStep()}
+function tourEnd(){document.documentElement.classList.remove('touring');document.querySelectorAll('.tourov,.tourbub,.tourhl').forEach(e=>e.remove());const d=TOUR&&TOUR.done;TOUR=null;if(d)d()}
+function tourStep(){
+ document.querySelectorAll('.tourov,.tourbub,.tourhl').forEach(e=>e.remove());
+ const steps=TOURS[TOUR.name];
+ while(TOUR.i<steps.length&&!document.querySelector(steps[TOUR.i][0]))TOUR.i++;
+ if(TOUR.i>=steps.length)return tourEnd();
+ const [sel,txt]=steps[TOUR.i],el=document.querySelector(sel);
+ document.documentElement.classList.add('touring');
+ const [sel2,txt2]=[0,0];
+ const r0=el.getBoundingClientRect(),vh=window.visualViewport?visualViewport.height:innerHeight;
+ let y=scrollY;
+ if(r0.height>vh*.45)y=scrollY+r0.top-80;else if(r0.top<70||r0.bottom>vh-240)y=scrollY+r0.top-Math.max(80,(vh-240-r0.height)/2);
+ window.scrollTo({top:Math.max(0,y),behavior:'instant'});
+ const hl=document.createElement('div');hl.className='tourhl';
+ const ov=document.createElement('div');ov.className='tourov';
+ const b=document.createElement('div');b.className='tourbub';
+ b.innerHTML=`<span class="tarrow"></span><div class="tin"><p>${L(txt)}</p><div class="trow"><small>${TOUR.i+1} / ${steps.length}</small><button class="btn sm w" data-a="tourskip">${S.lang==='ru'?'Пропустить':'Skip'}</button><button class="btn sm y" data-a="tournext">${TOUR.i+1<steps.length?(S.lang==='ru'?'Далее':'Next'):(S.lang==='ru'?'Понятно!':'Got it!')}</button></div></div>`;
+ document.body.append(ov,hl,b);
+ const my=TOUR;
+ const place=()=>{
+  if(TOUR!==my||!el.isConnected)return;
+  const vv=window.visualViewport,r=el.getBoundingClientRect(),pad=6,sx=scrollX,sy=scrollY,H=vv?vv.height:innerHeight,VT=vv?vv.offsetTop:0,VB=VT+H,bh=b.offsetHeight||150,tall=r.height>H*.45;
+  const top=tall?Math.max(r.top-pad,VT+4):r.top-pad,bot=tall?Math.min(r.bottom+pad,VB-bh-24):r.bottom+pad;
+  Object.assign(hl.style,{left:(r.left-pad+sx)+'px',top:(top+sy)+'px',width:(r.width+pad*2)+'px',height:Math.max(40,bot-top)+'px'});
+  const ar=b.querySelector('.tarrow'),ax=Math.min(Math.max(r.left+r.width/2,30),innerWidth-30);
+  let bt,cls;
+  if(tall){bt=VB-bh-14;cls='above';}
+  else if(r.bottom+pad+16+bh<VB-8){bt=r.bottom+pad+16;cls='below';}
+  else{bt=Math.max(VT+8,r.top-pad-16-bh);cls='above';}
+  b.className='tourbub '+cls;b.style.top=(bt+sy)+'px';ar.style.left=(ax-16)+'px';
+  ar.style.display=tall?'none':'';
+ };
+ place();let n=0;const loop=()=>{place();if(++n<40&&TOUR===my)requestAnimationFrame(loop)};requestAnimationFrame(loop);
+ TOUR.place=place;
+}
 function boot(d){load(d);if(window.tgFirstRun)setTimeout(tgFirstRun,0);document.documentElement.lang=S.lang;window.claude?.hot?.snapshot?.(()=>({S}));render();
- if(S.lastDaily!==today())setTimeout(daily,500);}
+ if(!(S.tour&&S.tour.home)&&screen==='home'){setTimeout(()=>startTour('home',()=>{if(S.lastDaily!==today())daily()}),600)}
+ else if(S.lastDaily!==today())setTimeout(daily,500);}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
 window.__dbg={fb:a=>fullBody(a),av:(a,o)=>avatar(a,o),pk:id=>withPack(S.av,id),pks:()=>Object.keys(PACKS),get G(){return G},refreshGame:()=>refreshGame(),newQuick:c=>newQuick(c),go:s=>go(s)};
 
