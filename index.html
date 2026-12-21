@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Clocked Detective Agency — тестовая версия</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<!-- Monetag: реклама за награду, зона 12543159 -->
+<script async src="https://libtl.com/sdk.js" data-zone="12543159" data-sdk="show_12543159"></script>
 <meta name="claude:search" content="A retro 1950s-style logic puzzle game where you place suspects on a house floor plan so each row and column holds exactly one person, then name the murderer — the only one who shared a room with the victim. Includes lives, hints, a detective agency to renovate with earned coupons, achievements, a weekly tournament, a shop and an avatar editor. Similar to sudoku, Murdoku and Cluedo-style deduction games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Mono&family=Caveat:wght@600;700&family=Lobster&family=Rubik:wght@400;500;700;800&display=swap">
@@ -3894,7 +3896,21 @@ function noLives(){
  modal(`<h2>${t('noLives')}</h2><div class="bigic">${IC.heart}</div><p>${t('nextLife')} <b id="nlt">${mmss(nextLifeIn())}</b></p>
  <button class="btn t" data-a="ad">${t('watchAd')} · ${t('lifeAd')}</button><button class="btn y" data-a="mgo" data-s="shop" data-anchor="passes">${t('buyPass')}</button><button class="btn w" data-a="mclose">${t('wait')}</button>`);
 }
+// настоящая реклама Monetag внутри Telegram; вне Telegram остаётся тестовая заглушка
+let adBusy=0;
+const lifeReward=()=>{S.lives=Math.max(S.lives,Math.min(MAXL,S.lives+1));save();hud();toast(t('lifeAd'))};
+function realAd(reward){
+ if(Date.now()-adBusy<60e3)return;
+ const ru=S.lang==='ru',none=()=>toast(ru?'Рекламы сейчас нет. Попробуй чуть позже':'No ad available right now. Try again later',3000);
+ const next=()=>{const cb=adCb;adCb=null;cb&&cb()};
+ closeModal();
+ if(typeof window.show_12543159!=='function'){if(reward)none();next();return}
+ adBusy=Date.now();if(reward)toast(ru?'Загружаю рекламу…':'Loading ad…',3000);
+ let p;try{p=Promise.resolve(window.show_12543159())}catch(e){p=Promise.reject(e)}
+ p.then(()=>{adBusy=0;if(typeof reward==='function')reward();else if(reward)lifeReward();next()},()=>{adBusy=0;if(reward)none();next()});
+}
 function showAd(reward){
+ if(inTG)return realAd(reward);
  let n=5;modal(`<span class="mut">${t('ad')}</span><div class="adbox">${t('adDemo')}<div style="font-size:40px;margin-top:8px" id="adn">${n}</div></div><button class="btn w" id="adc" disabled data-a="adclose">${t('close')}</button>`);
  const iv=setInterval(()=>{n--;const e=$('adn');if(!e){clearInterval(iv);return}e.textContent=n;if(n<=0){clearInterval(iv);$('adc').disabled=false;if(typeof reward==='function'){reward()}else if(reward){S.lives=Math.min(MAXL,S.lives+1);save();hud();toast(t('lifeAd'))}}},1000);
 }
@@ -3923,7 +3939,9 @@ function rndCfg(){const d=Math.floor(Math.random()*5),n=Engine.sizeForDiff(d)-(M
 let adCb=null;
 // автореклама: первые ADFREE дел без неё, дальше каждые N дел по сложности (Легко … Смертельно)
 const ADFREE=5,ADEVERY=[4,4,4,3,3,2];
-function maybeAd(cb){if(S.adDue&&!S.noAds){S.adDue=false;S.adPts=0;S.adTs=Date.now();save();adCb=cb;showAd(false)}else cb()}
+// автореклама включится вместе с оплатой «Без рекламы»: поменять на true
+const AUTOADS=false;
+function maybeAd(cb){if(AUTOADS&&S.adDue&&!S.noAds){S.adDue=false;S.adPts=0;S.adTs=Date.now();save();adCb=cb;showAd(false)}else cb()}
 const A={
  go:d=>{if(d.tab)NAVS=[];if(d.s==='profile'&&screen==='profile'&&(d.g||d.t)){const y=window.scrollY;sub={t:d.t,g:d.g};render();window.scrollTo(0,y);return}go(d.s,{t:d.t,g:d.g})},
  back:()=>{if($('ov')){closeModal();return}while(NAVS.length){const p=NAVS.pop();if(p.s===screen||(screen==='game'&&p.s==='intro')||(p.s==='game'&&(!G||!S.cur)))continue;if(p.s==='game'){NAVBACK=true;G.t0=Date.now();go('game');return}NAVBACK=true;go(p.s,p.o);return}if(screen==='ach'||screen==='settings')go('profile');else if(screen==='intro'&&sub.quick)go('quick');else if(screen==='game'&&G.daily)go('dcase');else if(screen==='game'&&G.cfg&&G.cfg.event!==undefined)go('event');else if(screen==='game'&&G.quick)go('quick');else if(screen==='dcase')go('home');else go('home')},
@@ -4060,8 +4078,8 @@ setInterval(()=>{const gt=$('gtime');if(gt&&G)gt.textContent=fmtT(elapsed());hud
 
 
 /* ================= Telegram Mini App ================= */
-// ВПИШИ СЮДА ссылку на своё мини-приложение из BotFather, например https://t.me/ClockedGameBot/play
-const TG_APP_LINK='https://t.me/ClockedGameBot/play';
+// ВПИШИ СЮДА ссылку на своё мини-приложение из BotFather, например https://t.me/clocked_agency_bot/play
+const TG_APP_LINK='https://t.me/clocked_agency_bot/play';
 let TG_HAD=false;try{TG_HAD=!!localStorage.getItem(KEY)}catch(e){}
 const TG=window.Telegram&&window.Telegram.WebApp;const inTG=!!(TG&&TG.initData);
 if(inTG){
