@@ -2191,7 +2191,7 @@ const SCR={};
 SCR.home=()=>{
  const lv=Math.min(S.level,LEVELS),pz=level(lv),ch=chapterOf(lv);
  const nt=nextTask(),td=tasksDone(),rank=leaderboard().findIndex(x=>x.me)+1,dailyOk=S.lastDaily!==today();
- return `<section class="hero ${isLux()&&activeDecor()?'lux-'+activeDecor().p:''}"><button class="herofig" data-a="go" data-s="profile" aria-label="${t('profile')}">${fullBody(curAv())}</button><div class="logo">${S.lang==='ru'?'Мурдоку':'Murdoku'}</div><div class="tag">${t('tag')}</div>
+ return `<section class="hero ${isLux()&&activeDecor()?'lux-'+activeDecor().p:''}"><button class="herofig" data-a="go" data-s="profile" aria-label="${t('profile')}">${fullBody(curAv())}</button><div class="logo">Clocked</div><div style="font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin:-6px 0 6px">${S.lang==='ru'?'Детективное агентство':'Detective Agency'}</div><div class="tag">${t('tag')}</div>
  <div class="suspects">${pz.sol.map((_,p)=>p===pz.victim?'':pav(pz,p)).join('')}</div>
  <button class="btn y casebtn" data-a="open" data-l="${lv}"><span>${t('case')} №${lv} · «${L({ru:pz.story.t[0],en:pz.story.t[1]})}»<small>${L(ACTS[ch])}</small></span></button>
  ${S.cur&&!S.cur.quick&&S.cur.l===lv&&S.cur.place.some(c=>c>=0)?`<div class="hcont"><button class="btn sm y" data-a="homecont">▶ ${t('contCase')} · </button><button class="btn sm w" data-a="homenew">↺ ${t('newCase')}</button></div>`:''}
@@ -2861,7 +2861,7 @@ const A={
  styleall:d=>{Object.keys(S.tasks).forEach(k=>S.tasks[k]=+d.v);tune([500,700]);render()},
  rename:renameModal,
  renameok:()=>{S.agencyName=($('agn').value||'').trim().slice(0,22);closeModal();render()},
- invite:async()=>{try{await navigator.clipboard.writeText('https://murdoku.game/invite/'+encodeURIComponent(S.name||'detective'));toast(t('copied'))}catch(e){toast('murdoku.game/invite')}},
+ invite:async()=>{try{await navigator.clipboard.writeText(TG_APP_LINK);toast(t('copied'))}catch(e){toast(TG_APP_LINK)}},
  gift:()=>toast(t('sent')),
  buy:d=>{const pi=prodInfo(d.id);modal(`<h2>${t('cfT')}</h2>${pi.pv||''}<p class="cfname"><b>${pi.n}</b></p><div class="cfprice">${pi.p}</div><p class="mut">${t('buyD')}</p><button class="btn y" data-a="buyok" data-id="${d.id}">${t('buy')} · ${pi.p}</button><button class="btn w" data-a="mclose">${t('cancel')}</button>`)},
  buyok:d=>{BUY[d.id]();closeModal();tune([600,900]);toast(t('bought'));render()},
