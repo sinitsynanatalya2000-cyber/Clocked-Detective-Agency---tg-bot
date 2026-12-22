@@ -81,6 +81,7 @@ body.dark .evtile .mut,body.dark .qstile .mut{color:#dfe6f2}
 .rtile .qsi{flex:none;width:44px;height:44px;display:grid;place-items:center}.rtile .qsi svg{width:34px;height:34px}.dtile.rtile{background:linear-gradient(135deg,#F3E4F2,#CFA9CE)}
 #avbar{position:fixed;left:50%;transform:translateX(-50%);width:min(100%,480px);box-sizing:border-box;z-index:18;display:none;align-items:center;gap:10px;padding:8px 12px;background:var(--card);border-bottom:3px solid var(--ink);box-shadow:0 5px 10px rgba(0,0,0,.25)}#avbar.show{display:flex}
 .avb1,.avb2{position:relative;flex:none;border:3px solid var(--ink);overflow:hidden;height:124px;box-sizing:border-box}.avb1{width:124px;border-radius:18px;line-height:0}.avb1 .av{width:100%;height:100%}.avb2{width:84px;border-radius:18px}.avb2 .fig{position:relative;width:100%;height:100%;padding:4px 2px 0;box-sizing:border-box}
+.cfpair{display:flex;justify-content:center;gap:12px;margin:6px 0 12px}.cfpair{align-items:center}.cfpair .avb1{width:164px;height:164px}.cfpair .avb2{width:120px;height:186px}.avb1 svg{width:100%;height:100%;display:block}.avb1.low{background:#FFF8E8;display:grid;place-items:center}.cmp2 .avb2{width:118px;height:186px;margin:0 auto 6px}
 .avb3{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}.avb3 .btn{width:100%;padding-left:6px;padding-right:6px;white-space:normal;line-height:1.15}
 .evhow p{display:flex;gap:10px;align-items:flex-start;margin:8px 0 0;font-size:15px;line-height:1.35}.evhow i{flex:none;width:24px;height:24px;border-radius:50%;background:#5B6FA8;color:#fff;font:800 13px/24px Rubik,sans-serif;text-align:center}.evhow i.g{background:#2f7a73}.evhow i.y{background:#E3A83B;color:#1d1a17}
 .tile{background:var(--card);border:3px solid var(--ink);border-radius:16px;padding:12px;box-shadow:3px 3px 0 var(--ink);text-align:left;display:flex;flex-direction:column;gap:6px;min-height:118px}
@@ -2288,7 +2289,7 @@ function fullBody(a,o){
  g+=shoe(39.5)+shoe(60.5);
  const head=avatar(a,{crop:false}).replace('<svg class="av" viewBox="0 0 100 100"','<svg x="0" y="0" width="100" height="100" viewBox="0 0 100 100"');
  g+=head;
- return `<svg class="fig" viewBox="${o.crop==='low'?'0 110 100 84':'0 -6 100 200'}">${g}</svg>`;
+ return `<svg class="fig" viewBox="${o.crop==='low'?'0 110 100 84':o.crop==='feet'?'19 144 62 50':'0 -6 100 200'}">${g}</svg>`;
 }
 
 /* ================= trophy icons ================= */
@@ -3184,6 +3185,18 @@ const TABL={g:'gender',skin:'skin',eyes:'eyes',ecol:'ecol',lash:'lash',brows:'br
 const bought=(o,k)=>o.p&&S.owned['i_'+o.v+k];
 const locked=(o,k)=>(o.p&&!S.owned['i_'+o.v+k])||(o.pk&&!S.owned[o.pk]);
 const visible=(o)=>!o.pk||S.owned[o.pk];
+// как детектив будет выглядеть с вещью: снимаем то, что её закрывает
+const AV_HEAD=['hair','hc','brows','bcol','eyes','ecol','mouth','beard','mus','lash','lipc','face','earr','pierce','jhead'],AV_LOW=['bottom','botc','shoes','shoec'],AV_BODY=['outfit','pat','top','neck'];
+function avPut(a,k,v){a=Object.assign({},a);if(TOGGLE.includes(k)){if(v==='blush')a.blush=1;else a[v]=1}else a[k]=v;if(k==='mouth'&&v==='lips'&&!a.lipc)a.lipc=1;return a}
+function avTry(k,v){const a=avPut(S.av,k,v);if(AV_HEAD.includes(k))a.hat='';if((k==='bottom'||k==='botc')&&['dress','coat'].includes(a.outfit))a.outfit='v';if(k==='lipc'&&v)a.mouth='lips';return a}
+const avZoom=(a,k)=>AV_LOW.includes(k)?fullBody(a,{crop:k==='shoes'||k==='shoec'?'feet':'low'}):avatar(a,{bg:1});
+const avFig=a=>`<div class="avb2"><div class="figbg">${bgOnly(a.bg).replace('viewBox','preserveAspectRatio="xMidYMid slice" viewBox')}</div>${fullBody(a)}</div>`;
+const avPair=(a,k)=>`<div class="cfpair"><div class="avb1 ${AV_LOW.includes(k)?'low':''}">${avZoom(a,k)}</div>${avFig(a)}</div>`;
+// вещь куплена, но сейчас её закрывает другая: предупреждаем до покупки
+const avHidden=(k,v)=>{const a=avPut(S.av,k,v);return avSame(a,S.av)};
+// у узоров и вырезов номера каждый раз новые: перед сравнением приводим к одному виду
+const avNorm=h=>{const m={};return h.replace(/id="([^"]+)"/g,(x,i)=>{m[i]=m[i]||'u'+Object.keys(m).length;return `id="${m[i]}"`}).replace(/url\(#([^)]+)\)/g,(x,i)=>`url(#${m[i]||i})`)};
+const avSame=(a,b)=>avNorm(avatar(a,{bg:1})+fullBody(a))===avNorm(avatar(b,{bg:1})+fullBody(b));
 const togOn=(av,v)=>v==='blush'?av.blush!==0:!!av[v];
 const SHORTH=['crew','short','side','pixie','pomp','spiky','bald'],LONGH=['long','longwave','pony','braids','twintails','sidebraid'];
 function genderize(av,g){
@@ -3213,7 +3226,7 @@ function optFace(tab,o,prev){
  if(tab==='top')return `<span class="sw" style="background:${TOPS[o.v]}"></span>`;
  if(tab==='botc')return `<span class="sw" style="background:${BOTC[o.v]}"></span>`;
  if(tab==='shoec')return `<span class="sw" style="background:${SHOEC[o.v]}"></span>`;
- if(tab==='bottom'||tab==='shoes')return fullBody(prev(tab,o.v),{crop:'low'});
+ if(tab==='bottom'||tab==='shoes')return fullBody(prev(tab,o.v),{crop:tab==='shoes'?'feet':'low'});
  if(tab==='bg')return bgOnly(o.v);
  if(tab==='hc')return `<span class="sw" style="background:${HAIRC[o.v]}"></span>`;
  if(tab==='skin')return `<span class="sw" style="background:${SKIN[o.v]}"></span>`;
@@ -3233,14 +3246,14 @@ SCR.profile=()=>{
  const tabs=grp[2].filter(k=>m||!['beard','mus'].includes(k));
  const tab=tabs.includes(sub.t)?sub.t:tabs[0];
  const isOn=(k,v)=>TOGGLE.includes(k)?togOn(S.av,v):(S.av[k]??(NUMK.includes(k)?0:''))===v;
- const prev=(k,v)=>{let a=Object.assign({},S.av);if(['hair','hc','brows','bcol','eyes','ecol','mouth','beard','mus','lash','lipc','face','earr','pierce','jhead'].includes(k))a.hat='';if(TOGGLE.includes(k)){if(v==='blush')a.blush=1;else a[v]=1}else a[k]=v;if(k==='mouth'&&v==='lips'&&!a.lipc)a.lipc=1;return a};
+ const prev=avTry;
  const optBtn=o=>{const lk=locked(o,tab),own=bought(o,tab);return `<button class="opt ${isOn(tab,o.v)?'on':''}" data-a="avset" data-k="${tab}" data-v="${o.v}">${optFace(tab,o,prev)}${lk?`<span class="pr">${o.p+' '+CO}</span>`:own?OWNB:o.pk?`<span class="pkb">${L(PACKS[o.pk])}</span>`:''}</button>`};
  let opts;
  if(tab==='g')opts=`<div class="opts">${AVO.g.map(o=>`<button class="opt wide ${isOn('g',o.v)?'on':''}" data-a="avset" data-k="g" data-v="${o.v}">${avatar(genderize(S.av,o.v))}<b>${t(o.v==='f'?'female':'male')}</b></button>`).join('')}</div>`;
  else if(tab==='packs')opts=packsStrip();
  else if(tab==='hair')opts=HAIRCAT.map(([c,list])=>`<div class="hsub">${t('h_'+c)}</div><div class="opts">${AVO.hair.filter(o=>list.includes(o.v)&&visible(o)).map(optBtn).join('')}</div>`).join('');
  else opts=`<div class="opts">${AVO[tab].filter(visible).map(optBtn).join('')}</div>`;
- return `<div id="avbar" aria-hidden="true"><div class="avb1">${avatar(curAv(),{bg:1})}</div><div class="avb2"><div class="figbg">${bgOnly(curAv().bg).replace('viewBox','preserveAspectRatio="xMidYMid slice" viewBox')}</div>${fullBody(curAv())}</div><div class="avb3"><button class="btn sm w" data-a="avundo" ${avHist.length?'':'disabled'}>${IC.undo} ${t('undo')}</button><button class="btn sm w" data-a="lsave" ${prevPack&&!S.owned[prevPack]?'disabled':''}>${t('saveLook')}</button></div></div><div class="card" style="text-align:center"><div class="figcard"><div class="figbg">${bgOnly(curAv().bg).replace('viewBox','preserveAspectRatio="xMidYMid slice" viewBox')}</div>${fullBody(curAv())}</div>
+ return `<div id="avbar" aria-hidden="true"><div class="avb1 ${AV_LOW.includes(tab)?'low':''}">${avZoom(curAv(),tab)}</div>${avFig(curAv())}<div class="avb3"><button class="btn sm w" data-a="avundo" ${avHist.length?'':'disabled'}>${IC.undo} ${t('undo')}</button><button class="btn sm w" data-a="lsave" ${prevPack&&!S.owned[prevPack]?'disabled':''}>${t('saveLook')}</button></div></div><div class="card" style="text-align:center"><div class="figcard"><div class="figbg">${bgOnly(curAv().bg).replace('viewBox','preserveAspectRatio="xMidYMid slice" viewBox')}</div>${fullBody(curAv())}</div>
   <div class="gsel">${['f','m'].map(g=>`<button class="${S.av.g===g?'on':''}" data-a="avset" data-k="g" data-v="${g}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">${g==='f'?'<circle cx="12" cy="9" r="5.5"/><path d="M12 14.5V22M8.5 18.5h7"/>':'<circle cx="10" cy="14" r="5.5"/><path d="M14 10l6-6M15 4h5v5"/>'}</svg><span>${g==='f'?t('female'):t('male')}</span></button>`).join('')}</div>
   <div class="avbtns"><button class="btn sm w" data-a="avundo" ${avHist.length?'':'disabled'}>${IC.undo} ${t('undo')}</button><button class="btn sm y" data-a="rand">${IC.dice} ${t('random')}</button><button class="btn sm w" data-a="lsave" ${prevPack&&!S.owned[prevPack]?'disabled':''}>${t('saveLook')}</button></div>
   ${S.looks.length?`<div class="looks">${S.looks.map((lk,i)=>`<div class="look"><button data-a="lload" data-i="${i}" aria-label="${t('look')} ${i+1}">${avatar(lk,{bg:1})}</button><button class="lx" data-a="ldel" data-i="${i}" aria-label="${t('close')}">×</button></div>`).join('')}</div>`:''}
@@ -3261,7 +3274,7 @@ function arrows(r){const sc=r.querySelector('.sc'),[a,b]=r.querySelectorAll('.sa
 document.addEventListener('scroll',e=>{const r=e.target.closest&&e.target.closest('.srow');if(r)arrows(r)},true);
 function tryOn(id){
  const pk=PACKS[id];
- modal(`<h2>${L(pk)}</h2><p class="mut" style="margin:0 0 10px">${L(pk.d)}</p><div class="cmp2"><div><div class="avbig sm">${avatar(S.av,{bg:1})}</div><span class="mut">${t('now')}</span></div><div><div class="avbig sm">${avatar(withPack(S.av,id),{bg:1})}</div><b>${t('withPack')}</b></div></div>
+ modal(`<h2>${L(pk)}</h2><p class="mut" style="margin:0 0 10px">${L(pk.d)}</p><div class="cmp2"><div>${avFig(S.av)}<span class="mut">${t('now')}</span></div><div>${avFig(withPack(S.av,id))}<b>${t('withPack')}</b></div></div>
  ${S.owned[id]?(packWorn(id)?`<span class="wornb big">✓ ${t('worn')}</span>`:`<button class="btn y" data-a="wear" data-id="${id}">${t('wear')}</button>`):`<button class="btn y" data-a="buy" data-id="${id}">${t('buy')} · ${pk.p}</button>`}<button class="btn w" data-a="mclose">${t('close')}</button>`);
 }
 SCR.ach=()=>`<h1 style="margin:4px 0 12px">${t('ach')}</h1>`+ACH.map(a=>{const v=Math.min(a.v(),a.g),got=S.claimed[a.id],rdy=!got&&v>=a.g;
@@ -3853,7 +3866,7 @@ function win(){
 let WIN='';
 function confirmBuy(c,pv,name,price){modal(`<h2>${t('cfT')}</h2>${pv}<p class="cfname"><b>${name}</b></p><div class="cfprice">${price}</div><button class="btn y" data-a="cfok" data-c='${JSON.stringify(c)}'>${t('buy')} · ${price}</button><button class="btn w" data-a="mclose">${t('cancel')}</button>`)}
 function prodInfo(id){
- if(PACKS[id])return {n:t('packs')+' «'+L(PACKS[id])+'»',p:PACKS[id].p,pv:`<div class="cfprev">${avatar(withPack(S.av,id),{bg:1})}</div>`};
+ if(PACKS[id])return {n:t('packs')+' «'+L(PACKS[id])+'»',p:PACKS[id].p,pv:avPair(withPack(S.av,id))};
  if(/^th\d+$/.test(id)){const i=+id.slice(2);return {n:t('theme')+' «'+L(THEMES[i])+'»',p:THEMES[i].p,pv:`<div class="cfprev wide">${themePreview(i)}</div>`}}
  if(id.startsWith('lux_')){const D=DECOR.find(x=>'lux_'+x.id===id);return {n:t('luxP')+' · '+L(D),p:'25 ⭐'}}
  const M={evpass:[S.lang==='ru'?'Пропуск «Зимнего архива»':'Winter Archive pass','40 ⭐'],starter:[t('starterT'),'35 ⭐'],h5:[t('hintN')(5),'15 ⭐'],h15:[t('hintN')(15),'35 ⭐'],h40:[t('hintN')(40),'75 ⭐'],h100:[t('hintN')(100),'150 ⭐'],lux:[t('luxAll'),'75 ⭐'],l5:[t('lives5'),'5 ⭐'],i1:[t('inf1'),'10 ⭐'],i3:[t('inf3'),'15 ⭐'],i24:[t('inf24'),'25 ⭐'],i168:[t('inf168'),'75 ⭐'],noads:[t('noAds'),'100 ⭐'],c200:['200 '+t('coinsW'),'25 ⭐'],c600:['600 '+t('coinsW'),'50 ⭐'],c1500:['1500 '+t('coinsW'),'100 ⭐']};
@@ -4192,7 +4205,7 @@ const A={
   if(k==='g'){S.av=genderize(S.av,v);render();return}
   const o=AVO[k].find(x=>String(x.v)===String(d.v));
   if(o.pk&&!S.owned[o.pk]){prevPack=o.pk;render();return}
-  if(o.p&&!S.owned['i_'+o.v+k]){if(S.coins<o.p){toast(t('coinsNot'));return}avHist.pop();return confirmBuy({k:'av',ak:k,av:d.v},`<div class="cfprev">${avatar(Object.assign({},S.av,TOGGLE.includes(k)?{}:{[k]:v}),{bg:1})}</div>`,t(TABL[k]),o.p+' '+CO)}
+  if(o.p&&!S.owned['i_'+o.v+k]){if(S.coins<o.p){toast(t('coinsNot'));return}avHist.pop();return confirmBuy({k:'av',ak:k,av:d.v},avPair(avTry(k,v),k)+(avHidden(k,v)?`<p class="okbox">${S.lang==='ru'?'Сейчас эту вещь закрывает другая одежда или шляпа. Она появится, когда их сменишь.':'Another item or a hat covers this right now. It will show once you change that.'}</p>`:''),t(TABL[k]),o.p+' '+CO)}
   if(TOGGLE.includes(k)){if(v==='blush')S.av.blush=S.av.blush===0?1:0;else S.av[v]=S.av[v]?0:1}else S.av[k]=v;
   if(k==='mouth'&&v==='lips'&&!S.av.lipc)S.av.lipc=1;
   hud();const y=window.scrollY;render();window.scrollTo(0,y)},
