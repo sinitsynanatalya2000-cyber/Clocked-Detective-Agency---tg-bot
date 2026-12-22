@@ -2567,20 +2567,20 @@ Object.assign(TX.en,{sMusic:'Music',sSfx:'Sound effects',sVib:'Vibration',sDark:
  support:'Support',soon:'soon',legal:'Legal information',legalSub:'Terms, privacy, purchases',
  euWaive:'Digital purchase: you agree it is delivered immediately and understand that you then lose the 14-day right of withdrawal.'});
 Object.assign(TX.ru,{hintsT:'Подсказки',hintInv:'в запасе',adHint:'Смотреть рекламу',adHintD:'Получи +2 подсказки',adHintLeft:'осталось сегодня',hintN:n=>n+' '+(n%10===1&&n%100!==11?'подсказка':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'подсказки':'подсказок'),
- hPop:'Популярно',hBest:'Выгодно',noHintsT:'Подсказки закончились',noHintsD:'Три бесплатные подсказки на сегодня уже использованы, и запаса нет. Завтра будут новые.',hintCoin:'Подсказка за 10 монет',toShopH:'Купить подсказки',
- starterT:'Набор детектива',starterD:'20 подсказок, 500 монет и образ «Нуар». Только один раз — для новых детективов.',starterOld:'135 ⭐',
+ hPop:'Популярно',hBest:'Выгодно',noHintsT:'Подсказки закончились',noHintsD:'Три бесплатные подсказки на сегодня уже использованы, и запаса нет. Завтра будут новые.',hintCoin:'Подсказка за 50 монет',toShopH:'Купить подсказки',
+ starterT:'Набор детектива',starterD:'20 подсказок, 1000 монет и образ «Нуар». Только один раз — для новых детективов.',starterOld:'135 ⭐',
  refT:'Позови друга — подарки получите оба',refD:'Друг сразу получит 3 подсказки и 100 монет. Ты получишь 10 подсказок, когда друг раскроет 10 дел.',refSoon:'Награда пригласившему начнёт работать, когда подключим бота.',
  refGiftT:'Подарок от друга!',refGiftD:'Тебя пригласили в Clocked — держи 3 подсказки и 100 монет.'});
 Object.assign(TX.en,{hintsT:'Hints',hintInv:'in stock',adHint:'Watch an ad',adHintD:'Get +2 hints',adHintLeft:'left today',hintN:n=>n+' hint'+(n===1?'':'s'),
- hPop:'Popular',hBest:'Best value',noHintsT:'Out of hints',noHintsD:'You have used today’s three free hints and have none in stock. New ones come tomorrow.',hintCoin:'Hint for 10 coins',toShopH:'Buy hints',
- starterT:'Detective kit',starterD:'20 hints, 500 coins and the Noir look. One time only — for new detectives.',starterOld:'135 ⭐',
+ hPop:'Popular',hBest:'Best value',noHintsT:'Out of hints',noHintsD:'You have used today’s three free hints and have none in stock. New ones come tomorrow.',hintCoin:'Hint for 50 coins',toShopH:'Buy hints',
+ starterT:'Detective kit',starterD:'20 hints, 1000 coins and the Noir look. One time only — for new detectives.',starterOld:'135 ⭐',
  refT:'Invite a friend — you both get rewards',refD:'Your friend gets 3 hints and 100 coins right away. You get 10 hints once they solve 10 cases.',refSoon:'The inviter reward starts working once the bot is connected.',
  refGiftT:'A gift from a friend!',refGiftD:'You were invited to Clocked — here are 3 hints and 100 coins.'});
 Object.assign(TX.ru,{looksT:'Оформление'});Object.assign(TX.en,{looksT:'Looks & decor'});
 const MAXL=5,REGEN=30*60*1000,LEVELS=36,KEY='murdoku-v1',VER=4;
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const weekKey=()=>{const d=new Date();const j=new Date(d.getFullYear(),0,1);return d.getFullYear()+'w'+Math.ceil(((d-j)/864e5+j.getDay()+1)/7)};
-function fresh(){return{ver:VER,lang:'ru',lives:MAXL,livesTs:Date.now(),coins:100,stars:0,level:1,best:{},tasks:{room:0},claimed:{},noAds:false,passUntil:0,agencyName:'',tvar:{},looks:[],theme:0,themes:{0:1},
+function fresh(){return{ver:VER,lang:'ru',lives:MAXL,livesTs:Date.now(),coins:50,stars:0,level:1,best:{},tasks:{room:0},claimed:{},noAds:false,passUntil:0,agencyName:'',tvar:{},looks:[],theme:0,themes:{0:1},
  av:{g:'f',skin:0,hair:'long',hc:1,hat:'fedora',hatc:'#5b4636',top:1,bg:1,eyes:'dot',lash:'long',brows:'thin',mouth:'smile',lipc:1,outfit:'v'},owned:{i_fedorahat:1},name:'',
  stats:{solved:0,perfect:0,nohint:0,hints:0,wrong:0,quick:0,all:0,first:0,dailyW:0},lastDaily:'',streak:0,seenTut:false,set:{sound:true,music:true,vib:true,dark:false,hlCon:true,hlBad:false,hlVar:false,autoX:true,view:'board'},week:{k:weekKey(),stars:0},wins:0,cur:null,
  q:{diff:1,n:5,k:4,crime:'any',liar:false},dc:{done:{},streak:0,best:0,last:'',fr:1}}}
@@ -2597,13 +2597,13 @@ function load(d){
  if(S.week.k!==weekKey())S.week={k:weekKey(),stars:0};
 }
 function save(){S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(window.tgCloudSave)tgCloudSave()}
-Object.assign(TX.ru,{statsT:'Статистика',packsLeg:'Наборы покупаются за Telegram Stars (⭐). Отдельные вещи ниже — за монеты',hintLeft:'сегодня',hintPaid:'Бесплатные подсказки на сегодня закончились — дальше по 10 монет',newRoom:'Открыть новую комнату',roomsT:'История агентства',roomsD:'Все обставленные комнаты сохраняются здесь — нажми, чтобы посмотреть.',roomN:'Комната',chDone2:'Все 12 вещей на месте! Открой следующую комнату — эта останется в истории агентства.',luxSeeAll:'Посмотреть',cfT:'Подтверди покупку',contCase:'Продолжить',newCase:'Начать заново',unfin:'Незаконченное дело',placed:'на месте',decWhere:'Где видно оформление',decW1:'Гирлянда над верхней панелью',decW2:'Снег, листья, сердечки и другие частицы на всех экранах',decW3:'Люкс: украшенная карточка дела на главной и в два раза больше частиц',decW4:'Во время расследования эффекты прячутся, чтобы не мешать',decOnT:'Оформление включено — посмотри на гирлянду сверху',livesD:'Жизнь сгорает, только если раскрыть дело с ошибкой.<br>Начать заново — бесплатно.<br>В уровне сложности «Смертельно ☠️» ошибка сжигает все жизни.<br>Жизни восстанавливаются сами: одна каждые 30 минут, максимум жизней: 5.',fair:'Начатое дело никогда не сбрасывается: ни рекламой, ни кончившимися жизнями. Прогресс сохраняется после каждого хода.',
- dcase:'Дело дня',dcaseD:'Одно новое дело каждый день — одинаковое у всех игроков',streak:'Серия',best:'Рекорд',days:'дн.',dPlay:'Играть дело дня',dDone:'Раскрыто! Новое дело — завтра',dCont:'Продолжить дело дня',freeze:'Заморозка серии',freezeD:'Спасает серию, если пропустишь день. Срабатывает сама. Можно хранить до 3.',freezeBuy:'Купить · 150',dWeek:'Сложность по дням',dBonus:'Каждые 7 дней серии — бонус +100 монет',dLost:'Серия прервалась — начни новую сегодня',dSaved:'Пропуск закрыт заморозкой',dWin:'Серия',wd:['Вс','Пн','Вт','Ср','Чт','Пт','Сб'],months:['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],
+Object.assign(TX.ru,{statsT:'Статистика',packsLeg:'Наборы покупаются за Telegram Stars (⭐). Отдельные вещи ниже — за монеты',hintLeft:'сегодня',hintPaid:'Бесплатные подсказки на сегодня закончились — дальше по 50 монет',newRoom:'Открыть новую комнату',roomsT:'История агентства',roomsD:'Все обставленные комнаты сохраняются здесь — нажми, чтобы посмотреть.',roomN:'Комната',chDone2:'Все 12 вещей на месте! Открой следующую комнату — эта останется в истории агентства.',luxSeeAll:'Посмотреть',cfT:'Подтверди покупку',contCase:'Продолжить',newCase:'Начать заново',unfin:'Незаконченное дело',placed:'на месте',decWhere:'Где видно оформление',decW1:'Гирлянда над верхней панелью',decW2:'Снег, листья, сердечки и другие частицы на всех экранах',decW3:'Люкс: украшенная карточка дела на главной и в два раза больше частиц',decW4:'Во время расследования эффекты прячутся, чтобы не мешать',decOnT:'Оформление включено — посмотри на гирлянду сверху',livesD:'Жизнь сгорает, только если раскрыть дело с ошибкой.<br>Начать заново — бесплатно.<br>В уровне сложности «Смертельно ☠️» ошибка сжигает все жизни.<br>Жизни восстанавливаются сами: одна каждые 30 минут, максимум жизней: 5.',fair:'Начатое дело никогда не сбрасывается: ни рекламой, ни кончившимися жизнями. Прогресс сохраняется после каждого хода.',
+ dcase:'Дело дня',dcaseD:'Одно новое дело каждый день — одинаковое у всех игроков',streak:'Серия',best:'Рекорд',days:'дн.',dPlay:'Играть дело дня',dDone:'Раскрыто! Новое дело — завтра',dCont:'Продолжить дело дня',freeze:'Заморозка серии',freezeD:'Спасает серию, если пропустишь день. Срабатывает сама. Можно хранить до 3.',freezeBuy:'Купить · 150',dWeek:'Сложность по дням',dBonus:'Каждые 7 дней серии — бонус +50 монет',dLost:'Серия прервалась — начни новую сегодня',dSaved:'Пропуск закрыт заморозкой',dWin:'Серия',wd:['Вс','Пн','Вт','Ср','Чт','Пт','Сб'],months:['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],
  expl:'Разбор решения',explD:'Как дело раскрывается чистой логикой, шаг за шагом',back2:'Назад',
  liarT:'Лжец',liarRule:'Один подозреваемый лжёт в своих показаниях 💬 — и это преступник. Все остальные улики правдивы.',liarQ:'С лжецом',lieWas:'Ложные показания',tsL:'показания',
  a11y:'Доступность',big:'Крупный текст',cb:'Без опоры на цвет',calm:'Меньше анимации',saveT:'Сохранение',saveD:'Игра работает без интернета, прогресс хранится на устройстве. В версии для App Store и Google Play — синхронизация через iCloud и Google Play Games. Пока можно перенести прогресс кодом.',saveCopy:'Скопировать код',saveLoad:'Загрузить из кода',saveBad:'Код не подошёл',saveOk:'Прогресс загружен',copied2:'Код скопирован'});
-Object.assign(TX.en,{statsT:'Statistics',packsLeg:'Packs are bought with Telegram Stars (⭐). Single items below cost coins',hintLeft:'today',hintPaid:'No free hints left today — now 10 coins each',newRoom:'Open a new room',roomsT:'Agency history',roomsD:'Every furnished room is kept here — tap to look.',roomN:'Room',chDone2:'All 12 items are in place! Open the next room — this one stays in the agency history.',luxSeeAll:'Preview',cfT:'Confirm purchase',contCase:'Continue',newCase:'Start over',unfin:'Unfinished case',placed:'placed',decWhere:'Where the decor shows',decW1:'A garland above the top bar',decW2:'Snow, leaves, hearts and other particles on every screen',decW3:'Luxe: a decorated case card on the home screen and twice the particles',decW4:'During an investigation the effects hide so they don\'t get in the way',decOnT:'Decor is on — look at the garland at the top',livesD:'You only lose a life when you solve a case with a mistake.<br>Starting over is free.<br>On the Deadly ☠️ difficulty a mistake burns all your lives.<br>Lives come back on their own: one every 30 minutes, up to 5 lives.',fair:'A started case is never reset — not by ads, not by running out of lives. Progress is saved after every move.',
- dcase:'Case of the day',dcaseD:'One new case every day — the same for every player',streak:'Streak',best:'Best',days:'d',dPlay:'Play today\'s case',dDone:'Solved! A new case tomorrow',dCont:'Continue today\'s case',freeze:'Streak freeze',freezeD:'Saves your streak if you miss a day. Works automatically. Hold up to 3.',freezeBuy:'Buy · 150',dWeek:'Difficulty by day',dBonus:'Every 7 days of streak — +100 coins bonus',dLost:'Streak broken — start a new one today',dSaved:'Missed day covered by a freeze',dWin:'Streak',wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],months:['January','February','March','April','May','June','July','August','September','October','November','December'],
+Object.assign(TX.en,{statsT:'Statistics',packsLeg:'Packs are bought with Telegram Stars (⭐). Single items below cost coins',hintLeft:'today',hintPaid:'No free hints left today — now 50 coins each',newRoom:'Open a new room',roomsT:'Agency history',roomsD:'Every furnished room is kept here — tap to look.',roomN:'Room',chDone2:'All 12 items are in place! Open the next room — this one stays in the agency history.',luxSeeAll:'Preview',cfT:'Confirm purchase',contCase:'Continue',newCase:'Start over',unfin:'Unfinished case',placed:'placed',decWhere:'Where the decor shows',decW1:'A garland above the top bar',decW2:'Snow, leaves, hearts and other particles on every screen',decW3:'Luxe: a decorated case card on the home screen and twice the particles',decW4:'During an investigation the effects hide so they don\'t get in the way',decOnT:'Decor is on — look at the garland at the top',livesD:'You only lose a life when you solve a case with a mistake.<br>Starting over is free.<br>On the Deadly ☠️ difficulty a mistake burns all your lives.<br>Lives come back on their own: one every 30 minutes, up to 5 lives.',fair:'A started case is never reset — not by ads, not by running out of lives. Progress is saved after every move.',
+ dcase:'Case of the day',dcaseD:'One new case every day — the same for every player',streak:'Streak',best:'Best',days:'d',dPlay:'Play today\'s case',dDone:'Solved! A new case tomorrow',dCont:'Continue today\'s case',freeze:'Streak freeze',freezeD:'Saves your streak if you miss a day. Works automatically. Hold up to 3.',freezeBuy:'Buy · 150',dWeek:'Difficulty by day',dBonus:'Every 7 days of streak — +50 coins bonus',dLost:'Streak broken — start a new one today',dSaved:'Missed day covered by a freeze',dWin:'Streak',wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],months:['January','February','March','April','May','June','July','August','September','October','November','December'],
  expl:'Solution walkthrough',explD:'How the case is cracked with pure logic, step by step',back2:'Back',
  liarT:'Liar',liarRule:'One suspect lies in their statement 💬 — and the liar is the culprit. Every other clue is true.',liarQ:'With a liar',lieWas:'False statement',tsL:'statement',
  a11y:'Accessibility',big:'Larger text',cb:'Don\'t rely on colour',calm:'Reduce motion',saveT:'Saving',saveD:'The game works offline and keeps progress on this device. The App Store and Google Play versions sync via iCloud and Google Play Games. For now you can move progress with a code.',saveCopy:'Copy save code',saveLoad:'Load from code',saveBad:'That code didn\'t work',saveOk:'Progress loaded',copied2:'Code copied'});
@@ -2756,25 +2756,25 @@ function rankBadge(i){const c=['#9a9086','#5B6FA8','#3E8E87','#C8312B','#8C5A8F'
 function rankHTML(){const r=rankOf(S.wins);return `<div class="rank"><span class="rkic">${rankBadge(r.i)}</span><span class="rkt"><small>${S.lang==='ru'?'Звание':'Rank'}</small><b>${r.name}</b>${r.next?`<i class="bar"><i style="width:${r.pct}%"></i></i><small>${S.lang==='ru'?`ещё ${r.need} ${plDel(r.need)} до звания «${r.next}»`:`${r.need} more case${r.need>1?'s':''} to ${r.next}`}</small>`:`<small>${S.lang==='ru'?'Высшее звание':'Top rank'}</small>`}</span></div>`}
 const plDel=n=>{n=Math.abs(n)%100;const a=n%10;return n>10&&n<20?'дел':a===1?'дело':a>=2&&a<=4?'дела':'дел'};
 const ACH=[
- {id:'first',ru:'Первое дело',en:'First case',dr:'Раскрой 1 дело',de:'Solve 1 case',g:1,v:()=>S.stats.solved,r:20},
- {id:'five',ru:'Детектив',en:'Detective',dr:'Раскрой 5 дел',de:'Solve 5 cases',g:5,v:()=>S.stats.solved,r:50},
- {id:'ten',ru:'Гроза особняка',en:'Terror of the manor',dr:'Раскрой 10 дел',de:'Solve 10 cases',g:10,v:()=>S.stats.solved,r:100},
- {id:'perf',ru:'Чистая работа',en:'Clean work',dr:'3 дела на 3 звезды',de:'3 cases with 3 stars',g:3,v:()=>S.stats.perfect,r:60},
- {id:'nohint',ru:'Своим умом',en:'All by myself',dr:'5 дел без подсказок',de:'5 cases without hints',g:5,v:()=>S.stats.nohint,r:60},
- {id:'quick',ru:'Быстрый ум',en:'Quick mind',dr:'5 быстрых дел',de:'5 quick cases',g:5,v:()=>S.stats.quick,r:40},
- {id:'reno',ru:'Новосёл',en:'Moving in',dr:'3 вещи в агентстве',de:'3 agency items',g:3,v:tasksDone,r:40},
- {id:'agency',ru:'Своё агентство',en:'My own agency',dr:'Обустрой всё агентство',de:'Fit out the whole agency',g:12,v:tasksDone,r:200},
- {id:'daily',ru:'Постоянство',en:'Regular',dr:'Заходи 3 дня подряд',de:'Visit 3 days in a row',g:3,v:()=>S.streak,r:50},
- {id:'winter3',ru:'Снежинка сыщика',en:'Sleuth\'s Snowflake',dr:'Раскрой 3 бесплатные зимние папки',de:'Solve the 3 free winter files',g:3,v:()=>S.ev?[0,1,2].filter(i=>S.ev.done&&S.ev.done[i]).length:0,r:80},
- {id:'stylish',ru:'Модник',en:'Stylish',dr:'Купи вещь для персонажа',de:'Buy a character item',g:1,v:()=>Object.keys(S.owned).filter(k=>k!=='i_fedorahat').length?1:0,r:30}
+ {id:'first',ru:'Первое дело',en:'First case',dr:'Раскрой 1 дело',de:'Solve 1 case',g:1,v:()=>S.stats.solved,r:10},
+ {id:'five',ru:'Детектив',en:'Detective',dr:'Раскрой 5 дел',de:'Solve 5 cases',g:5,v:()=>S.stats.solved,r:25},
+ {id:'ten',ru:'Гроза особняка',en:'Terror of the manor',dr:'Раскрой 10 дел',de:'Solve 10 cases',g:10,v:()=>S.stats.solved,r:50},
+ {id:'perf',ru:'Чистая работа',en:'Clean work',dr:'3 дела на 3 звезды',de:'3 cases with 3 stars',g:3,v:()=>S.stats.perfect,r:30},
+ {id:'nohint',ru:'Своим умом',en:'All by myself',dr:'5 дел без подсказок',de:'5 cases without hints',g:5,v:()=>S.stats.nohint,r:30},
+ {id:'quick',ru:'Быстрый ум',en:'Quick mind',dr:'5 быстрых дел',de:'5 quick cases',g:5,v:()=>S.stats.quick,r:20},
+ {id:'reno',ru:'Новосёл',en:'Moving in',dr:'3 вещи в агентстве',de:'3 agency items',g:3,v:tasksDone,r:20},
+ {id:'agency',ru:'Своё агентство',en:'My own agency',dr:'Обустрой всё агентство',de:'Fit out the whole agency',g:12,v:tasksDone,r:100},
+ {id:'daily',ru:'Постоянство',en:'Regular',dr:'Заходи 3 дня подряд',de:'Visit 3 days in a row',g:3,v:()=>S.streak,r:25},
+ {id:'winter3',ru:'Снежинка сыщика',en:'Sleuth\'s Snowflake',dr:'Раскрой 3 бесплатные зимние папки',de:'Solve the 3 free winter files',g:3,v:()=>S.ev?[0,1,2].filter(i=>S.ev.done&&S.ev.done[i]).length:0,r:40},
+ {id:'stylish',ru:'Модник',en:'Stylish',dr:'Купи вещь для персонажа',de:'Buy a character item',g:1,v:()=>Object.keys(S.owned).filter(k=>k!=='i_fedorahat').length?1:0,r:15}
 ];
 const achReady=()=>ACH.filter(a=>!S.claimed[a.id]&&a.v()>=a.g).length;
 const THEMES=[
  {ru:'Классика',en:'Classic',cls:'classic',f:{ru:["Классический вид агентства"],en:["The classic agency look"]},cat:'std',d:{ru:'Красный, кремовый и пробковая доска',en:'Red, cream and a cork board'},v:{}},
  {ru:'Нуар',en:'Noir',cls:'noir',f:{ru:["Чёрно-белая доска — цветные только люди", "Своя музыка: медленный нуар-блюз", "Звуки рояля и пластинки", "Дождь за окном на главной", "Плёночное зерно и мерцание кадра", "Дымок при постановке персонажа", "Чёрно-белая газета победы"],en:["Black-and-white board, only people in colour", "Its own music: slow noir blues", "Piano and vinyl sounds", "Rain on the home screen", "Film grain and flicker", "A puff of smoke when placing", "A black-and-white victory paper"]},cat:'prem',p:'50 ⭐',d:{ru:'Чёрно-белое кино: тени жалюзи, прожектор и цветные только люди',en:'Black-and-white film: blind shadows, a spotlight, only people in colour'},v:{'--red':'#2b2624','--cr':'#ECE8E1','--card':'#FAF8F4','--mus':'#D9CDB6','--teal':'#5a524c','--cr2':'#d8d1c4','--mut':'#6a645d'}},
- {ru:'Ривьера',en:'Riviera',cls:'riv',f:{ru:["Плитка и морской фон", "Пузырьки при постановке персонажа", "Звук волны на крестике"],en:["Tiles and a sea backdrop", "Bubbles when you place someone", "A wave sound on crosses"]},cat:'std',c:600,d:{ru:'Средиземноморская плитка, море и солнце',en:'Mediterranean tiles, sea and sun'},v:{'--red':'#3E8E87','--cr':'#E8F3F0','--card':'#FFFFFF','--mus':'#F2B8B0','--teal':'#5B8FC7','--cr2':'#cfe3de','--mut':'#56706b'}},
- {ru:'Ар-деко',en:'Art deco',cls:'deco',f:{ru:["Золотые веера и рамка", "Золотые искры при постановке", "Звон бокала при победе"],en:["Gold fans and frame", "Gold sparks when placing", "A glass chime on winning"]},cat:'std',c:800,d:{ru:'Золотые веера, чёрный лак и строгие заглавные',en:'Gold fans, black lacquer and sharp capitals'},v:{'--red':'#163a43','--cr':'#F2EDDF','--card':'#FFFBF0','--mus':'#E3C56B','--teal':'#1F4E5A','--cr2':'#e3dac4','--mut':'#5d6a6b'}},
- {ru:'Мятные 60-е',en:'Mint sixties',cls:'mint',f:{ru:["Горошек и круглые формы", "Конфетти при постановке", "Свой звук «поставить»"],en:["Polka dots and round shapes", "Confetti when placing", "Its own placing sound"]},cat:'std',c:600,d:{ru:'Горошек, круглые формы и мятная доска',en:'Polka dots, round shapes and a mint board'},v:{'--red':'#E07B39','--cr':'#E6F2E9','--card':'#FBFFFC','--mus':'#F2C14E','--teal':'#3E8E87','--cr2':'#cde3d3','--mut':'#5b6f62'}},
+ {ru:'Ривьера',en:'Riviera',cls:'riv',f:{ru:["Плитка и морской фон", "Пузырьки при постановке персонажа", "Звук волны на крестике"],en:["Tiles and a sea backdrop", "Bubbles when you place someone", "A wave sound on crosses"]},cat:'std',c:1500,d:{ru:'Средиземноморская плитка, море и солнце',en:'Mediterranean tiles, sea and sun'},v:{'--red':'#3E8E87','--cr':'#E8F3F0','--card':'#FFFFFF','--mus':'#F2B8B0','--teal':'#5B8FC7','--cr2':'#cfe3de','--mut':'#56706b'}},
+ {ru:'Ар-деко',en:'Art deco',cls:'deco',f:{ru:["Золотые веера и рамка", "Золотые искры при постановке", "Звон бокала при победе"],en:["Gold fans and frame", "Gold sparks when placing", "A glass chime on winning"]},cat:'std',c:2000,d:{ru:'Золотые веера, чёрный лак и строгие заглавные',en:'Gold fans, black lacquer and sharp capitals'},v:{'--red':'#163a43','--cr':'#F2EDDF','--card':'#FFFBF0','--mus':'#E3C56B','--teal':'#1F4E5A','--cr2':'#e3dac4','--mut':'#5d6a6b'}},
+ {ru:'Мятные 60-е',en:'Mint sixties',cls:'mint',f:{ru:["Горошек и круглые формы", "Конфетти при постановке", "Свой звук «поставить»"],en:["Polka dots and round shapes", "Confetti when placing", "Its own placing sound"]},cat:'std',c:1500,d:{ru:'Горошек, круглые формы и мятная доска',en:'Polka dots, round shapes and a mint board'},v:{'--red':'#E07B39','--cr':'#E6F2E9','--card':'#FBFFFC','--mus':'#F2C14E','--teal':'#3E8E87','--cr2':'#cde3d3','--mut':'#5b6f62'}},
  {ru:'Скотланд-Ярд',en:'Scotland Yard',cls:'yard',f:{ru:["Лондонский туман плывёт по экрану", "Своя музыка: клавесин", "Тиканье часов и бой Биг-Бена при победе", "Газовые фонари в шапке", "Латунная рамка доски", "Клубы тумана при постановке", "Печать «SCOTLAND YARD» на газете"],en:["London fog drifting across the screen", "Its own music: harpsichord", "Clock ticks and Big Ben on winning", "Gas lamps in the header", "A brass board frame", "Fog puffs when placing", "A \u201cSCOTLAND YARD\u201d stamp on the paper"]},cat:'prem',p:'50 ⭐',d:{ru:'Лондонский кирпич, туман, зелёное сукно и латунь',en:'London brick, fog, green baize and brass'},v:{'--red':'#2F4F3A','--cr':'#E9E4D6','--card':'#F7F3E8','--mus':'#C9A44C','--teal':'#5B6F5E','--cr2':'#d6cfbd','--mut':'#5e625a'}},
  {ru:'Кабаре',en:'Cabaret',cls:'cab',f:{ru:["Бегущие огни вокруг доски", "Своя музыка: свинг", "Звуки клавиш при постановке", "Занавес открывается при входе в дело", "Золотые искры при постановке", "Дождь из лепестков роз при победе", "Огоньки рампы в шапке"],en:["Chasing lights around the board", "Its own music: swing", "Piano keys when placing", "The curtain opens as you enter a case", "Gold sparks when placing", "Rose petals rain down on winning", "Footlights in the header"]},cat:'prem',p:'50 ⭐',d:{ru:'Бархатный занавес, золотые огни сцены',en:'Velvet curtains and golden stage lights'},v:{'--red':'#7B1E2B','--cr':'#F3E6D8','--card':'#FFF6EC','--mus':'#D9A441','--teal':'#4a2f5c','--cr2':'#e6d3c0','--mut':'#6e5a52'}},
  {ru:'Снежная ночь',en:'Snowy night',cls:'snow',f:{ru:["Снегопад на всех экранах", "Своя музыка с колокольчиками", "Звон колокольчиков при постановке", "Морозные узоры по углам", "Снежинки при постановке", "Снежный вихрь при победе"],en:["Snowfall on every screen", "Its own music with sleigh bells", "Bell chimes when placing", "Frost patterns in the corners", "Snowflakes when placing", "A snow flurry on winning"]},cat:'ev',lim:'winter',p:'25 ⭐',d:{ru:'Только во время «Зимнего архива»: снегопад, ночное небо и гирлянды',en:'Winter Archive only: snowfall, night sky and fairy lights'},v:{'--red':'#2b3a55','--cr':'#EAF1F7','--card':'#FFFFFF','--mus':'#F2C14E','--teal':'#5B8FC7','--cr2':'#d3e0ea','--mut':'#5a6b7d'}}
@@ -3133,7 +3133,7 @@ SCR.shop=()=>{
  <div class="sec" id="passes">${t('passes')}</div>
  ${P('l5',SI.l5,t('lives5'),t('lives5D'),'5 ⭐',0,'#3E8E87')}${P('i1',SI.inf(S.lang==='ru'?'1ч':'1h'),t('inf1'),t('passD'),'10 ⭐',0,'#3E8E87')}${P('i3',SI.inf(S.lang==='ru'?'3ч':'3h'),t('inf3'),t('passD'),'15 ⭐',0,'#3E8E87')}${P('i24',SI.inf(S.lang==='ru'?'24ч':'24h'),t('inf24'),t('passD'),'25 ⭐',0,'#3E8E87')}${P('i168',SI.inf(S.lang==='ru'?'7д':'7d'),t('inf168'),t('passD'),'75 ⭐',0,'#3E8E87')}
  <div class="sec" id="sh-noads">${t('noAds')}</div>${P('noads',IC.noad,t('noAds'),t('noAdsD'),'100 ⭐',S.noAds)}
- <div class="sec" id="sh-coins">${t('coins')}</div>${P('c200',SI.c1,'200 '+t('coinsW'),'','25 ⭐',0,'#FBE3B3')}${P('c600',SI.c2,'600 '+t('coinsW'),'+50%','50 ⭐',0,'#FBE3B3')}${P('c1500',SI.c3,'1500 '+t('coinsW'),'+88%','100 ⭐',0,'#FBE3B3')}`;
+ <div class="sec" id="sh-coins">${t('coins')}</div>${P('c200',SI.c1,'500 '+t('coinsW'),'','25 ⭐',0,'#FBE3B3')}${P('c600',SI.c2,'1500 '+t('coinsW'),'+50%','50 ⭐',0,'#FBE3B3')}${P('c1500',SI.c3,'4000 '+t('coinsW'),'+100%','100 ⭐',0,'#FBE3B3')}`;
 };
 const SI={
  play:'<svg viewBox="0 0 32 32"><rect x="4" y="7" width="24" height="18" rx="4" fill="#F5ECD7" stroke="#1d1a17" stroke-width="2"/><path d="M13 11.5v9l8-4.5z" fill="#C8312B" stroke="#1d1a17" stroke-width="1.4" stroke-linejoin="round"/></svg>',
@@ -3148,7 +3148,7 @@ const SI={
  c2:`<svg viewBox="0 0 32 32">${[24,18,12].map(y=>`<path d="M6 ${y} v4 a10 4 0 0 0 20 0 v-4" fill="#c98f2a" stroke="#1d1a17" stroke-width="1.6"/><ellipse cx="16" cy="${y}" rx="10" ry="4" fill="#E3A83B" stroke="#1d1a17" stroke-width="1.6"/>`).join('')}</svg>`,
  c3:`<svg viewBox="0 0 32 32"><path d="M11 7 Q16 2 21 7 L19 10 Q26 14 27 22 Q27 29 16 29 Q5 29 5 22 Q6 14 13 10Z" fill="#C9935E" stroke="#1d1a17" stroke-width="1.8"/><path d="M12 10 H20" stroke="#1d1a17" stroke-width="2"/><circle cx="16" cy="20" r="5" fill="#E3A83B" stroke="#1d1a17" stroke-width="1.4"/><path d="M16 17v6" stroke="#1d1a17" stroke-width="1.6"/></svg>`
 };
-const BUY={evpass:()=>{evSt().pass=1},starter:()=>{S.owned.starter=1;S.hintInv=(S.hintInv|0)+20;S.coins+=500;S.owned.noir=1},h5:()=>{S.hintInv=(S.hintInv|0)+5},h15:()=>{S.hintInv=(S.hintInv|0)+15},h40:()=>{S.hintInv=(S.hintInv|0)+40},h100:()=>{S.hintInv=(S.hintInv|0)+100},lux:()=>{S.owned.lux=1;prevLux=false;prevDec=null;S.set.lux=true},l5:()=>{S.lives=Math.max(S.lives,0)+5},i1:()=>pass(1),i3:()=>pass(3),i24:()=>pass(24),i168:()=>pass(168),noads:()=>{S.noAds=true},c200:()=>{S.coins+=200},c600:()=>{S.coins+=600},c1500:()=>{S.coins+=1500}};
+const BUY={evpass:()=>{evSt().pass=1},starter:()=>{S.owned.starter=1;S.hintInv=(S.hintInv|0)+20;S.coins+=1000;S.owned.noir=1},h5:()=>{S.hintInv=(S.hintInv|0)+5},h15:()=>{S.hintInv=(S.hintInv|0)+15},h40:()=>{S.hintInv=(S.hintInv|0)+40},h100:()=>{S.hintInv=(S.hintInv|0)+100},lux:()=>{S.owned.lux=1;prevLux=false;prevDec=null;S.set.lux=true},l5:()=>{S.lives=Math.max(S.lives,0)+5},i1:()=>pass(1),i3:()=>pass(3),i24:()=>pass(24),i168:()=>pass(168),noads:()=>{S.noAds=true},c200:()=>{S.coins+=500},c600:()=>{S.coins+=1500},c1500:()=>{S.coins+=4000}};
 Object.keys(PACKS).forEach(id=>BUY[id]=()=>{S.owned[id]=1;S.av=withPack(S.av,id);prevPack=null});
 DECOR.forEach(D=>BUY['lux_'+D.id]=()=>{S.owned['lux_'+D.id]=1;S.set.decor=D.id;prevLux=false;prevDec=null;S.set.lux=true});
 THEMES.forEach((_,i)=>BUY['th'+i]=()=>{S.themes[i]=1;S.theme=i;prevTheme=null});
@@ -3185,6 +3185,8 @@ const AVO={
  top:[0,1,2,3,4,5,6,7,8].map(v=>({v})),
  bg:BGD.map((b,v)=>({v,pk:v===5?'noir':v===3?'riv':v===7?'sher':v===20?'spy':v===21?'capt':'',p:v>=8&&v<=11?40:v>=12&&v<=15?50:v>=16?60:0}))
 };
+// цены вещей: здесь пересчёт в новые, чем дороже была вещь, тем сильнее
+const AVP={20:60,30:100,40:150,50:200,60:250,80:350};Object.values(AVO).forEach(l=>l.forEach(o=>{if(o.p&&!o.pk)o.p=AVP[o.p]||o.p*3}));
 const NUMK=['skin','hc','top','bg','lipc','ecol','bcol','botc','shoec'],TOGGLE=['face'];
 const GROUPS=[['base','gBase',['skin']],['face','gFace',['eyes','ecol','lash','brows','bcol','mouth','lipc','face']],['hair','gHair',['hair','hc','beard','mus']],['acc','gAcc',['hat','glasses','jhead','earr','neck','pierce']],['cloth','gCloth',['outfit','pat','top','bottom','botc','shoes','shoec']],['bgg','gBg',['bg']],['packs','gPacks',['packs']]];
 const TABL={g:'gender',skin:'skin',eyes:'eyes',ecol:'ecol',lash:'lash',brows:'brows',bcol:'bcol',mouth:'mouth',lipc:'lipc',face:'face',hair:'hair',hc:'hcol',beard:'beard',mus:'mus',hat:'hat',glasses:'glasses',jhead:'jhead',earr:'earr',neck:'neck',pierce:'pierce',outfit:'outfit',pat:'pat',top:'top',bottom:'bottom',botc:'botc',shoes:'shoes',shoec:'shoec',bg:'bg',packs:'packs'};
@@ -3269,7 +3271,7 @@ SCR.profile=()=>{
  <div class="sec">${t('look')}</div>
  <div class="gwrap">${GROUPS.filter(x=>x[0]!=='packs').map(([id,l])=>`<button class="gb ${gid===id?'on':''}" data-a="go" data-s="profile" data-g="${id}">${t(l)}</button>`).join('')}</div>
  ${tabs.length>1?`<div class="twrap">${tabs.map(k=>`<button class="tb ${tab===k?'on':''}" data-a="go" data-s="profile" data-g="${gid}" data-t="${k}">${t(TABL[k])}</button>`).join('')}</div>`:''}
- <div class="card"><p class="mut legendown">${OWNB} ${t('ownedL')} · <span class="pr inl">10 ${CO}</span> ${t('priceL')}</p>${opts}</div>
+ <div class="card"><p class="mut legendown">${OWNB} ${t('ownedL')} · <span class="pr inl">60 ${CO}</span> ${t('priceL')}</p>${opts}</div>
  <div class="row"><button class="btn y" data-a="go" data-s="ach">${t('ach')}${achReady()?` <span class="badge">${achReady()}</span>`:''}</button><button class="btn w" data-a="go" data-s="settings">${t('settings')}</button></div>`;
 };
 // когда большой портрет ушёл за верх экрана, под шапкой держим маленький
@@ -3304,48 +3306,48 @@ function evSt(){const y=evDates().s.getFullYear(),k=EV.id+y;if(!S.ev||S.ev.k!==k
 const EVFREE=3;function evUnl(i){const e=evSt();return i<EVFREE||e.pass||e.paid[i]}
 const evFree3=()=>{const e=evSt();return [0,1,2].filter(i=>e.done[i]).length}
 function evCfg(i){const diff=[0,0,1,1,1,2,2,2,3,3,3,4,4,4,5][i],n=[5,5,5,6,6,6,6,7,7,7,7,7,8,8,8][i],y=evDates().s.getFullYear();return {seed:(y*977+i*7919+31)%2147483647,n,k:Engine.roomsFor(n),diff,crime:Engine.CRIMES[i%4],liar:diff>=3&&i%3===0,set:'winterset',event:i}}
-const EVMS=[[5,{c:150,h:3}],[10,{c:300,h:5}],[15,{pack:'wsleuth',h:5}]];
+const EVMS=[[5,{c:75,h:3}],[10,{c:150,h:5}],[15,{pack:'wsleuth',h:5}]];
 function evCredit(i){const e=evSt();if(e.done[i])return 0;const today_=evDay()===i;const g=today_?2:1;e.done[i]=today_?2:1;e.seals+=g;
  const solved=Object.keys(e.done).length;let msg='';EVMS.forEach(([n,r])=>{if(solved>=n&&!e.ms[n]){e.ms[n]=1;if(r.c)S.coins+=r.c;if(r.h)S.hintInv=(S.hintInv|0)+r.h;if(r.pack)S.owned[r.pack]=1;msg+=(msg?' · ':'')+(r.pack?(S.lang==='ru'?'образ «Снежный сыщик»':'Snow Sleuth look'):'')+(r.c?'+'+r.c+' '+(S.lang==='ru'?'монет':'coins'):'')+(r.h?' +'+r.h+' '+(S.lang==='ru'?'подсказок':'hints'):'')}});return {g,msg}}
 const SEAL=`<svg viewBox="0 0 40 40" class="seal"><path d="M20 3c3 0 4 3 7 3s4 3 5 6 4 4 4 8-3 5-4 8-2 6-5 6-4 3-7 3-4-3-7-3-4-3-5-6-4-4-4-8 3-5 4-8 2-6 5-6 4-3 7-3z" fill="#C8312B" stroke="#1d1a17" stroke-width="1.6"/><circle cx="20" cy="20" r="10" fill="none" stroke="#8f1f1a" stroke-width="1.6"/><path d="M20 12l1.8 5h5l-4 3 1.6 5-4.4-3-4.4 3 1.6-5-4-3h5z" fill="#F5ECD7"/></svg>`;
 function evLockModal(i){const ru=S.lang==='ru';modal(`<div class="bigic">${SEAL}</div><h2>${ru?'Папка №'+(i+1)+' под замком':'File #'+(i+1)+' is locked'}</h2><p>${ru?'Первые 3 папки — бесплатно. Остальные открываются пропуском события или по одной за монеты.':'The first 3 files are free. Unlock the rest with the event pass or one by one for coins.'}</p>
  <div class="card evpassc"><b>${ru?'Пропуск «Зимнего архива»':'Winter Archive pass'}</b><span class="mut">${ru?'Все 12 папок, подарки за 5/10/15 и образ «Снежный сыщик»':'All 12 files, gifts for 5/10/15 and the Snow Sleuth look'}</span><button class="btn y" data-a="buy" data-id="evpass">40 ⭐</button></div>
- <button class="btn w" data-a="evcoin" data-i="${i}" ${S.coins<150?'disabled':''}>${ru?'Открыть эту папку':'Unlock this file'} · 150 ${CO}</button><button class="btn w" data-a="mclose">${t('cancel')}</button>`)}
+ <button class="btn w" data-a="evcoin" data-i="${i}" ${S.coins<250?'disabled':''}>${ru?'Открыть эту папку':'Unlock this file'} · 250 ${CO}</button><button class="btn w" data-a="mclose">${t('cancel')}</button>`)}
 const SNOWTRO=`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#5B6FA8" stroke="#1d1a17" stroke-width="1.6"/><g stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M20 7v26M8.7 13.5l22.6 13M8.7 26.5l22.6-13"/><path d="M16 9l4 3 4-3M16 31l4-3 4 3M8 18l4.5 1-1 4.5M32 22l-4.5-1 1-4.5M8.5 22.5l4-2.5-.5-4.5M31.5 17.5l-4 2.5.5 4.5" fill="none"/></g><circle cx="20" cy="20" r="3" fill="#F2C14E" stroke="#1d1a17"/></svg>`;
 SCR.event=()=>{const ru=S.lang==='ru',d=evActive(),e=evSt(),day=evDay(),solved=Object.keys(e.done).length,have=e.seals-e.spent;
  if(!d)return `<h1>${L(EV)}</h1><div class="card"><p>${ru?'Событие закончилось. Следующее — скоро!':'The event has ended. The next one is coming soon!'}</p></div>`;
  const fold=i=>{const st=e.done[i]?'done':i>day?'lock':i===day?'today':'open',dt=new Date(evDates().s.getTime()+i*864e5);
-  const key=st!=='lock'&&st!=='done'&&!evUnl(i);return `<button class="evf ${st} ${key?'key':''} ${i<EVFREE?'free':''}" ${st==='lock'?'disabled':''} data-a="evplay" data-i="${i}" style="--r:${[-3,2,-1.5,3,-2][i%5]}deg"><span class="evn">№${i+1}</span>${key?'<span class="evk">🔑</span>':''}${i<EVFREE&&st!=='done'?`<span class="evfree">${ru?'даром':'free'}</span>`:''}${st==='done'?`<span class="evs">${SEAL}${e.done[i]>1?'<i>×2</i>':''}</span>`:st==='lock'?`<span class="evl">🔒</span><small>${dt.getDate()}.${dt.getMonth()+1}</small>`:`<small>${st==='today'?(ru?'Сегодня ×2':'Today ×2'):key?'150 '+CO:(ru?'Открыто':'Open')}</small>`}</button>`};
+  const key=st!=='lock'&&st!=='done'&&!evUnl(i);return `<button class="evf ${st} ${key?'key':''} ${i<EVFREE?'free':''}" ${st==='lock'?'disabled':''} data-a="evplay" data-i="${i}" style="--r:${[-3,2,-1.5,3,-2][i%5]}deg"><span class="evn">№${i+1}</span>${key?'<span class="evk">🔑</span>':''}${i<EVFREE&&st!=='done'?`<span class="evfree">${ru?'даром':'free'}</span>`:''}${st==='done'?`<span class="evs">${SEAL}${e.done[i]>1?'<i>×2</i>':''}</span>`:st==='lock'?`<span class="evl">🔒</span><small>${dt.getDate()}.${dt.getMonth()+1}</small>`:`<small>${st==='today'?(ru?'Сегодня ×2':'Today ×2'):key?'250 '+CO:(ru?'Открыто':'Open')}</small>`}</button>`};
  return `<div class="evhead"><div class="evsnow"></div><h1>${L(EV)}</h1><p>${ru?'Праздничные дела предновогоднего города: каток, почта, пряничная, ёлочный зал.':'Holiday cases from a town before New Year: the rink, the post office, the gingerbread kitchen, the tree hall.'}</p><span class="evleft">⏳ ${evLeftTxt(1)}</span><div class="evart">${furnSVG('xtree')}${furnSVG('gifts')}${furnSVG('snowman')}</div><button class="ib evi" data-a="evinfo" aria-label="?">${IC.qmark}</button></div>
  <div class="card evhow"><b>${ru?'Как это работает':'How it works'}</b>
   <p><i>1</i><span>${ru?'Это 15 праздничных дел. Каждый день открывается новая папка.':'There are 15 holiday cases. A new file opens every day.'}</span></p>
   <p><i class="g">2</i><span>${ru?'<b>Папки 1–3 бесплатные.</b> Раскрой их и получи трофей.':'<b>Files 1–3 are free.</b> Solve them to earn a trophy.'}</span></p>
-  <p><i class="y">3</i><span>${e.pass?(ru?'<b>Папки 4–15 твои:</b> пропуск куплен.':'<b>Files 4–15 are yours:</b> you own the pass.'):(ru?`<b>Папки 4–15 платные:</b> 150 ${CO} за одну или 40 ⭐ сразу за все.`:`<b>Files 4–15 are paid:</b> 150 ${CO} each or 40 ⭐ for all of them.`)}</span></p>
+  <p><i class="y">3</i><span>${e.pass?(ru?'<b>Папки 4–15 твои:</b> пропуск куплен.':'<b>Files 4–15 are yours:</b> you own the pass.'):(ru?`<b>Папки 4–15 платные:</b> 250 ${CO} за одну или 40 ⭐ сразу за все.`:`<b>Files 4–15 are paid:</b> 250 ${CO} each or 40 ⭐ for all of them.`)}</span></p>
   <p><i>4</i><span>${ru?'За 5, 10 и 15 раскрытых дел — подарки. Играть можно до 7 января.':'Gifts for 5, 10 and 15 solved cases. Play until January 7.'}</span></p></div>
  <div class="card evprog"><div class="evbar"><i style="width:${solved/15*100}%"></i>${EVMS.map(([n,r])=>`<span class="evm ${e.ms[n]?'got':''}" style="left:${n/15*100}%"><b>${r.pack?avatar(withPack(S.av,r.pack),{bg:1}):SI.h3}</b><small>${n}</small></span>`).join('')}</div><p class="mut">${ru?`Раскрыто ${solved} из 15`:`${solved} of 15 solved`}</p></div>
  <div class="card evtro ${evFree3()>=3?'got':''}"><span class="evtrob">${SNOWTRO}</span><span><b>${ru?'Трофей «Снежинка сыщика»':'Trophy “Sleuth’s Snowflake”'}</b><small class="mut">${evFree3()>=3?(ru?'Получен! Висит в агентстве на стене трофеев':'Earned! It hangs on your agency trophy wall'):(ru?`Раскрой 3 бесплатные папки · ${evFree3()}/3`:`Solve the 3 free files · ${evFree3()}/3`)}</small></span></div>
  <div class="sec">${ru?'Бесплатные папки':'Free files'}</div><div class="evgrid ev3">${[0,1,2].map(fold).join('')}</div>
  <div class="sec">${e.pass?(ru?'Папки по пропуску':'Pass files'):(ru?'Платные папки':'Paid files')}</div><div class="evgrid">${[...Array(EV.n).keys()].slice(EVFREE).map(fold).join('')}</div>
- ${evSt().pass?'':`<div class="card evpassc"><b>${ru?'Пропуск «Зимнего архива»':'Winter Archive pass'}</b><span class="mut">${ru?'Откроет папки 4–15, подарки за 5/10/15 и образ «Снежный сыщик». Или открывай папки по одной за 150 монет.':'Unlocks files 4–15, gifts for 5/10/15 and the Snow Sleuth look. Or unlock files one by one for 150 coins.'}</span><button class="btn y" data-a="buy" data-id="evpass">40 ⭐</button></div>`}
+ ${evSt().pass?'':`<div class="card evpassc"><b>${ru?'Пропуск «Зимнего архива»':'Winter Archive pass'}</b><span class="mut">${ru?'Откроет папки 4–15, подарки за 5/10/15 и образ «Снежный сыщик». Или открывай папки по одной за 250 монет.':'Unlocks files 4–15, gifts for 5/10/15 and the Snow Sleuth look. Or unlock files one by one for 250 coins.'}</span><button class="btn y" data-a="buy" data-id="evpass">40 ⭐</button></div>`}
  <div class="card evseal"><span class="evsl">${SEAL}<b>${have}</b></span><span>${ru?'3 печати = 1 подсказка':'3 seals = 1 hint'}</span><button class="btn sm y" data-a="evswap" ${have>=3?'':'disabled'}>${ru?'Обменять':'Exchange'}</button></div>
  ${Object.keys(PACKS).filter(id=>PACKS[id].lim).some(id=>!S.owned[id])?`<div class="sec">${ru?'Образы — только сейчас':'Looks — only now'}</div><div class="evshop">${Object.keys(PACKS).filter(id=>PACKS[id].lim).map(id=>`<div class="pcard">${avatar(withPack(S.av,id),{bg:1})}<b>${L(PACKS[id])}</b>${S.owned[id]?`<span class="mut">✓</span>`:`<span class="limb">⏳ ${evLeftTxt(1)}</span><button class="btn sm w" data-a="tryon" data-id="${id}">${t('tryOn')}</button><button class="btn sm y" data-a="buy" data-id="${id}">${PACKS[id].p}</button>`}</div>`).join('')}</div>`:''}`};
 /* ===== daily & weekly quests ===== */
 const QD=[
- {id:'win2',g:2,ru:'Раскрой 2 дела',en:'Solve 2 cases',r:40},
- {id:'nohint',g:1,ru:'Раскрой дело без подсказок',en:'Solve a case without hints',r:40},
- {id:'clean',g:1,ru:'Раскрой дело без ошибок',en:'Solve a case without mistakes',r:40},
- {id:'fast',g:1,ru:'Раскрой дело быстрее, чем за 3 минуты',en:'Solve a case in under 3 minutes',r:50},
- {id:'dcase',g:1,ru:'Раскрой дело дня',en:'Solve the case of the day',r:40},
- {id:'quick',g:1,ru:'Сыграй в быструю игру',en:'Play a quick case',r:30},
- {id:'hard',g:1,ru:'Раскрой дело сложностью «Тяжело» или выше',en:'Solve a case on Hard or above',r:60},
- {id:'nodet',g:1,ru:'Раскрой дело без детектора ошибок',en:'Solve a case without the error detector',r:30}];
+ {id:'win2',g:2,ru:'Раскрой 2 дела',en:'Solve 2 cases',r:15},
+ {id:'nohint',g:1,ru:'Раскрой дело без подсказок',en:'Solve a case without hints',r:15},
+ {id:'clean',g:1,ru:'Раскрой дело без ошибок',en:'Solve a case without mistakes',r:15},
+ {id:'fast',g:1,ru:'Раскрой дело быстрее, чем за 3 минуты',en:'Solve a case in under 3 minutes',r:20},
+ {id:'dcase',g:1,ru:'Раскрой дело дня',en:'Solve the case of the day',r:15},
+ {id:'quick',g:1,ru:'Сыграй в быструю игру',en:'Play a quick case',r:10},
+ {id:'hard',g:1,ru:'Раскрой дело сложностью «Тяжело» или выше',en:'Solve a case on Hard or above',r:25},
+ {id:'nodet',g:1,ru:'Раскрой дело без детектора ошибок',en:'Solve a case without the error detector',r:10}];
 const QW=[
- {id:'win10',g:10,ru:'Раскрой 10 дел',en:'Solve 10 cases',r:150},
- {id:'nohint5',g:5,ru:'5 дел без подсказок',en:'5 cases without hints',r:150},
- {id:'clean5',g:5,ru:'5 дел без ошибок',en:'5 cases without mistakes',r:150},
- {id:'dcase4',g:4,ru:'4 дела дня за неделю',en:'4 cases of the day this week',r:200},
- {id:'fast3',g:3,ru:'3 дела быстрее, чем за 3 минуты',en:'3 cases in under 3 minutes',r:180},
- {id:'hard3',g:3,ru:'3 дела «Тяжело» или выше',en:'3 cases on Hard or above',r:200}];
+ {id:'win10',g:10,ru:'Раскрой 10 дел',en:'Solve 10 cases',r:60},
+ {id:'nohint5',g:5,ru:'5 дел без подсказок',en:'5 cases without hints',r:60},
+ {id:'clean5',g:5,ru:'5 дел без ошибок',en:'5 cases without mistakes',r:60},
+ {id:'dcase4',g:4,ru:'4 дела дня за неделю',en:'4 cases of the day this week',r:80},
+ {id:'fast3',g:3,ru:'3 дела быстрее, чем за 3 минуты',en:'3 cases in under 3 minutes',r:70},
+ {id:'hard3',g:3,ru:'3 дела «Тяжело» или выше',en:'3 cases on Hard or above',r:80}];
 function qPick(pool,n,seed){const R=Engine.rng(seed),a=pool.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n).map(x=>x.id)}
 function qSt(){const dk=today(),wk=weekKey();S.qs=S.qs||{};
  if(!S.qs.d||S.qs.d.k!==dk)S.qs.d={k:dk,ids:qPick(QD,3,hashS(dk)),p:{},got:{},all:0};
@@ -3358,7 +3360,7 @@ const qLeft=w=>{const n=new Date(),e=w?new Date(n.getFullYear(),n.getMonth(),n.g
 SCR.quests=()=>{const ru=S.lang==='ru',q=qSt();
  const blk=(b,P,w)=>{const done=b.ids.filter(id=>b.got[id]).length;return `<div class="card qcard"><div class="qhd"><b>${w?(ru?'Задания недели':'Weekly tasks'):(ru?'Задания дня':'Daily tasks')}</b><span class="mut">⏳ ${qLeft(w)}</span></div>
   ${b.ids.map(id=>{const o=P.find(z=>z.id===id),v=Math.min(o.g,b.p[id]|0),ok=v>=o.g,got=b.got[id];return `<div class="qrow ${got?'got':''}"><span class="qtx"><b>${L(o)}</b><i class="bar"><i style="width:${v/o.g*100}%"></i></i><small>${v}/${o.g}</small></span>${got?'<span class="qok">✓</span>':`<button class="btn sm ${ok?'y':'w'}" data-a="qclaim" data-w="${w?1:0}" data-id="${id}" ${ok?'':'disabled'}>${IC.coin.replace('<svg','<svg width="16" height="16"')} ${o.r}</button>`}</div>`}).join('')}
-  <div class="qall ${b.all?'got':''}"><span>${SI.h3}<b>${ru?'Все три':'All three'}: ${w?(ru?'5 подсказок + 200 монет':'5 hints + 200 coins'):(ru?'1 подсказка + 50 монет':'1 hint + 50 coins')}</b></span>${b.all?'<span class="qok">✓</span>':`<button class="btn sm ${done===3?'y':'w'}" data-a="qall" data-w="${w?1:0}" ${done===3?'':'disabled'}>${done}/3</button>`}</div></div>`};
+  <div class="qall ${b.all?'got':''}"><span>${SI.h3}<b>${ru?'Все три':'All three'}: ${w?(ru?'5 подсказок + 80 монет':'5 hints + 80 coins'):(ru?'1 подсказка + 20 монет':'1 hint + 20 coins')}</b></span>${b.all?'<span class="qok">✓</span>':`<button class="btn sm ${done===3?'y':'w'}" data-a="qall" data-w="${w?1:0}" ${done===3?'':'disabled'}>${done}/3</button>`}</div></div>`};
  return `<h1 style="margin:4px 0 12px">${ru?'Задания':'Tasks'}</h1>${blk(q.d,QD,0)}${blk(q.w,QW,1)}<p class="demo">${ru?'Задания обновляются каждый день и каждый понедельник.':'Tasks refresh every day and every Monday.'}</p>`};
 const LINES={
 mary:{ru:[
@@ -3613,7 +3615,7 @@ en:[
 
 const STAFF=[
  {id:'mary',p:RECUR[0],c:8,b:{ru:'Каждый день — 1 бесплатная подсказка',en:'1 free hint every day'}},
- {id:'luigi',p:RECUR[1],c:12,b:{ru:'+5 монет за каждое дело без ошибок',en:'+5 coins for every case without mistakes'}},
+ {id:'luigi',p:RECUR[1],c:12,b:{ru:'+3 монеты за каждое дело без ошибок',en:'+3 coins for every case without mistakes'}},
  {id:'vivian',p:RECUR[2],c:16,b:{ru:'Раз в день +1 жизнь',en:'+1 life once a day'}},
  {id:'dougherty',p:RECUR[3],c:20,b:{ru:'+1 проверка детектора ошибок в каждом деле',en:'+1 error-detector check in every case'}}];
 const hired=id=>!!(S.staff&&S.staff[id]);
@@ -3731,13 +3733,13 @@ function ctlHTML(){const dl=detMax()-(G.det||0);
  <button class="cb" data-a="det" aria-label="${t('detT')}">${IC.magn}<small>${t('det')}</small><i class="cbn ${dl?'':'z'}">${dl}</i></button>
  <button class="cb" data-a="restartq" aria-label="${t('restart')}">${IC.redo}<small>${t('restart')}</small></button>
  <button class="cb" data-a="howto" aria-label="${t('helpS')}">${IC.qmark}<small>${t('helpS')}</small></button>`}
-function hintBtn(){const left=freeLeft(),inv=S.hintInv|0;return `${IC.bulb}<span>${t('hint')}</span><small>${left?t('hintLeft')+' · '+left:inv?t('hintInv')+' · '+inv:'10 '+CO}</small>`}
+function hintBtn(){const left=freeLeft(),inv=S.hintInv|0;return `${IC.bulb}<span>${t('hint')}</span><small>${left?t('hintLeft')+' · '+left:inv?t('hintInv')+' · '+inv:'50 '+CO}</small>`}
 function noHints(){const al=adHintsLeft();modal(`<div class="bigic">${IC.bulb.replace('width=\"18\" height=\"18\"','width=\"44\" height=\"44\"')}</div><h2>${t('noHintsT')}</h2><p>${t('noHintsD')}</p>
- ${al?`<button class="btn t" data-a="adhint">▶ ${t('adHint')} · +2</button>`:''}<button class="btn y" data-a="mgo" data-s="shop" data-anchor="sh-hints">${t('toShopH')}</button><button class="btn w" data-a="hintcoin" ${S.coins<10?'disabled':''}>${t('hintCoin')}</button><button class="btn w" data-a="mclose">${t('cancel')}</button>`)}
+ ${al?`<button class="btn t" data-a="adhint">▶ ${t('adHint')} · +2</button>`:''}<button class="btn y" data-a="mgo" data-s="shop" data-anchor="sh-hints">${t('toShopH')}</button><button class="btn w" data-a="hintcoin" ${S.coins<50?'disabled':''}>${t('hintCoin')}</button><button class="btn w" data-a="mclose">${t('cancel')}</button>`)}
 const freeLeft=()=>{const k=today();if(!S.frH||S.frH.k!==k)S.frH={k,n:0};return Math.max(0,3-S.frH.n)};
 const adHintsLeft=()=>{const k=today();if(!S.adH||S.adH.k!==k)S.adH={k,n:0};return Math.max(0,5-S.adH.n)};
 function hint(){
- if(freeLeft()>0){S.frH.n++}else{if(S.hintInv>0){S.hintInv--}else if(G.coinOk){G.coinOk=0;if(S.coins<10){toast(t('coinsNot'));return}S.coins-=10;hud()}else{return noHints()}}
+ if(freeLeft()>0){S.frH.n++}else{if(S.hintInv>0){S.hintInv--}else if(G.coinOk){G.coinOk=0;if(S.coins<50){toast(t('coinsNot'));return}S.coins-=50;hud()}else{return noHints()}}
  const pz=G.pz,ru=S.lang==='ru',n=pz.n;let p=G.sel,msg,k='good',cells=[];
  const nm=q=>`<b>${pname(pz,q)}</b>`,fm=q=>pfem(pz,q);
  const cellN=c=>{const r=Math.floor(c/n),cc=c%n,rm=Engine.ROOMS[pz.rooms[pz.room[c]]][S.lang];return ru?`ряд ${r+1}, колонка ${cc+1} (${rm})`:`row ${r+1}, column ${cc+1} (${rm})`};
@@ -3821,14 +3823,14 @@ function win(){
  const dk=String(pz.diff);if(!S.times.diff[dk]||sec<S.times.diff[dk])S.times.diff[dk]=sec;S.times.total=(S.times.total||0)+sec;S.times.n=(S.times.n||0)+1;
  let coins,prev=0;
  let dres=0;
- if(G.daily){coins=30+pz.diff*10;dres=dComplete(G.daily);S.dc.done[G.daily]=st;if(S.dc.streak%7===0)coins+=100}
- else if(q){coins=10+pz.diff*5;S.stats.quick++;if(G.cfg&&G.cfg.event!==undefined){const r=evCredit(G.cfg.event);if(r){G.evR=r}}}
+ if(G.daily){coins=15+pz.diff*5;dres=dComplete(G.daily);S.dc.done[G.daily]=st;if(S.dc.streak%7===0)coins+=50}
+ else if(q){coins=5+pz.diff*3;S.stats.quick++;if(G.cfg&&G.cfg.event!==undefined){const r=evCredit(G.cfg.event);if(r){G.evR=r}}}
  else{prev=S.best[l]||0;if(st>prev){S.stars+=st-prev;S.week.stars+=st-prev;S.best[l]=st}
-  coins=prev?10:20+st*10+pz.diff*10;
+  coins=prev?3:5+st*5+pz.diff*5;
   if(!prev){S.stats.solved++;if(st===3)S.stats.perfect++;if(!G.hints)S.stats.nohint++}
   S.level=Math.max(S.level,Math.min(l+1,LEVELS))}
- const cmb=S.combo&&Date.now()-S.combo.ts<45*60e3?S.combo.n:0;S.combo={n:G.wrongs?0:cmb+1,ts:Date.now()};const mult=G.wrongs?1:S.combo.n>=3?2:S.combo.n===2?1.5:1;coins=Math.round(coins*mult);G.mult=mult;G.cmbN=S.combo.n;
- if(!G.wrongs&&hired('luigi'))coins+=5;
+ const cmb=S.combo&&Date.now()-S.combo.ts<45*60e3?S.combo.n:0;S.combo={n:G.wrongs?0:cmb+1,ts:Date.now()};const mult=G.wrongs?1:S.combo.n>=3?1.5:S.combo.n===2?1.25:1;coins=Math.round(coins*mult);G.mult=mult;G.cmbN=S.combo.n;
+ if(!G.wrongs&&hired('luigi'))coins+=3;
  qEvent({hints:G.hints,wrongs:G.wrongs,sec:elapsed(),daily:!!G.daily,quick:!!q,event:G.cfg&&G.cfg.event!==undefined,diff:pz.diff,det:G.det|0});
  S.coins+=coins;S.cur=null;S.wins++;S.stats.all=(S.stats.all|0)+1;if(!G.wrongs)S.stats.first=(S.stats.first|0)+1;if(!G.hints)S.stats.nh2=(S.stats.nh2|0)+1;if(G.daily)S.stats.dailyW=(S.stats.dailyW|0)+1;
  if(!G.daily&&S.wins>ADFREE&&(q||l<LEVELS)){S.adPts=Math.floor(S.adPts||0)+1;if(S.adPts>=ADEVERY[pz.diff]&&Date.now()-(S.adTs||0)>4*60e3)S.adDue=true}
@@ -3856,7 +3858,7 @@ function win(){
  <ul class="npst"><li class="${newRec&&prevT?'hot':''}">⏱ <b>${fmtT(sec)}</b> <small>${recTxt}</small></li><li>${IC.bulb} <b>${G.hints|0}</b> <small>${ru?'подсказок':'hints'}</small></li><li>✕ <b>${G.wrongs|0}</b> <small>${ru?'ошибок':'mistakes'}</small></li><li>${IC.magn} <b>${G.det|0}</b> <small>${ru?'проверок':'checks'}</small></li></ul></div></div>
  ${q?'':`<div class="stars npstars">${[1,2,3].map(k=>IC.star.replace('<svg',`<svg class="${k<=st?'':'off'}"`)).join('')}</div>`}
  <div class="npstamp">${ru?'РАСКРЫТО':'SOLVED'}</div></div>
- ${G.cmbN>=2?`<div class="combo">🔥 ${ru?`Серия без ошибок: ${G.cmbN} подряд · монеты ×${G.mult}`:`Clean streak: ${G.cmbN} in a row · coins ×${G.mult}`}</div>`:G.cmbN===1?`<div class="combo soft">🔥 ${ru?'Следующее дело без ошибок — монеты ×1,5':'Next case without mistakes — coins ×1.5'}</div>`:''}
+ ${G.cmbN>=2?`<div class="combo">🔥 ${ru?`Серия без ошибок: ${G.cmbN} подряд · монеты ×${G.mult}`:`Clean streak: ${G.cmbN} in a row · coins ×${G.mult}`}</div>`:G.cmbN===1?`<div class="combo soft">🔥 ${ru?'Следующее дело без ошибок — монеты ×1,25':'Next case without mistakes — coins ×1.25'}</div>`:''}
  <div class="rew"><span class="pill">${IC.coin}+${coins}</span>${!q&&st>prev?`<span class="pill">${IC.coup}+${st-prev}</span>`:''}</div>
  ${rkUp?`<div class="rankup">${rankBadge(rkA.i)}<span><small>${ru?'Новое звание!':'New rank!'}</small><b>${rkA.name}</b></span></div>`:`<div class="wrank">${rankHTML()}</div>`}
  ${G.evR?`<div class="wach evwin">${SEAL}<b>+${G.evR.g} ${ru?(G.evR.g>1?'печати':'печать'):(G.evR.g>1?'seals':'seal')}</b>${G.evR.msg?`<small>🎁 ${G.evR.msg}</small>`:''}</div>`:''}
@@ -3876,7 +3878,7 @@ function prodInfo(id){
  if(PACKS[id])return {n:t('packs')+' «'+L(PACKS[id])+'»',p:PACKS[id].p,pv:avPair(withPack(S.av,id))};
  if(/^th\d+$/.test(id)){const i=+id.slice(2);return {n:t('theme')+' «'+L(THEMES[i])+'»',p:THEMES[i].p,pv:`<div class="cfprev wide">${themePreview(i)}</div>`}}
  if(id.startsWith('lux_')){const D=DECOR.find(x=>'lux_'+x.id===id);return {n:t('luxP')+' · '+L(D),p:'25 ⭐'}}
- const M={evpass:[S.lang==='ru'?'Пропуск «Зимнего архива»':'Winter Archive pass','40 ⭐'],starter:[t('starterT'),'35 ⭐'],h5:[t('hintN')(5),'15 ⭐'],h15:[t('hintN')(15),'35 ⭐'],h40:[t('hintN')(40),'75 ⭐'],h100:[t('hintN')(100),'150 ⭐'],lux:[t('luxAll'),'75 ⭐'],l5:[t('lives5'),'5 ⭐'],i1:[t('inf1'),'10 ⭐'],i3:[t('inf3'),'15 ⭐'],i24:[t('inf24'),'25 ⭐'],i168:[t('inf168'),'75 ⭐'],noads:[t('noAds'),'100 ⭐'],c200:['200 '+t('coinsW'),'25 ⭐'],c600:['600 '+t('coinsW'),'50 ⭐'],c1500:['1500 '+t('coinsW'),'100 ⭐']};
+ const M={evpass:[S.lang==='ru'?'Пропуск «Зимнего архива»':'Winter Archive pass','40 ⭐'],starter:[t('starterT'),'35 ⭐'],h5:[t('hintN')(5),'15 ⭐'],h15:[t('hintN')(15),'35 ⭐'],h40:[t('hintN')(40),'75 ⭐'],h100:[t('hintN')(100),'150 ⭐'],lux:[t('luxAll'),'75 ⭐'],l5:[t('lives5'),'5 ⭐'],i1:[t('inf1'),'10 ⭐'],i3:[t('inf3'),'15 ⭐'],i24:[t('inf24'),'25 ⭐'],i168:[t('inf168'),'75 ⭐'],noads:[t('noAds'),'100 ⭐'],c200:['500 '+t('coinsW'),'25 ⭐'],c600:['1500 '+t('coinsW'),'50 ⭐'],c1500:['4000 '+t('coinsW'),'100 ⭐']};
  const m=M[id]||[id,''];return {n:m[0],p:m[1]};
 }
 function tsTxtPz(pz,c){const s=Engine.factText(pz,c,S.lang);return S.lang==='ru'?'Я '+s:/^(was|stood)/.test(s)?'I '+s:'I was '+s}
@@ -3951,7 +3953,7 @@ function adPreload(n=0){
 }
 const adWarm=()=>{if(inTG&&S.adOk===1)loadAds().then(ok=>ok&&adPreload())};
 let adAfter=null;
-function askAds(after){adAfter=after||null;const ru=S.lang==='ru';sheet(`<p><b>${ru?'Можно показывать рекламу?':'Is it OK to show ads?'}</b><br>${ru?'Благодаря ей игра бесплатная. Сеть Monetag использует cookie и данные устройства.':'They keep the game free. The Monetag network uses cookies and device data.'}</p><div class="row2"><button class="btn sm y" data-a="adyes">${ru?'Да':'Yes'}</button><button class="btn sm y" data-a="adno">${ru?'Нет':'No'}</button></div><details><summary>${ru?'Подробнее':'Details'}</summary><p>${ru?'Ролик может появиться после раскрытого дела, не чаще раза в несколько дел, или по твоей кнопке за награду. Monetag может получать IP-адрес и данные об устройстве и подбирать по ним рекламу. Без согласия можно играть как обычно. Изменить решение: Настройки → Реклама. Если тебе меньше 15 лет, спроси родителей.':'A video may appear after a solved case, at most once every few cases, or when you tap a button for a reward. Monetag may receive your IP address and device data and use them to select ads. You can play as usual without ads. Change your mind in Settings → Ads. If you are under 15, ask a parent.'} <a href="legal.html" data-a="adlegal">${ru?'Политика конфиденциальности':'Privacy policy'}</a></p></details>`,1)}
+function askAds(after){adAfter=after||null;const ru=S.lang==='ru';sheet(`<p><b>${ru?'Игра бесплатная благодаря рекламе. Показывать?':'Ads keep the game free. Show them?'}</b><br>${ru?'Она редкая. Monetag использует cookie и данные устройства.':'They are rare. Monetag uses cookies and device data.'}</p><div class="row2"><button class="btn sm y" data-a="adyes">${ru?'Да, хорошо':'Yes, fine'}</button><button class="btn sm y" data-a="adno">${ru?'Нет, спасибо':'No, thanks'}</button></div><details><summary>${ru?'Подробнее':'Details'}</summary><p>${ru?'Ролик может появиться после раскрытого дела, не чаще раза в несколько дел, или по твоей кнопке за награду. Monetag может получать IP-адрес и данные об устройстве и подбирать по ним рекламу. Без согласия можно играть как обычно. Изменить решение: Настройки → Реклама. Если тебе меньше 15 лет, спроси родителей.':'A video may appear after a solved case, at most once every few cases, or when you tap a button for a reward. Monetag may receive your IP address and device data and use them to select ads. You can play as usual without ads. Change your mind in Settings → Ads. If you are under 15, ask a parent.'} <a href="legal.html" data-a="adlegal">${ru?'Политика конфиденциальности':'Privacy policy'}</a></p></details>`,1)}
 // плашка снизу; must — закрыть можно только ответом
 function sheet(html,must){modal(html);const o=$('ov');o.classList.add('sheet');if(must)o.classList.add('must')}
 const lifeReward=()=>{S.lives=Math.max(S.lives,Math.min(MAXL,S.lives+1));save();hud();toast(t('lifeAd'))};
@@ -3986,7 +3988,7 @@ function showAd(reward){
  let n=5;modal(`<span class="mut">${t('ad')}</span><div class="adbox">${t('adDemo')}<div style="font-size:40px;margin-top:8px" id="adn">${n}</div></div><button class="btn w" id="adc" disabled data-a="adclose">${t('close')}</button>`);
  const iv=setInterval(()=>{n--;const e=$('adn');if(!e){clearInterval(iv);return}e.textContent=n;if(n<=0){clearInterval(iv);$('adc').disabled=false;if(typeof reward==='function'){reward()}else if(reward){S.lives=Math.min(MAXL,S.lives+1);save();hud();toast(t('lifeAd'))}}},1000);
 }
-const DAILY=[{c:20},{c:40},{c:60,l:1},{c:80},{c:100},{c:120,l:1},{c:200,inf:1}];
+const DAILY=[{c:10},{c:15},{c:20,l:1},{c:25},{c:30},{c:40,l:1},{c:75,inf:1}];
 function coinStack(n){let g='';for(let i=0;i<n;i++){const y=33-i*5;g+=`<path d="M8 ${y} v4 a12 5 0 0 0 24 0 v-4" fill="#c98f2a" stroke="${K}" stroke-width="1.5"/><ellipse cx="20" cy="${y}" rx="12" ry="5" fill="${MU}" stroke="${K}" stroke-width="1.5"/>`}return `<svg viewBox="0 0 40 42">${g}</svg>`}
 const CHEST=`<svg viewBox="0 0 64 48"><g stroke="${K}" stroke-width="2.2" stroke-linejoin="round"><path d="M8 20 Q8 6 32 6 Q56 6 56 20Z" fill="#a8693a"/><rect x="8" y="20" width="48" height="24" rx="2" fill="#8A5A3B"/><path d="M8 20h48" /><rect x="28" y="6" width="8" height="38" fill="${MU}"/><rect x="26" y="18" width="12" height="11" rx="2" fill="${MU}"/></g><circle cx="32" cy="24" r="2" fill="${K}"/><path d="M52 4l2 4 4 1-4 2-2 4-2-4-4-2 4-1z" fill="${MU}"/><path d="M10 2l1.5 3 3 1-3 1.5L10 11 8.5 7.5 5 6l3.5-1z" fill="#fff"/></svg>`;
 const rewardTxt=r=>`+${r.c} ${t('coinsW')}`+(r.l?` · ${t('lifeAd')}`:'')+(r.inf?` · ${t('inf1')}`:'');
@@ -4024,13 +4026,13 @@ function restoreOwn(id){
  else if(/^th\d+$/.test(id))S.themes[+id.slice(2)]=1;else if(id==='lux'||id.startsWith('lux_')||PACKS[id])S.owned[id]=1}
 // возврат звёзд: убрать купленное. Расходуемое списываем не ниже нуля
 function revokeItem(id){
- const H={h5:5,h15:15,h40:40,h100:100},C={c200:200,c600:600,c1500:1500},T={i1:1,i3:3,i24:24,i168:168};
+ const H={h5:5,h15:15,h40:40,h100:100},C={c200:500,c600:1500,c1500:4000},T={i1:1,i3:3,i24:24,i168:168};
  const hints=n=>{S.hintInv=Math.max(0,(S.hintInv|0)-n)},coins=n=>{S.coins=Math.max(0,S.coins-n)};
  const look=p=>{if(!S.owned[p])return;if(packWorn(p)){const d=fresh().av;Object.keys(PACKS[p].set).forEach(k=>{if(d[k]===undefined)delete S.av[k];else S.av[k]=d[k]})}delete S.owned[p]};
  if(H[id])hints(H[id]);else if(C[id])coins(C[id]);else if(T[id])S.passUntil=Math.max(0,(S.passUntil||0)-T[id]*3600e3);
  else if(id==='l5'){const full=S.lives>=MAXL;S.lives=Math.max(0,S.lives-5);if(full&&S.lives<MAXL)S.livesTs=Date.now()}
  else if(id==='noads')S.noAds=false;else if(id==='evpass')evSt().pass=0;
- else if(id==='starter'){hints(20);coins(500);look('noir');delete S.owned.starter}
+ else if(id==='starter'){hints(20);coins(1000);look('noir');delete S.owned.starter}
  else if(/^th\d+$/.test(id)){const n=+id.slice(2);delete S.themes[n];if(S.theme===n)S.theme=0}
  else if(PACKS[id])look(id);else if(id==='lux'||id.startsWith('lux_'))delete S.owned[id]}
 let paySyncing=null;
@@ -4135,7 +4137,7 @@ const A={
  tournext:()=>{TOUR.i++;tourStep()},
  tourskip:()=>tourEnd(),
  tourreset:()=>{S.tour={};save();go('home');setTimeout(()=>startTour('home'),400)},
- cfok:d=>{const c=JSON.parse(d.c);if(c.k==='av'){const k=c.ak,o=AVO[k].find(x=>String(x.v)===String(c.av));if(S.coins<o.p){toast(t('coinsNot'));return}S.coins-=o.p;S.owned['i_'+o.v+k]=1;closeModal();toast(t('bought'));A.avset({k,v:c.av})}else if(c.k==='task')A.task({id:c.id,ok:1});else if(c.k==='dfreeze')A.dfreeze({ok:1});else if(c.k==='staff'){const x=STAFF.find(z=>z.id===c.id);if(S.stars<x.c){toast(t('needStars'));return}S.stars-=x.c;S.staff=S.staff||{};S.staff[x.id]=1;closeModal();sfx('win');S.staffDay=null;staffDaily();render()}else if(c.k==='th'){const th=THEMES[c.i];if(S.coins<th.c){toast(t('coinsNot'));return}S.coins-=th.c;S.themes[c.i]=1;S.theme=c.i;prevTheme=null;closeModal();sfx('coin');toast(t('bought'));render()}else if(c.k==='evf'){if(S.coins<150){toast(t('coinsNot'));return}S.coins-=150;evSt().paid[c.i]=1;closeModal();sfx('coin');A.evplay({i:String(c.i)})}},
+ cfok:d=>{const c=JSON.parse(d.c);if(c.k==='av'){const k=c.ak,o=AVO[k].find(x=>String(x.v)===String(c.av));if(S.coins<o.p){toast(t('coinsNot'));return}S.coins-=o.p;S.owned['i_'+o.v+k]=1;closeModal();toast(t('bought'));A.avset({k,v:c.av})}else if(c.k==='task')A.task({id:c.id,ok:1});else if(c.k==='dfreeze')A.dfreeze({ok:1});else if(c.k==='staff'){const x=STAFF.find(z=>z.id===c.id);if(S.stars<x.c){toast(t('needStars'));return}S.stars-=x.c;S.staff=S.staff||{};S.staff[x.id]=1;closeModal();sfx('win');S.staffDay=null;staffDaily();render()}else if(c.k==='th'){const th=THEMES[c.i];if(S.coins<th.c){toast(t('coinsNot'));return}S.coins-=th.c;S.themes[c.i]=1;S.theme=c.i;prevTheme=null;closeModal();sfx('coin');toast(t('bought'));render()}else if(c.k==='evf'){if(S.coins<250){toast(t('coinsNot'));return}S.coins-=250;evSt().paid[c.i]=1;closeModal();sfx('coin');A.evplay({i:String(c.i)})}},
  homenew:()=>{const l=+S.cur.l;S.cur=null;save();go('intro',{l})},
  homecont:()=>{const c=S.cur;if(c.daily)return A.dplay();if(c.quick)return startGame({quick:true,cfg:c.cfg},c);openCase(c.l)},
  homedrop:()=>{S.cur=null;render()},
@@ -4151,7 +4153,7 @@ const A={
  channel:()=>{try{TG.openTelegramLink(TG_CHANNEL)}catch(e){window.open(TG_CHANNEL)}},
  remind:()=>{if(S.rem)return remSet(false);const ru=S.lang==='ru';if(TG.requestWriteAccess&&(!TG.isVersionAtLeast||TG.isVersionAtLeast('6.9')))TG.requestWriteAccess(ok=>ok?remSet(true):toast(ru?'Без разрешения бот не сможет написать':'The bot cannot write without permission',3000));else remSet(true)},
  dplay:()=>{const k=today(),cfg=dailyCfg(k);if(S.cur&&S.cur.daily===k)return startGame({quick:true,cfg},S.cur);startGame({quick:true,cfg})},
- dfreeze:d=>{if(S.dc.fr>=3)return;if(S.coins<150){toast(t('coinsNot'));return}if(!d.ok)return confirmBuy({k:'dfreeze'},`<div class="bigic">${IC.ice}</div>`,t('freeze'),'150 '+CO);closeModal();S.coins-=150;S.dc.fr++;tune([600,900]);render()},
+ dfreeze:d=>{if(S.dc.fr>=3)return;if(S.coins<200){toast(t('coinsNot'));return}if(!d.ok)return confirmBuy({k:'dfreeze'},`<div class="bigic">${IC.ice}</div>`,t('freeze'),'200 '+CO);closeModal();S.coins-=200;S.dc.fr++;tune([600,900]);render()},
  savecopy:async()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));try{await navigator.clipboard.writeText(code);toast(t('copied2'))}catch(e){modal(`<h2>${t('saveT')}</h2><textarea class="svc" readonly>${code}</textarea><button class="btn w" data-a="mclose">${t('close')}</button>`)}},
  saveload:()=>modal(`<h2>${t('saveLoad')}</h2><textarea class="svc" id="svc"></textarea><button class="btn" data-a="saveloadok">${t('saveLoad')}</button><button class="btn w" data-a="mclose">${t('cancel')}</button>`),
  saveloadok:()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob($('svc').value.trim()))));if(!d||!d.ver)throw 0;load({S:d});closeModal();toast(t('saveOk'));go('home')}catch(e){toast(t('saveBad'))}},
@@ -4159,11 +4161,11 @@ const A={
  stalk:d=>{staffNext(d.id);sfx('tick');const y=window.scrollY,sx=(document.querySelector('.rstrip')||{}).scrollLeft;render();window.scrollTo(0,y);const r=document.querySelector('.rstrip');if(r&&sx)r.scrollLeft=sx},
  shire:d=>{const x=STAFF.find(z=>z.id===d.id);if(S.stars<x.c){toast(t('needStars'));return}if(!d.ok)return confirmBuy({k:'staff',id:x.id},`<div class="cfprev">${avatar(Object.assign({g:x.p.g},genAv(x.p)),{bg:1})}</div>`,(S.lang==='ru'?'Нанять: ':'Hire: ')+L(x.p)+'<br><small class="mut">'+L(x.b)+'</small>',x.c+' '+IC.coup.replace('<svg','<svg width="18" height="18" style="vertical-align:-3px"'))},
  qclaim:d=>{const q=qSt(),b=+d.w?q.w:q.d,P=+d.w?QW:QD,o=P.find(z=>z.id===d.id);if(b.got[o.id]||(b.p[o.id]|0)<o.g)return;b.got[o.id]=1;S.coins+=o.r;sfx('coin');render()},
- qall:d=>{const q=qSt(),b=+d.w?q.w:q.d;if(b.all||!b.ids.every(id=>b.got[id]))return;b.all=1;if(+d.w){S.hintInv=(S.hintInv|0)+5;S.coins+=200}else{S.hintInv=(S.hintInv|0)+1;S.coins+=50}sfx('win');toast(S.lang==='ru'?'Награда получена!':'Reward claimed!');render()},
+ qall:d=>{const q=qSt(),b=+d.w?q.w:q.d;if(b.all||!b.ids.every(id=>b.got[id]))return;b.all=1;if(+d.w){S.hintInv=(S.hintInv|0)+5;S.coins+=80}else{S.hintInv=(S.hintInv|0)+1;S.coins+=20}sfx('win');toast(S.lang==='ru'?'Награда получена!':'Reward claimed!');render()},
  dcat:d=>{S.dcat=d.v;const y=window.scrollY;render();window.scrollTo(0,y)},
  thcoin:d=>{const i=+d.v,th=THEMES[i];if(S.coins<th.c){toast(t('coinsNot'));return}confirmBuy({k:'th',i},`<div class="cfprev wide">${themePreview(i)}</div>`,t('theme')+' «'+L(th)+'»',th.c+' '+CO)},
  evplay:d=>{const i=+d.i;if(i>evDay())return;if(!evUnl(i))return evLockModal(i);const cfg=evCfg(i);if(S.cur&&S.cur.quick&&S.cur.cfg&&S.cur.cfg.event===i)return startGame({quick:true,cfg},S.cur);startGame({quick:true,cfg})},
- evcoin:d=>{const i=+d.i;confirmBuy({k:'evf',i},`<div class="bigic">${SEAL}</div>`,(S.lang==='ru'?'Папка №':'File #')+(i+1),'150 '+CO)},
+ evcoin:d=>{const i=+d.i;confirmBuy({k:'evf',i},`<div class="bigic">${SEAL}</div>`,(S.lang==='ru'?'Папка №':'File #')+(i+1),'250 '+CO)},
  evswap:()=>{const e=evSt();if(e.seals-e.spent<3)return;e.spent+=3;S.hintInv=(S.hintInv|0)+1;sfx('coin');toast(S.lang==='ru'?'+1 подсказка':'+1 hint');render()},
  fold:d=>{S.fold=S.fold||{};S.fold[d.s]=S.fold[d.s]?0:1;const y=scrollY;render();scrollTo(0,y)},
  evinfo:()=>{const ru=S.lang==='ru';modal(`<h2>${L(EV)}</h2><div class="evrules"><p>${SEAL}<span>${ru?'Каждый день открывается новая папка. Раскрой дело — получи печать. В день открытия — две.':'A new file opens every day. Solve the case for a seal — two on its opening day.'}</span></p><p>${SI.h1}<span>${ru?'3 печати меняются на 1 подсказку.':'3 seals trade for 1 hint.'}</span></p><p>${SI.h3}<span>${ru?'За 5, 10 и 15 раскрытых папок — подарки. За все 15 — образ «Снежный сыщик».':'Gifts for 5, 10 and 15 solved files. All 15 unlock the Snow Sleuth look.'}</span></p><p>⏳<span>${ru?'Пропущенные папки можно раскрыть позже, пока идёт событие.':'You can catch up on missed files while the event lasts.'}</span></p></div><button class="btn" data-a="mclose">${t('ok')}</button>`)},
@@ -4315,7 +4317,7 @@ if(inTG){
    if(!had&&!c){const lc=(u.language_code||'').slice(0,2);S.lang=['ru','uk','be','kk'].includes(lc)?'ru':'en';
     if(!S.name&&u.first_name)S.name=String(u.first_name).slice(0,16);save();document.documentElement.lang=S.lang;render();
     const go1=window.afterFirst;window.afterFirst=()=>{if(window.refGift){window.refGift();window.refGift=null;if(go1)setTimeout(()=>{const iv=setInterval(()=>{if(!$('ov')){clearInterval(iv);go1()}},400)},1600)}else if(go1)go1()};
-    modal(`<div id="langm" class="bigic">${IC.bulb.replace('<svg','<svg width="44" height="44"')}</div><h2>Язык · Language</h2>${(S.lang==='ru'?['ru','en']:['en','ru']).map((l,i)=>`<button class="btn ${i?'w':'y'}" data-a="langpick" data-v="${l}">${l==='ru'?'Русский':'English'}</button>`).join('')}`)}
+    modal(`<div id="langm" class="bigic">${IC.bulb.replace('<svg','<svg width="44" height="44"')}</div><h2>Язык · Language</h2>${(S.lang==='ru'?['ru','en']:['en','ru']).map((l,i)=>`<button class="btn ${i?'w':'y'}" data-a="langpick" data-v="${l}">${l==='ru'?'Русский':'English'}</button>`).join('')}<p class="mut" style="font-size:12px;margin:12px 0 0">${S.lang==='ru'?'Начиная игру, ты принимаешь <a href="legal.html" data-a="adlegal" style="color:inherit">условия и политику конфиденциальности</a>':'By starting, you accept the <a href="legal.html" data-a="adlegal" style="color:inherit">terms and privacy policy</a>'}</p>`)}
    else if(window.afterFirst){const f=window.afterFirst;window.afterFirst=null;f()}
    tkStart();ping();setTimeout(adWarm,4000);chatWatch();
    paySync().then(n=>{if(n)toast(t('bought'))},()=>{})})};
