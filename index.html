@@ -2925,6 +2925,14 @@ const TASKS=[
 const ROOMN=[['Кабинет','Office'],['Архив','Archive'],['Фотолаборатория','Darkroom'],['Комната улик','Evidence room'],['Гостиная для клиентов','Client lounge'],['Библиотека','Library'],['Лаборатория','Lab'],['Мансарда','Attic']];
 const roomName=i=>{const r=ROOMN[i%ROOMN.length];return t('roomN')+' '+(i+1)+' · '+(S.lang==='ru'?r[0]:r[1])};
 const tasksDone=()=>TASKS.filter(x=>S.tasks[x.id]!==undefined).length;
+// все 12 вещей на месте: следующая комната открывается сама
+const roomFull=()=>tasksDone()>=TASKS.length&&(S.rooms||[]).length+1<ROOMN.length;
+function openRoom(){if(!roomFull())return;S.rooms=S.rooms||[];const i=S.rooms.length,ru=S.lang==='ru',old={tasks:JSON.parse(JSON.stringify(S.tasks)),tvar:JSON.parse(JSON.stringify(S.tvar))};
+ S.rooms.push(old);S.tasks={room:0,sign:S.tasks.sign};S.tvar={};save();render();tune([523,659,784,1046]);
+ modal(`<h2>${ru?`«${ROOMN[i][0]}» готов!`.replace(/«(Фотолаборатория|Комната улик|Гостиная для клиентов|Библиотека|Лаборатория|Мансарда)» готов!/,'«$1» готова!'):`${ROOMN[i][1]} is ready!`}</h2><div class="office small">${office(old.tasks,S.agencyName||t('agencyDefault'),null,S.lang,null,old.tvar)}</div><p>${ru?`Открылась новая комната: <b>«${ROOMN[i+1][0]}»</b>. Вывеска уже там, остальное обставишь за купоны.`:`A new room is open: <b>${ROOMN[i+1][1]}</b>. The sign is already there, furnish the rest with coupons.`}</p><p class="mut">${ru?'Готовая комната остаётся в агентстве. Нажми на неё, чтобы посмотреть или поменять стиль.':'The finished room stays in the agency. Tap it to look around or change its style.'}</p><button class="btn y" data-a="mclose">${ru?'Смотреть новую комнату':'See the new room'}</button>`)}
+const roomAuto=()=>{if(screen==='agency'&&!$('ov')&&!$('adpz')&&roomFull())openRoom()};
+// показать в ленте ту комнату, которую обставляем сейчас
+const stripCur=()=>{const s=document.querySelector('.rstrip'),c=s&&s.querySelector('.rcard.cur');if(c)s.scrollLeft=c.offsetLeft-s.firstElementChild.offsetLeft};
 const nextTask=()=>TASKS.find(x=>S.tasks[x.id]===undefined);
 const RANKS=[[0,'Стажёр','Trainee'],[3,'Сыщик','Sleuth'],[10,'Детектив','Detective'],[25,'Инспектор','Inspector'],[50,'Старший инспектор','Chief Inspector'],[100,'Комиссар','Commissioner'],[200,'Легенда сыска','Legend of the Yard'],[350,'Мастер дедукции','Master of Deduction'],[500,'Гранд-детектив','Grand Detective'],[750,'Тень Скотланд-Ярда','Shadow of the Yard'],[1000,'Живая легенда','Living Legend']];
 function rankOf(w){w=w|0;let i=0;RANKS.forEach((r,k)=>{if(w>=r[0])i=k});const r=RANKS[i],nx=RANKS[i+1],L1=RANKS[RANKS.length-1];
@@ -2941,8 +2949,8 @@ const ACH=[
  {id:'perf',ru:'Чистая работа',en:'Clean work',dr:'3 дела на 3 звезды',de:'3 cases with 3 stars',g:3,v:()=>S.stats.perfect,r:15},
  {id:'nohint',ru:'Своим умом',en:'All by myself',dr:'5 дел без подсказок',de:'5 cases without hints',g:5,v:()=>S.stats.nohint,r:15},
  {id:'quick',ru:'Быстрый ум',en:'Quick mind',dr:'5 быстрых дел',de:'5 quick cases',g:5,v:()=>S.stats.quick,r:10},
- {id:'reno',ru:'Новосёл',en:'Moving in',dr:'3 вещи в агентстве',de:'3 agency items',g:3,v:tasksDone,r:10},
- {id:'agency',ru:'Своё агентство',en:'My own agency',dr:'Обустрой всё агентство',de:'Fit out the whole agency',g:12,v:tasksDone,r:50},
+ {id:'reno',ru:'Новосёл',en:'Moving in',dr:'3 вещи в агентстве',de:'3 agency items',g:3,v:()=>(S.rooms||[]).length?3:tasksDone(),r:10},
+ {id:'agency',ru:'Своё агентство',en:'My own agency',dr:'Обставь комнату целиком',de:'Fit out a whole room',g:12,v:()=>(S.rooms||[]).length?12:tasksDone(),r:50},
  {id:'daily',ru:'Постоянство',en:'Regular',dr:'Заходи 3 дня подряд',de:'Visit 3 days in a row',g:3,v:()=>S.streak,r:15},
  {id:'winter3',ru:'Снежинка сыщика',en:'Sleuth\'s Snowflake',dr:'Раскрой 3 бесплатные зимние папки',de:'Solve the 3 free winter files',g:3,v:()=>S.ev?[0,1,2].filter(i=>S.ev.done&&S.ev.done[i]).length:0,r:20},
  {id:'stylish',ru:'Модник',en:'Stylish',dr:'Купи вещь для персонажа',de:'Buy a character item',g:1,v:()=>Object.keys(S.owned).filter(k=>k!=='i_fedorahat').length?1:0,r:10}
@@ -3052,7 +3060,7 @@ function render(){
  m.innerHTML=(SCR[screen]||SCR.home)();
  if(screen==='game'){drawBoard();requestAnimationFrame(drawStrings)}
  if(screen==='season')requestAnimationFrame(drawSeasonStrings);
- syncRows();stickers();
+ syncRows();stickers();if(screen==='agency'){stripCur();setTimeout(roomAuto,350)}
  save();
 }
 const eurN=p=>parseFloat(String(p).replace(/[^\d,]/g,'').replace(',','.'))||0;
@@ -3261,17 +3269,18 @@ SCR.agency=()=>{
  <div class="sec" style="margin-top:4px">${t('styleAll')}</div><div class="chips" style="margin-bottom:12px">${STYLES.map((s,i)=>`<button class="chip stc" data-a="styleall" data-v="${i}">${swatch(s)}${L(s)}</button>`).join('')}</div>
  <div class="task"><span class="tx">${t('walls')}</span><button class="btn sm w" data-a="stylepick" data-id="room">${swatch(STYLES[S.tasks.room|0])} ${L({ru:MODELS.wall[S.tvar.wall|0][0],en:MODELS.wall[S.tvar.wall|0][1]})}</button></div>
  ${TASKS.map(x=>{const dn=S.tasks[x.id]!==undefined;return `<div class="task ${dn?'dn':''}"><span class="tx">${dn?'✓ ':''}${L(x)}</span>${dn?`<button class="btn sm w" data-a="stylepick" data-id="${x.id}">${swatch(STYLES[S.tasks[x.id]|0])} ${L({ru:MODELS[x.id][S.tvar[x.id]|0][0],en:MODELS[x.id][S.tvar[x.id]|0][1]})}</button>`:`<button class="btn sm ${S.stars>=x.c&&x===nt?'y':'w'}" data-a="task" data-id="${x.id}" ${x===nt?'':'disabled'}>${x.c} ${IC.coup.replace('<svg','<svg width="18" height="18"')}</button>`}</div>`}).join('')}
- <div class="card progc"><div class="row"><b>${t('agencyProgT')}</b><b class="nf">${tasksDone()} / ${TASKS.length}</b></div><div class="bar" style="margin:8px 0"><i style="width:${tasksDone()/TASKS.length*100}%"></i></div><span class="mut">${tasksDone()<TASKS.length?t('agencyProgD'):t('chDone2')}</span>${tasksDone()>=TASKS.length?`<button class="btn y" data-a="newroom" style="margin-top:10px">${t('newRoom')}: ${roomName((S.rooms||[]).length+1).split(' · ')[1]}</button>`:''}</div>
+ <div class="card progc"><div class="row"><b>${t('agencyProgT')}</b><b class="nf">${tasksDone()} / ${TASKS.length}</b></div><div class="bar" style="margin:8px 0"><i style="width:${tasksDone()/TASKS.length*100}%"></i></div><span class="mut">${tasksDone()<TASKS.length?t('agencyProgD'):(S.lang==='ru'?'Все комнаты агентства обставлены. Отличная работа!':'Every room of the agency is furnished. Great work!')}</span></div>
 
  <div class="sec">${t('trophies')} <small class="mut">${Object.keys(S.best).length}/${LEVELS}</small></div><p class="mut" style="margin:-4px 0 8px">${t('trophiesD')}</p><div class="twall">${S.ev&&[0,1,2].every(i=>S.ev.done&&S.ev.done[i])?`<span class="tro evtrow" title="${S.lang==='ru'?'Снежинка сыщика':'Sleuth’s Snowflake'}">${SNOWTRO}</span>`:''}${[...Array(LEVELS)].map((_,i)=>S.best[i+1]?`<button class="tro" data-a="tro" data-i="${i}">${troSVG(i)}</button>`:`<span class="tro lock">${i+1}</span>`).join('')}</div>`;
 };
 const swatch=s=>`<span class="swt"><i style="background:${s.m}"></i><i style="background:${s.a}"></i><i style="background:${s.t}"></i></span>`;
-function stylePicker(id){
+function stylePicker(id,ri){
+ const past=ri!==undefined&&ri!=='',W=past?S.rooms[+ri]:S,RI=past?` data-ri="${ri}"`:'';
  const x=TASKS.find(y=>y.id===id),M=MODELS[id];
- modal(`<h2>${x?L(x):t('walls')}</h2><div class="office small">${office(S.tasks,S.agencyName||t('agencyDefault'),null,S.lang,null,S.tvar)}</div>
- ${(id==='room'?[['wall','wallM'],['floor','floorM']]:M?[[id,'chooseModel']]:[]).map(([mk,lab])=>`<p class="mut" style="margin:8px 0 6px">${t(lab)}</p><div class="chips" style="justify-content:center">${MODELS[mk].map((m,i)=>`<button class="chip ${(S.tvar[mk]|0)===i?'on':''}" data-a="modelsel" data-id="${mk}" data-r="${id}" data-v="${i}">${S.lang==='ru'?m[0]:m[1]}</button>`).join('')}</div>`).join('')}
- <p class="mut" style="margin:8px 0">${t('chooseStyle')}</p><div class="stgrid">${STYLES.map((s,i)=>`<button class="stopt ${(S.tasks[id]|0)===i?'on':''}" data-a="stylesel" data-id="${id}" data-v="${i}">${swatch(s)}<b>${L(s)}</b></button>`).join('')}</div>
- <button class="btn" data-a="mclose">${t('done')}</button>`);
+ modal(`<h2>${x?L(x):t('walls')}</h2><div class="office small">${office(W.tasks,S.agencyName||t('agencyDefault'),null,S.lang,null,W.tvar)}</div>
+ ${(id==='room'?[['wall','wallM'],['floor','floorM']]:M?[[id,'chooseModel']]:[]).map(([mk,lab])=>`<p class="mut" style="margin:8px 0 6px">${t(lab)}</p><div class="chips" style="justify-content:center">${MODELS[mk].map((m,i)=>`<button class="chip ${(W.tvar[mk]|0)===i?'on':''}" data-a="modelsel" data-id="${mk}" data-r="${id}" data-v="${i}"${RI}>${S.lang==='ru'?m[0]:m[1]}</button>`).join('')}</div>`).join('')}
+ <p class="mut" style="margin:8px 0">${t('chooseStyle')}</p><div class="stgrid">${STYLES.map((s,i)=>`<button class="stopt ${(W.tasks[id]|0)===i?'on':''}" data-a="stylesel" data-id="${id}" data-v="${i}"${RI}>${swatch(s)}<b>${L(s)}</b></button>`).join('')}</div>
+ <button class="btn" ${past?`data-a="roomview" data-i="${ri}"`:'data-a="mclose"'}>${t('done')}</button>`);
 }
 function renameModal(){
  modal(`<h2>${t('signName')}</h2><input class="inp" id="agn" maxlength="22" value="${esc(S.agencyName)}" placeholder="${t('agencyDefault')}"><button class="btn" data-a="renameok">${t('save')}</button><button class="btn w" data-a="mclose">${t('cancel')}</button>`);
@@ -4445,7 +4454,7 @@ const A={
  savecopy:async()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));try{await navigator.clipboard.writeText(code);toast(t('copied2'))}catch(e){modal(`<h2>${t('saveT')}</h2><textarea class="svc" readonly>${code}</textarea><button class="btn w" data-a="mclose">${t('close')}</button>`)}},
  saveload:()=>modal(`<h2>${t('saveLoad')}</h2><textarea class="svc" id="svc"></textarea><button class="btn" data-a="saveloadok">${t('saveLoad')}</button><button class="btn w" data-a="mclose">${t('cancel')}</button>`),
  saveloadok:()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob($('svc').value.trim()))));if(!d||!d.ver)throw 0;load({S:d});closeModal();toast(t('saveOk'));go('home')}catch(e){toast(t('saveBad'))}},
- mclose:()=>closeModal(),
+ mclose:()=>{closeModal();if(screen==='agency')setTimeout(roomAuto,150)},
  erone:d=>{const c=+d.c,p=+d.p;push();G.pen[c]=(G.pen[c]||[]).filter(q=>q!==p);if(!G.pen[c].length)delete G.pen[c];closeModal();sfx('erase');refreshGame()},
  erall:d=>{const c=+d.c;push();delete G.pen[c];G.xs=G.xs.filter(x=>x!==c);closeModal();sfx('erase');refreshGame()},
  stalk:d=>{staffNext(d.id);sfx('tick');const y=window.scrollY,sx=(document.querySelector('.rstrip')||{}).scrollLeft;render();window.scrollTo(0,y);const r=document.querySelector('.rstrip');if(r&&sx)r.scrollLeft=sx},
@@ -4479,17 +4488,16 @@ const A={
  adset:()=>{if(S.adOk===1){S.adOk=0;save();ping();render();toast(S.lang==='ru'?'Согласие отозвано':'Consent withdrawn')}else askAds()},
  adclose:()=>{closeModal();const cb=adCb;adCb=null;cb&&cb()},
  task:d=>{const x=TASKS.find(y=>y.id===d.id);if(S.stars<x.c){toast(t('needStars'));return}if(!d.ok)return confirmBuy({k:'task',id:x.id},'',L(x),x.c+' '+IC.coup.replace('<svg','<svg width="18" height="18" style="vertical-align:-3px"'));closeModal();S.stars-=x.c;S.tasks[x.id]=0;tune([392,523,659]);render();if(x.id==='sign')renameModal();else stylePicker(x.id)},
- stylepick:d=>stylePicker(d.id),
- newroom:()=>{if(tasksDone()<TASKS.length)return;S.rooms=S.rooms||[];S.rooms.push({tasks:JSON.parse(JSON.stringify(S.tasks)),tvar:JSON.parse(JSON.stringify(S.tvar))});S.tasks={room:0,sign:S.tasks.sign};S.tvar={};tune([523,659,784,1046]);window.scrollTo(0,0);render()},
- roomview:d=>{const r=S.rooms[+d.i];modal(`<h2>${roomName(+d.i)}</h2><div class="office">${office(r.tasks,S.agencyName||t('agencyDefault'),null,S.lang,null,r.tvar)}</div><button class="btn" data-a="mclose">${t('ok')}</button>`)},
+ stylepick:d=>stylePicker(d.id,d.ri),
+ roomview:d=>{const i=+d.i,r=S.rooms[i],ru=S.lang==='ru';modal(`<h2>${roomName(i)}</h2><div class="office">${office(r.tasks,S.agencyName||t('agencyDefault'),null,S.lang,null,r.tvar)}</div><p class="mut" style="margin:10px 0 6px">${ru?'Нажми на вещь, чтобы поменять её вид:':'Tap an item to change its look:'}</p><div class="chips" style="justify-content:center">${[{id:'room',ru:'Стены и пол',en:'Walls and floor'}].concat(TASKS).map(x=>`<button class="chip" data-a="stylepick" data-id="${x.id}" data-ri="${i}">${L(x)}</button>`).join('')}</div><button class="btn" data-a="mclose">${t('ok')}</button>`)},
  tro:d=>{const i=+d.i,st=STORY[i];modal(`<div class="tbig">${troSVG(i)}</div><h2>«${L({ru:st.t[0],en:st.t[1]})}»</h2><p class="mut">${t('case')} №${i+1}</p><p class="stick">${L({ru:st.k[0],en:st.k[1]})}</p><button class="btn" data-a="mclose">${t('ok')}</button>`)},
  decor:d=>{S.set.decor=d.v;prevDec=null;prevLux=false;const y=window.scrollY;render();window.scrollTo(0,y);if(d.v!=='off')toast(t('decOnT'),2600)},
  luxtog:()=>{S.set.lux=S.set.lux===false;render()},
  luxprev:d=>{prevLux=true;prevDec=d.v||null;S.set.lux=true;render()},
  luxallprev:()=>{prevLux=true;prevLuxAll=true;prevDec=activeDecor()?null:'newyear';S.set.lux=true;const y=window.scrollY;render();window.scrollTo(0,y)},
  luxx:()=>{prevLux=false;prevDec=null;render()},
- stylesel:d=>{S.tasks[d.id]=+d.v;save();render();stylePicker(d.id)},
- modelsel:d=>{S.tvar[d.id]=+d.v;save();render();stylePicker(d.r||d.id)},
+ stylesel:d=>{(d.ri?S.rooms[+d.ri]:S).tasks[d.id]=+d.v;save();render();stylePicker(d.id,d.ri)},
+ modelsel:d=>{(d.ri?S.rooms[+d.ri]:S).tvar[d.id]=+d.v;save();render();stylePicker(d.r||d.id,d.ri)},
  styleall:d=>{Object.keys(S.tasks).forEach(k=>S.tasks[k]=+d.v);tune([500,700]);render()},
  rename:renameModal,
  renameok:()=>{S.agencyName=($('agn').value||'').trim().slice(0,22);closeModal();render()},
