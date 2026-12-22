@@ -3978,19 +3978,26 @@ function hintCalc(){
  const fs=pz.clues.filter(c=>c.p===p&&!c.ts).map(c=>'«'+(c.q!==undefined?pname(pz,c.p)+' ':'')+Engine.factText(pz,c,S.lang)+'»');
  const cl=fs.length?(ru?(fs.length>1?'Улики: ':'Улика: '):(fs.length>1?'Clues: ':'Clue: '))+fs.join(', ')+'. ':'';
  const step=(st,cells,msg,x)=>Object.assign({p,k:'good',cells,st,msg,done:()=>{G.hs[p]=Object.assign({lv:st,left:A},x)}});
- const LG=hintLogic(p),easy=LG.first>=0&&!own?(ru?` По логике проще начать с другого героя: ${nm(LG.first)}.`:` It is easier to start with ${nm(LG.first)}.`):'';
+ const LG=hintLogic(p),easy=pz.liar&&G.place[pz.clues.find(c=>c.lie).p]!==pz.sol[pz.clues.find(c=>c.lie).p]?'':LG.first>=0&&!own?(ru?` По логике проще начать с другого героя: ${nm(LG.first)}.`:` It is easier to start with ${nm(LG.first)}.`):'';
+ // дела с лжецом: пока лжец не найден, сначала направляем к нему
+ const lc=pz.liar&&pz.clues.find(c=>c.lie),LQ=lc&&G.place[lc.p]!==pz.sol[lc.p]?lc.p:-1,myTs=LQ>=0&&pz.clues.find(c=>c.ts&&c.p===p);
+ const plain=c=>{const o=Object.assign({},c);delete o.lie;return o};
+ const lieFact=LQ>=0?pz.clues.filter(c=>c.p===LQ&&!c.ts&&c.q===undefined&&c.t!=='alone'):[];
+ const selfLie=LQ>=0&&lieFact.length>0&&![...Array(n*n).keys()].some(c=>{const f=pz.furn[c];return (!f||Engine.FURN[f].walk)&&lieFact.every(k=>Engine.unaryOk(pz,k,c))&&Engine.unaryOk(pz,plain(lc),c)});
+ const lead=LQ<0?'':selfLie?(ru?' <b>Сначала найди лжеца:</b> сравни у каждого жёлтую улику и слова 💬. У одного героя они противоречат друг другу.':' <b>Find the liar first:</b> compare each yellow clue with the 💬 words. For one person they contradict each other.'):(ru?' <b>Сначала найди лжеца:</b> он был в комнате с жертвой. Кто попасть туда не мог, тот говорит правду.':' <b>Find the liar first:</b> they were in the room with the victim. Anyone who could not be there is honest.');
+ const trust=myTs&&p!==LQ&&p!==pz.victim?(ru?`${nm(p)} говорит правду, ${fm(p)?'её':'его'} словам 💬 можно верить. `:`${nm(p)} is honest, so trust the 💬 words. `):'';
  if(!h.lv){
   if(own&&A.length===1)return answer(ru?'Твои пометки верны, осталась одна клетка.':'Your notes are right: only one cell is left.');
   if(own)return step(1,A,ru?`Твои пометки верны: ${nm(p)} стоит на одной из этих клеток.`:`Your notes are right: ${nm(p)} is on one of these cells.`);
   // одну-две клетки сразу не показываем: иначе первая подсказка была бы почти ответом
-  if(A.length===1)return step(1,[],cl+(ru?`Сейчас подходит всего одна клетка. Попробуй её найти: посмотри, какие ряды и колонки уже заняты.`:`Only one cell fits right now. Try to find it: check which rows and columns are taken.`),{hid:1});
-  if(A.length===2)return step(1,[],cl+(ru?`Сейчас подходят всего 2 клетки. Попробуй их найти.`:`Only 2 cells fit right now. Try to find them.`)+easy,{hid:1});
-  return step(1,A,cl+(ru?`Сейчас ${A.length%10===1&&A.length%100!==11?'подходит':'подходят'} ${A.length} ${cw(A.length)}, они подсвечены.`:`${A.length} cells fit right now — highlighted.`)+easy);
+  if(A.length===1)return step(1,[],cl+(ru?`Сейчас подходит всего одна клетка. Попробуй её найти: посмотри, какие ряды и колонки уже заняты.`:`Only one cell fits right now. Try to find it: check which rows and columns are taken.`)+lead,{hid:1});
+  if(A.length===2)return step(1,[],cl+(ru?`Сейчас подходят всего 2 клетки. Попробуй их найти.`:`Only 2 cells fit right now. Try to find them.`)+easy+lead,{hid:1});
+  return step(1,A,cl+(ru?`Сейчас ${A.length%10===1&&A.length%100!==11?'подходит':'подходят'} ${A.length} ${cw(A.length)}, они подсвечены.`:`${A.length} cells fit right now — highlighted.`)+easy+lead);
  }
  if(h.lv>=2)return answer('');
  if(A.length===1&&!h.hid)return answer(ru?'Осталась одна подходящая клетка.':'Only one cell fits now.');
- if(A.length===1){const r=Math.floor(sol/n);return step(2,[...Array(n).keys()].map(i=>r*n+i),ru?`${nm(p)} стоит в ряду ${r+1}. Найди здесь клетку, которая подходит по уликам и где колонка ещё свободна.`:`${nm(p)} is in row ${r+1}. Find the cell here that fits the clues and where the column is still free.`)}
- const say=LG.T.find(x=>x.out.some(c=>A.includes(c))),SY=hintSay(say||{},p);
+ if(A.length===1){const r=Math.floor(sol/n);return step(2,[...Array(n).keys()].map(i=>r*n+i),trust+(ru?`${nm(p)} стоит в ряду ${r+1}. Найди здесь клетку, которая подходит по уликам и где колонка ещё свободна.`:`${nm(p)} is in row ${r+1}. Find the cell here that fits the clues and where the column is still free.`))}
+ const say=LG.T.find(x=>x.out.some(c=>A.includes(c))),SY=p===LQ?(selfLie?(ru?`Сравни у героя ${nm(p)} улику ${fs.join(', ')} и слова 💬 «Я ${Engine.factText(pz,plain(lc),'ru')}». Вместе это невозможно, значит, это и есть лжец. Он в комнате с жертвой.`:`Compare the clue ${fs.join(', ')} with the 💬 words "${Engine.factText(pz,plain(lc),'en')}". Both cannot be true, so ${nm(p)} is the liar and is in the victim's room.`):hintSay(say&&say.w!=='liar'?say:{w:'liar'},p)):trust+hintSay(say||{},p);
  if(A.length===2&&h.hid)return step(2,A,(ru?'Вот эти 2 клетки. ':'Here are the 2 cells. ')+(say?SY:(ru?'Сверь их с уликами остальных.':'Check them against the other clues.')));
  // шаг 2: убираем клетки в том порядке, в каком их закрывает логика
  const gone=[];LG.T.forEach(x=>x.out.forEach(c=>{if(A.includes(c)&&!gone.includes(c))gone.push(c)}));A.forEach(c=>{if(c!==sol&&!gone.includes(c))gone.push(c)});
@@ -4247,7 +4254,7 @@ function hdiag(o){
 function liarBody(){const ru=S.lang==='ru';
  return `<div class='lsm'><div><span class='smp'>${ru?'сидела в кресле':'sat in the armchair'}</span><small><b>${ru?'✓ Жёлтая записка — улика.':'✓ A yellow note is a clue.'}</b> ${ru?'Это всегда правда, даже у лжеца.':'It is always true, even for the liar.'}</small></div>
  <div class='no'><span class='smp q2'>💬 ${ru?'«Я не была в гостиной»':'“I was not in the living room”'}</span><small><b>${ru?'? Слова в кавычках — показания.':'? Words in quotes are a statement.'}</b> ${ru?'Говорят все, кроме жертвы. Врёт только один — преступник.':'Everyone speaks except the victim. Only one lies: the culprit.'}</small></div></div>
- <ol class='lst'>${(ru?['Расставь, кого можешь, по жёлтым уликам.','Лжец был в комнате с жертвой. Кто туда попасть не мог, тот говорит правду, и его слова — тоже улика.','Чьи слова не сходятся с полем, тот и лжец.']:['Place whoever you can using the yellow clues.','The liar was in the room with the victim. Anyone who could not be there is honest, so their words are clues too.','If those words do not match the board, that person is the liar.']).map(x=>`<li>${x}</li>`).join('')}</ol>`}
+ <ol class='lst'>${(ru?['Сравни у каждого жёлтую улику и слова 💬. Не могут быть правдой вместе? Это лжец.','Расставь, кого можешь, по жёлтым уликам.','Лжец был в комнате с жертвой. Кто туда попасть не мог, тот говорит правду, и его слова — тоже улика.','Чьи слова не сходятся с полем, тот и лжец.']:['Compare each yellow clue with the 💬 words. Cannot both be true? That is the liar.','Place whoever you can using the yellow clues.','The liar was in the room with the victim. Anyone who could not be there is honest, so their words are clues too.','If those words do not match the board, that person is the liar.']).map(x=>`<li>${x}</li>`).join('')}</ol>`}
 function liarInfo(first){const ru=S.lang==='ru';modal(`<div class='hw'><h2 style='text-align:center'>${first?(ru?'Новое: в деле есть лжец':'New: there is a liar'):(ru?'Дело с лжецом':'A case with a liar')}</h2>${liarBody()}</div><button class='btn' data-a='mclose'>${ru?'Понятно, ищу лжеца':'Got it'}</button>`)}
 function howto(){
  const ru=S.lang==='ru',G='#CFE8C8',R='#F4C6C0',Y='#F7E58C';
