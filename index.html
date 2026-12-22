@@ -3839,6 +3839,7 @@ SCR.settings=()=>`<h1 style="margin:4px 0 12px">${t('settings')}</h1>
  <div class="sec">${t('sHelp')}</div><div class="card">
  <div class="set col2"><span class="sl"><b>${t('ad')}</b><small>${S.lang==='ru'?'Согласие на рекламу Monetag':'Consent to Monetag ads'}</small></span><button class="tg ${S.adOk===1?'on':''}" data-a="adset" role="switch" aria-checked="${S.adOk===1}" aria-label="${t('ad')}"></button></div>
  <div class="set col2"><span class="sl"><b>${S.lang==='ru'?'Статистика нажатий':'Tap statistics'}</b><small>${S.lang==='ru'?'Помогает делать игру лучше. Считаем общие суммы, без имён':'Helps improve the game. Totals only, no names'}</small></span><button class="tg ${S.noTk?'':'on'}" data-a="tkset" role="switch" aria-checked="${!S.noTk}" aria-label="${S.lang==='ru'?'Статистика нажатий':'Tap statistics'}"></button></div>
+ ${TG_CHANNEL?`<div class="set"><span class="sl"><b>📣 ${S.lang==='ru'?'Канал игры':'Game channel'}</b><small>${S.lang==='ru'?'Загадки, новости и новые дела':'Puzzles, news and new cases'}</small></span><button class="btn sm w" data-a="channel">${S.lang==='ru'?'Открыть':'Open'}</button></div>`:''}
  <div class="set"><span class="sl"><b>${t('support')}</b><small>clocked.agency.game@gmail.com<br>@clocked_agency_bot · /paysupport</small></span></div>
  <div class="set"><span class="sl"><b>${t('legal')}</b><small>${t('legalSub')}</small></span><button class="btn sm w" data-a="go" data-s="legal">›</button></div></div>
  <button class="btn w" data-a="reset">${t('reset')}</button><p class="demo">${t('version')}</p>`;
@@ -4353,7 +4354,7 @@ function tkStart(){if(!payLive())return;tk('c:visit');
  setInterval(()=>{if(!document.hidden&&Date.now()-tkTouch<180e3)tk('t:'+tkScreen(),5)},5000);
  setInterval(tkSend,180e3);document.addEventListener('visibilitychange',()=>{if(document.hidden)tkSend()});addEventListener('pagehide',tkSend)}
 // канал игры: вписать ссылку, например https://t.me/clocked_detective — появится кнопка на странице «Друзья»
-const TG_CHANNEL='';
+const TG_CHANNEL='https://t.me/ClockedDetectiveAgency';
 // статистика для /stats: день входа, до какого дела дошёл, язык, согласие на рекламу
 let pingT=0,pingN=0;
 function ping(){if(!payLive())return;clearTimeout(pingT);pingT=setTimeout(async()=>{let d;
