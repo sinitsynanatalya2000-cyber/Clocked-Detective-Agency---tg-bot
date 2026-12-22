@@ -752,10 +752,29 @@ body.th-snow .bwrap{background:linear-gradient(160deg,#9fc3df,#5B6FA8)}
 .npst{list-style:none;padding:0;margin:0;font-size:12px;border-top:1px solid #1d1a17}
 .npst li{display:flex;align-items:center;gap:4px;padding:3px 0;border-bottom:1px dotted #1d1a17}.npst li svg{width:13px;height:13px}
 .npst b{font-size:14px}.npst small{color:#6f655a;font-size:10px;margin-left:auto;text-align:right}.npst .hot{background:#F2C14E}.npst .hot small{color:#1d1a17;font-weight:700}
-.npstars{margin:8px 0 0!important}.npstars svg{width:40px!important;height:40px!important}
-.npstamp{position:absolute;right:-4px;bottom:6px;border:4px double #C8312B;color:#C8312B;font:900 22px "PT Mono",monospace;letter-spacing:.1em;padding:2px 10px;border-radius:6px;background:rgba(244,236,216,.6);transform:rotate(-14deg);animation:nps .45s .85s cubic-bezier(.3,1.7,.5,1) both;mix-blend-mode:multiply}
-@keyframes nps{0%{transform:rotate(-24deg) scale(3);opacity:0}100%{transform:rotate(-14deg) scale(1);opacity:.92}}
+.npstars{margin:0!important;justify-content:flex-start;gap:2px}.npstars svg{width:32px!important;height:32px!important}
+.npstamp{position:static;flex:none;margin-left:auto;white-space:nowrap;border:3px double #C8312B;color:#C8312B;font:900 17px "PT Mono",monospace;letter-spacing:.08em;padding:2px 8px;border-radius:6px;background:rgba(244,236,216,.6);transform:rotate(-5deg);animation:nps .45s .85s cubic-bezier(.3,1.7,.5,1) both;mix-blend-mode:multiply}
+@keyframes nps{0%{transform:rotate(-16deg) scale(3);opacity:0}100%{transform:rotate(-5deg) scale(1);opacity:.92}}
 .mo.wmo .rew{margin-top:14px}
+.npfoot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;margin-top:10px;padding-top:8px;border-top:2px solid #1d1a17}
+.np-yard .npstamp{font-size:12px}
+.hw{text-align:left}.hw h3{font:400 22px/1.1 Lobster,serif;margin:16px 0 6px}.hw p{margin:0 0 8px;font-size:14px;line-height:1.35}
+.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0 8px}
+.hf{margin:0;background:var(--card);border:2.5px solid var(--ink);border-radius:14px;padding:8px 6px;text-align:center}
+.hf.ok{border-color:#3E8E87}.hf.no{border-color:#C8312B}
+.hf svg.hd{display:block;width:100%;max-width:120px;height:auto;margin:0 auto 6px}
+.hf figcaption{font-size:12px;line-height:1.25}
+.hf figcaption b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;color:#fff;margin-right:5px;font-size:12px;vertical-align:-3px}
+.hf.ok figcaption b{background:#3E8E87}.hf.no figcaption b{background:#C8312B}
+.ftiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 10px}
+.ft{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:6px 2px 4px;text-align:center;font-size:11px;line-height:1.1}
+.ft svg{display:block;width:100%;max-width:40px;height:auto;margin:0 auto 2px}
+.ft i{position:absolute;top:-7px;right:-5px;width:18px;height:18px;border-radius:50%;color:#fff;font:800 11px/18px Rubik,sans-serif;font-style:normal;text-align:center}
+.ft span{display:block;font-size:10px;letter-spacing:-.02em}.ft.ok i{background:#3E8E87}.ft.no i{background:#C8312B}
+.htool{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.3;margin:8px 0}
+.htool .hi{flex:none;width:44px;height:36px;border-radius:10px;background:#1d1a17;color:#F5ECD7;display:grid;place-items:center}
+.qhelp{flex:none;width:36px;height:36px;border-radius:50%;background:var(--mus);color:var(--ink);border:3px solid var(--ink);box-shadow:2px 2px 0 var(--ink);font:800 20px/1 Rubik,sans-serif;display:grid;place-items:center}
+.qhelp:active{transform:translate(2px,2px);box-shadow:none}
 .mo.wmo .wrank .rkt small{color:#cdbfa8}.mo.wmo .wrank .rkt b{color:#F5ECD7}
 .mo.wmo .wstory{background:#3a332c;border-color:#5a5047;color:#F5ECD7}
 .mo.wmo .btn.w{background:#3a332c;color:#F5ECD7;border-color:#1d1a17}
@@ -2992,7 +3011,7 @@ SCR.quick=()=>{
 };
 SCR.game=()=>{
  const pz=G.pz,n=pz.n,all=G.place.every(c=>c>=0),C=CRIME[pz.crime];
- return `<div class="gtop"><h2>${G.daily?t('dcase'):G.cfg&&G.cfg.event!==undefined?(S.lang==='ru'?'Папка №':'File #')+(G.cfg.event+1):G.quick?t('quickCase'):t('case')+' №'+G.l}</h2>${S.combo&&S.combo.n>=1&&Date.now()-S.combo.ts<45*60e3?`<span class="gcombo" title="combo">🔥${S.combo.n}</span>`:''}<span class="gtime" aria-label="timer">⏱ <b id="gtime">${fmtT(elapsed())}</b></span>${dbadge(pz.diff)}</div>
+ return `<div class="gtop"><h2>${G.daily?t('dcase'):G.cfg&&G.cfg.event!==undefined?(S.lang==='ru'?'Папка №':'File #')+(G.cfg.event+1):G.quick?t('quickCase'):t('case')+' №'+G.l}</h2>${S.combo&&S.combo.n>=1&&Date.now()-S.combo.ts<45*60e3?`<span class="gcombo" title="combo">🔥${S.combo.n}</span>`:''}<span class="gtime" aria-label="timer">⏱ <b id="gtime">${fmtT(elapsed())}</b></span>${dbadge(pz.diff)}<button class="qhelp" data-a="howto" aria-label="${t('howto')}">?</button></div>
  <div class="ruleline">${cbadge(pz.crime)} ${t('r1')} <b>${L(C.rule)}</b></div>${pz.liar?`<div class="liarln"><b>💬 ${t('liarT')}.</b> ${t('liarRule')}</div>`:''}
  <div class="bwrap"><span class="ctape" aria-hidden="true">${S.lang==='ru'?'НЕ ПЕРЕСЕКАТЬ · ПОЛИЦИЯ · НЕ ПЕРЕСЕКАТЬ':'POLICE LINE · DO NOT CROSS · POLICE LINE'}</span><span class="cmp n">${t('north')}</span><span class="cmp s">${t('south')}</span><span class="cmp w">${t('west')}</span><span class="cmp e">${t('east')}</span>
  <div class="bframe"><span></span><div class="cn" style="grid-template-columns:repeat(${n},1fr)">${[...Array(n)].map((_,i)=>`<i>${i+1}</i>`).join('')}</div><div class="rn" style="grid-template-rows:repeat(${n},1fr)">${[...Array(n)].map((_,i)=>`<i>${i+1}</i>`).join('')}</div><div class="board" id="board" style="grid-template-columns:repeat(${n},1fr)"></div></div></div>
@@ -3688,10 +3707,15 @@ function push(){G.hist.push(snap());if(G.hist.length>60)G.hist.shift();G.fut=[]}
 const BURST={noir:['smoke',7],yard:['fog',7],cab:['gold',12],snow:['flake',10],mint:['conf',12],riv:['bub',8],deco:['gold',10]};
 function burst(c){if(S.set.calm)return;const b=BURST[thCls()];if(!b)return;const el=document.querySelector('[data-c="'+c+'"]');if(!el)return;const r=el.getBoundingClientRect();
  for(let i=0;i<b[1];i++){const p=document.createElement('i');p.className='pt pt-'+b[0];const a=Math.random()*Math.PI*2,d=18+Math.random()*30;p.style.left=(r.left+r.width/2+scrollX)+'px';p.style.top=(r.top+r.height/2+scrollY)+'px';p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',(Math.sin(a)*d-(b[0]==='bub'||b[0]==='smoke'||b[0]==='fog'?20:0))+'px');p.style.setProperty('--h',(Math.random()*360|0));p.style.animationDelay=(Math.random()*.08)+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),1100)}}
+function eraseMenu(c){
+ const pz=G.pz,ru=S.lang==='ru',pn=G.pen[c]||[];
+ modal(`<h2>${ru?'Кого стереть?':'Erase which one?'}</h2><p class="mut" style="margin:0 0 10px">${ru?'В клетке несколько заметок. Нажми на того, кого нужно убрать.':'This cell has several notes. Tap the one to remove.'}</p><div class="opts" style="justify-content:center;margin-bottom:6px">${pn.map(q=>`<button class="opt" data-a="erone" data-c="${c}" data-p="${q}" aria-label="${pname(pz,q)}">${pav(pz,q)}</button>`).join('')}</div><button class="btn" data-a="erall" data-c="${c}">${ru?'Стереть всё в клетке':'Erase the whole cell'}</button><button class="btn w" data-a="mclose">${t('cancel')}</button>`);
+}
 function cellTap(c,el){
  const pz=G.pz,f=pz.furn[c],occ=G.place.indexOf(c);
  if(G.mode==='er'){
   if(occ<0&&!G.xs.includes(c)&&!(G.pen[c]&&G.pen[c].length)){toast(t('erEmpty'));return}
+  if(occ<0&&(G.pen[c]||[]).length>1){eraseMenu(c);return}
   push();if(occ>=0){G.place[occ]=-1;G.sel=occ}else{G.xs=G.xs.filter(x=>x!==c);delete G.pen[c]}sfx('erase');refreshGame();return}
  if(f&&!Engine.FURN[f].walk&&G.mode!=='x'){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');toast(t('blocked'));return}
  if(G.mode==='place'){
@@ -3858,8 +3882,8 @@ function win(){
  <div class="npb"><div class="mug"><div class="mugh">${[...Array(6)].map((_,k)=>`<i style="top:${8+k*16}%"><small>${190-k*10}</small></i>`).join('')}</div>${pav(pz,m)}<div class="mugp"><b>${pname(pz,m)}</b><small>${caseLbl}</small></div></div>
  <div class="npc"><p class="npk">${ru?`${ag} раскрывает дело${pz.story?' «'+L({ru:pz.story.t[0],en:pz.story.t[1]})+'»':''} за ${fmtT(sec)}`:`${ag} cracks the case${pz.story?' “'+L({ru:pz.story.t[0],en:pz.story.t[1]})+'”':''} in ${fmtT(sec)}`}</p>
  <ul class="npst"><li class="${newRec&&prevT?'hot':''}">⏱ <b>${fmtT(sec)}</b> <small>${recTxt}</small></li><li>${IC.bulb} <b>${G.hints|0}</b> <small>${ru?'подсказок':'hints'}</small></li><li>✕ <b>${G.wrongs|0}</b> <small>${ru?'ошибок':'mistakes'}</small></li><li>${IC.magn} <b>${G.det|0}</b> <small>${ru?'проверок':'checks'}</small></li></ul></div></div>
- ${q?'':`<div class="stars npstars">${[1,2,3].map(k=>IC.star.replace('<svg',`<svg class="${k<=st?'':'off'}"`)).join('')}</div>`}
- <div class="npstamp">${ru?'РАСКРЫТО':'SOLVED'}</div></div>
+ <div class="npfoot">${q?'':`<div class="stars npstars">${[1,2,3].map(k=>IC.star.replace('<svg',`<svg class="${k<=st?'':'off'}"`)).join('')}</div>`}
+ <div class="npstamp">${ru?'РАСКРЫТО':'SOLVED'}</div></div></div>
  ${G.cmbN>=2?`<div class="combo">🔥 ${ru?`Серия без ошибок: ${G.cmbN} подряд · монеты ×${G.mult}`:`Clean streak: ${G.cmbN} in a row · coins ×${G.mult}`}</div>`:G.cmbN===1?`<div class="combo soft">🔥 ${ru?'Следующее дело без ошибок — монеты ×1,25':'Next case without mistakes — coins ×1.25'}</div>`:''}
  <div class="rew"><span class="pill">${IC.coin}+${coins}</span>${!q&&cpn>0?`<span class="pill">${IC.coup}+${cpn}</span>`:''}</div>
  ${rkUp?`<div class="rankup">${rankBadge(rkA.i)}<span><small>${ru?'Новое звание!':'New rank!'}</small><b>${rkA.name}</b></span></div>`:`<div class="wrank">${rankHTML()}</div>`}
@@ -4005,8 +4029,46 @@ function daily(){
  ${got?`<p style="margin:4px 0 0"><b>${t('dailyCome')}</b></p><button class="btn w" data-a="mclose">${t('ok')}</button>`:`<button class="btn y" data-a="dclaim">${t('dailyGet')}: ${rewardTxt(DAILY[cur-1])}</button>`}`);
 }
 
+const HPER=`<circle cy='-5' r='5.5' fill='#F2C9A5' stroke='#1d1a17' stroke-width='1.5'/><path d='M-9 11a9 8 0 0 1 18 0z' fill='#C8312B' stroke='#1d1a17' stroke-width='1.5'/>`;
+function hdiag(o){
+ const U=30,W=o.cols*U,H=o.rows*U,K='#1d1a17';
+ let s=`<svg class='hd' viewBox='-2 -2 ${W+4} ${H+4}' role='img' aria-label='${o.al||''}'>`;
+ for(let r=0;r<o.rows;r++)for(let c=0;c<o.cols;c++){const tn=(o.tint||{})[c+','+r],base=o.wall&&c>=o.wall?'#DCEFEA':'#FBEFD0';s+=`<rect x='${c*U}' y='${r*U}' width='${U}' height='${U}' fill='${tn||base}' stroke='${K}' stroke-opacity='.3'/>`}
+ if(o.wall)s+=`<line x1='${o.wall*U}' y1='0' x2='${o.wall*U}' y2='${H}' stroke='${K}' stroke-width='4'/>`;
+ s+=`<rect x='0' y='0' width='${W}' height='${H}' fill='none' stroke='${K}' stroke-width='3'/>`;
+ if(o.obj)s+=`<g transform='translate(${o.obj[0]*U+3},${o.obj[1]*U+3}) scale(${(U-6)/40})'>${FA.lamp}</g>`;
+ (o.persons||[]).forEach(p=>{s+=`<g transform='translate(${p[0]*U+U/2},${p[1]*U+U/2})'>${HPER}</g>`});
+ return s+'</svg>'}
 function howto(){
- modal(`<h2>${t('howto')}</h2><ul class="rules" style="margin-bottom:8px"><li>${t('r1')}</li><li>${t('r2')}</li><li>${t('r3')}</li><li><b>${S.lang==='ru'?'Преступник — единственный, кто оказался в одной комнате с пострадавшим.':'The culprit is the only person who was in the same room as the victim.'}</b></li><li>${S.lang==='ru'?'Выбери персонажа внизу и нажми на клетку. Нажми на поставленного, чтобы убрать. «Заметка» ставит маленькие пометки.':'Pick a person below, then tap a cell. Tap a placed person to remove them. "Note" adds small marks.'}</li><li>${S.lang==='ru'?'Ошибка видна только при раскрытии дела — тогда сгорает жизнь (в «Смертельно ☠️» — все).':'Mistakes only show when you solve the case — that costs a life (all of them on Deadly ☠️).'}</li></ul><button class="btn" data-a="mclose">${t('ok')}</button>`);
+ const ru=S.lang==='ru',G='#CFE8C8',R='#F4C6C0',Y='#F7E58C';
+ const fig=(ok,cap,svg)=>`<figure class='hf ${ok?'ok':'no'}'>${svg}<figcaption><b>${ok?'✓':'✕'}</b>${cap}</figcaption></figure>`;
+ const ft=(f,ok)=>`<div class='ft ${ok?'ok':'no'}'><i>${ok?'✓':'✕'}</i>${furnSVG(f)}<span>${ru?Engine.FURN[f].n:Engine.FURN[f].ne}</span></div>`;
+ const goal={};for(let i=0;i<4;i++){goal['3,'+i]=Y;goal[i+',1']=Y}
+ const dg={'0,0':R,'2,0':R,'0,2':R,'2,2':R},orth={'1,0':G,'0,1':G,'2,1':G,'1,2':G};
+ const iPer=`<svg viewBox='-11 -13 22 26' width='24' height='24'>${HPER}</svg>`;
+ const iNote=`<svg viewBox='0 0 40 26' width='36' height='22'><g transform='translate(11,13) scale(.8)'>${HPER}</g><g transform='translate(29,13) scale(.8)'>${HPER}</g></svg>`;
+ const iX=`<svg viewBox='0 0 10 10' width='22' height='22'><path d='M2 2L8 8M8 2L2 8' stroke='#E9524A' stroke-width='1.9' stroke-linecap='round' fill='none'/></svg>`;
+ const tool=(ic,b,tx)=>`<div class='htool'><span class='hi'>${ic}</span><span><b>${b}</b> — ${tx}</span></div>`;
+ modal(`<div class='hw'><h2 style='text-align:center'>${t('howto')}</h2>
+ <h3>${ru?'1. Цель':'1. The goal'}</h3>
+ <p>${ru?'Расставь всех подозреваемых так, чтобы в каждом ряду и в каждом столбце стоял ровно один человек.':'Place every suspect so that each row and each column holds exactly one person.'}</p>
+ <div class='rgrid'>${fig(true,ru?'Жёлтые клетки уже заняты: там больше никого':'Yellow cells are taken: nobody else there',hdiag({cols:4,rows:4,tint:goal,persons:[[1,0],[3,1],[0,2],[2,3]],al:ru?'Поле 4 на 4, в каждом ряду и столбце по одному человеку':'4 by 4 board, one person in every row and column'}))}
+ <div style='display:flex;flex-direction:column;justify-content:center;gap:6px;font-size:13px;line-height:1.3'><span>↔ ${ru?'ряд — слева направо':'row: left to right'}</span><span>↕ ${ru?'столбец — сверху вниз':'column: top to bottom'}</span></div></div>
+ <h3>${ru?'2. Где можно стоять':'2. Where you can stand'}</h3>
+ <p>${ru?'На препятствиях стоять нельзя. На том, на чём можно сидеть, лежать или стоять, — можно. Полный список для дела — под полем.':'You cannot stand on obstacles. Things you can sit, lie or stand on are fine. The full list for the case is under the board.'}</p>
+ <div class='ftiles'>${ft('plant',0)}${ft('table',0)}${ft('fridge',0)}${ft('wardrobe',0)}${ft('chair',1)}${ft('bed',1)}${ft('sofa',1)}${ft('rug',1)}</div>
+ <h3>${ru?'3. Что значит «рядом»':'3. What “next to” means'}</h3>
+ <p>${ru?'«Рядом с предметом» — клетка вплотную сверху, снизу, слева или справа и обязательно в той же комнате. Стена всё разделяет.':'“Next to an object” means the cell right above, below, left or right of it, and always in the same room. A wall separates everything.'}</p>
+ <div class='rgrid'>${fig(true,ru?'Вплотную по прямой, в одной комнате':'Straight next to it, same room',hdiag({cols:3,rows:3,obj:[1,1],tint:orth,persons:[[2,1]],al:ru?'Человек справа от предмета':'Person right of the object'}))}${fig(true,ru?'Тоже рядом: оба в одной комнате':'Also next to it: both in the same room',hdiag({cols:3,rows:3,wall:2,obj:[0,1],persons:[[1,1]],al:ru?'Человек рядом с предметом в той же комнате':'Person next to the object in the same room'}))}${fig(false,ru?'По диагонали — не рядом':'Diagonal is not next to it',hdiag({cols:3,rows:3,obj:[1,1],tint:dg,persons:[[2,0]],al:ru?'Человек по диагонали от предмета':'Person diagonal to the object'}))}${fig(false,ru?'Через стену — не рядом, даже вплотную':'Across a wall is not next to it, even when touching',hdiag({cols:3,rows:3,wall:2,obj:[1,1],persons:[[2,1]],al:ru?'Человек за стеной от предмета':'Person behind a wall from the object'}))}</div>
+ <h3>${ru?'4. Кто убийца':'4. Who is the culprit'}</h3>
+ <p><b>${ru?'Преступник — единственный, кто оказался в одной комнате с пострадавшим.':'The culprit is the only person who was in the same room as the victim.'}</b></p>
+ <h3>${ru?'5. Кнопки под полем':'5. The buttons under the board'}</h3>
+ ${tool(iPer,ru?'Поставить':'Place',ru?'выбери подозреваемого внизу и нажми на клетку. Нажми на поставленного, и он вернётся к остальным.':'pick a suspect below, then tap a cell. Tap a placed one to take them back.')}
+ ${tool(iX,ru?'Крестик':'Cross',ru?'отметь клетку, где точно никого нет.':'mark a cell where nobody can be.')}
+ ${tool(iNote,ru?'Заметка':'Note',ru?'маленькие пометки «здесь может стоять…». В клетке их может быть несколько.':'small marks “this one could stand here”. A cell can hold several.')}
+ ${tool(IC.eraser.replace('width="18" height="18"','width="24" height="24"'),ru?'Ластик':'Eraser',ru?'стирает отметку. Если в клетке несколько заметок, спросит, какую убрать.':'removes a mark. If a cell has several notes, it asks which one to remove.')}
+ <p class='mut' style='margin-top:10px'>${ru?'Ошибка видна только при раскрытии дела: тогда сгорает жизнь (в «Смертельно ☠️» — все).':'Mistakes only show when you solve the case: that costs a life (all of them on Deadly ☠️).'}</p>
+ </div><button class='btn' data-a='mclose'>${t('ok')}</button>`);
 }
 function newQuick(cfg){go('intro',{quick:true,cfg})}
 function rndCfg(){const d=Math.floor(Math.random()*5),n=Engine.sizeForDiff(d)-(Math.random()<.4?1:0);return {seed:Math.floor(Math.random()*1e9),n,k:Engine.roomsFor(n),diff:d,liar:d>=3&&Math.random()<.4,crime:Engine.CRIMES[Math.floor(Math.random()*4)]}}
@@ -4160,6 +4222,8 @@ const A={
  saveload:()=>modal(`<h2>${t('saveLoad')}</h2><textarea class="svc" id="svc"></textarea><button class="btn" data-a="saveloadok">${t('saveLoad')}</button><button class="btn w" data-a="mclose">${t('cancel')}</button>`),
  saveloadok:()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob($('svc').value.trim()))));if(!d||!d.ver)throw 0;load({S:d});closeModal();toast(t('saveOk'));go('home')}catch(e){toast(t('saveBad'))}},
  mclose:()=>closeModal(),
+ erone:d=>{const c=+d.c,p=+d.p;push();G.pen[c]=(G.pen[c]||[]).filter(q=>q!==p);if(!G.pen[c].length)delete G.pen[c];closeModal();sfx('erase');refreshGame()},
+ erall:d=>{const c=+d.c;push();delete G.pen[c];G.xs=G.xs.filter(x=>x!==c);closeModal();sfx('erase');refreshGame()},
  stalk:d=>{staffNext(d.id);sfx('tick');const y=window.scrollY,sx=(document.querySelector('.rstrip')||{}).scrollLeft;render();window.scrollTo(0,y);const r=document.querySelector('.rstrip');if(r&&sx)r.scrollLeft=sx},
  shire:d=>{const x=STAFF.find(z=>z.id===d.id);if(S.stars<x.c){toast(t('needStars'));return}if(!d.ok)return confirmBuy({k:'staff',id:x.id},`<div class="cfprev">${avatar(Object.assign({g:x.p.g},genAv(x.p)),{bg:1})}</div>`,(S.lang==='ru'?'Нанять: ':'Hire: ')+L(x.p)+'<br><small class="mut">'+L(x.b)+'</small>',x.c+' '+IC.coup.replace('<svg','<svg width="18" height="18" style="vertical-align:-3px"'))},
  qclaim:d=>{const q=qSt(),b=+d.w?q.w:q.d,P=+d.w?QW:QD,o=P.find(z=>z.id===d.id);if(b.got[o.id]||(b.p[o.id]|0)<o.g)return;b.got[o.id]=1;S.coins+=o.r;sfx('coin');render()},
