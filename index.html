@@ -1490,6 +1490,30 @@ var Engine = (function () {
     return out;
   }
 
+  // разгадка «в лоб»: собственные факты жертвы и убийцы сразу называют одну и ту же комнату
+  function ownRooms(pz, clues, p) {
+    var s = {}, own = clues.filter(function (c) { return c.p === p && UNARY[c.t] && !c.ts; });
+    for (var c = 0; c < pz.n * pz.n; c++) if (walkable(pz, c) && own.every(function (cl) { return clueOk(pz, cl, c); })) s[pz.room[c]] = 1;
+    return Object.keys(s).length;
+  }
+  function spoiled(pz, clues) { return ownRooms(pz, clues, pz.victim) === 1 && ownRooms(pz, clues, pz.murderer) === 1; }
+  function unspoil(pz, clues, cand, okSet, awkIn, R) {
+    var who = R() < 0.6 ? [pz.murderer, pz.victim] : [pz.victim, pz.murderer], best = null, tries = 0;
+    var fine = function (set) { tries++; return !spoiled(pz, set) && !awkIn(set) && okSet(set) && (!pz.liar || countSolutions(pz, set.map(function (c) { var o = Object.assign({}, c); delete o.lie; return o; }), 2) !== 1); };
+    for (var w = 0; w < 2; w++) {
+      var p = who[w], rest = clues.filter(function (c) { return c.p !== p || !UNARY[c.t] || c.ts; });
+      var strip = function (c) { c = Object.assign({}, c); delete c.w; return c; };
+      var said = {}; clues.forEach(function (c) { if (c.ts) said[key(c)] = 1; });
+      var mine = shuffle(cand.filter(function (c) { return c.p === p && UNARY[c.t] && !said[key(c)] && ownRooms(pz, [c], p) > 1; }), R).map(strip);
+      var oth = shuffle(cand.filter(function (c) { return c.p !== p && UNARY[c.t] && c.t !== 'room' && !clues.some(function (o) { return key(o) === key(c); }); }), R).slice(0, 14).map(strip);
+      var i, j, s;
+      for (i = 0; i < mine.length; i++) { s = rest.concat([mine[i]]); if (fine(s)) return s; }
+      for (i = 0; i < mine.length; i++) for (j = i + 1; j < mine.length; j++) { s = pruneRedundant(pz, rest.concat([mine[i], mine[j]])); if (fine(s)) return s; }
+      for (i = 0; i < mine.length && tries < 900; i++) for (j = 0; j < oth.length; j++) { s = pruneRedundant(pz, rest.concat([mine[i], oth[j]])); if (fine(s)) return s; }
+    }
+    return best;
+  }
+
   function gen(cfg) {
     var R = rng(cfg.seed);
     var n = cfg.n, k = cfg.k, diff = cfg.diff;
@@ -1599,6 +1623,10 @@ var Engine = (function () {
         break;
       }
       if (clues.some(function (c) { return OBJ[c.t] && awk(c); }) && attempt < 380) continue;
+      if (spoiled(pz, clues)) {
+        var keepC = clues, awkIn = function (set) { var sv = clues; clues = set; var x = set.some(function (c) { return OBJ[c.t] && awk(c); }); clues = sv; return x; };
+        clues = unspoil(pz, clues, cand, okSet, awkIn, rng(cfg.seed + 777)) || keepC;
+      }
       clues.sort(function (a, b) { return a.p - b.p; });
       pz.clues = clues;
       if (setName === 'winterset') { var wr = rng(cfg.seed + 99); pz.cast = shuffle(WCHARS.slice(), wr).slice(0, n); }
@@ -1713,7 +1741,7 @@ var Engine = (function () {
     return '';
   }
 
-  return { unaryOk: unaryOk, binaryOk: binaryOk, chr: chr, diffFor: diffFor, sizeFor: sizeFor, roomsFor: roomsFor, campaignCfg: campaignCfg, gen: gen, generate: generate, countSolutions: countSolutions, explain: explain, clueOk: clueOk, effClues: effClues, liarCount: liarCount, factText: factText, CHARS: CHARS, WCHARS: WCHARS, ROOMS: ROOMS, FURN: FURN, SETS: SETS, CRIMES: CRIMES, rng: rng, adj: adj, nm: nm, fem: fem, sizeForDiff: sizeForDiff };
+  return { unaryOk: unaryOk, binaryOk: binaryOk, chr: chr, diffFor: diffFor, sizeFor: sizeFor, roomsFor: roomsFor, campaignCfg: campaignCfg, gen: gen, spoiled: spoiled, generate: generate, countSolutions: countSolutions, explain: explain, clueOk: clueOk, effClues: effClues, liarCount: liarCount, factText: factText, CHARS: CHARS, WCHARS: WCHARS, ROOMS: ROOMS, FURN: FURN, SETS: SETS, CRIMES: CRIMES, rng: rng, adj: adj, nm: nm, fem: fem, sizeForDiff: sizeForDiff };
 })();
 if (typeof module !== 'undefined') module.exports = Engine;
 
