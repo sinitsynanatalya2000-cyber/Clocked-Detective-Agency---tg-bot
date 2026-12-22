@@ -571,7 +571,7 @@ body.cb .cell.hl-good{outline:3px dashed #1d1a17;outline-offset:-4px}
 body.cb .cell.hl-bad{outline:3px double #1d1a17;outline-offset:-4px}
 body.cb .xx.a{opacity:.45;stroke-dasharray:1.5 1.2}
 body.big .fact,body.big .xs,body.big p,body.big li,body.big .hintc span,body.big .ruleline,body.big .liarln{font-size:17px}
-body.big .mut{font-size:15px}body.big .tch{font-size:14px}body.big .lbl{font-size:11px}
+body.big .mut{font-size:15px}body.big .tch{font-size:14px}
 body.calm *,body.calm *::before,body.calm *::after{animation:none!important;transition:none!important}
 body.calm #decor{display:none}
 body.calm .flash,body.calm .pt,body.calm .fall,body.calm .curt,body.calm .thfx{display:none!important}
@@ -628,7 +628,8 @@ body.calm .flash,body.calm .pt,body.calm .fall,body.calm .curt,body.calm .thfx{d
 .tray .tch{min-width:0!important;width:auto!important}
 .tray .tch svg{max-width:100%}
 #board{position:relative}
-.midl{position:absolute;pointer-events:none;z-index:4;border-color:rgba(200,49,43,.75);border-style:dashed}
+.midl{position:absolute;pointer-events:none;z-index:3;border-color:rgba(200,49,43,.6);border-style:dashed}
+.midl::before{content:"";position:absolute;background:#F2C14E;border-radius:2px}.midl.h::before{width:9px;height:4px;top:-3px}.midl.h::before{left:-6px}.midl.v::before{width:4px;height:9px;left:-1px}.midl.v::before{top:-6px}
 .midl.h{left:-6px;right:-6px;top:50%;border-width:2px 0 0;transform:translateY(-1px)}
 .midl.v{top:-6px;bottom:-6px;left:50%;border-width:0 0 0 2px;transform:translateX(-1px)}
 .hop{font-style:normal;font-weight:800;color:var(--red)}
@@ -822,7 +823,8 @@ body.ev-winter .note{background:#fff}
 .dtile,.evtile{margin:14px 0 0!important}.qtile{margin:14px 0 14px!important}
 @media (max-width:440px){.ctl{grid-template-columns:repeat(5,1fr)!important}.ctl .cbh{grid-column:1/-1;order:-1;flex-direction:row;gap:6px!important;min-height:42px!important}.ctl .cbh small{font-size:11px}.cb small{font-size:9px}}
 .evhead h1{padding-right:40px}.evshop .pcard b{font-size:14px;line-height:1.15}
-.cell .lbl{overflow:hidden;text-overflow:ellipsis}.cell .lbl.tight{font-size:7.5px;letter-spacing:-.02em}
+.cell .lbl{top:4px;left:4px}.cell .lbl.vert{writing-mode:vertical-rl;transform:rotate(180deg);padding:3px 0}
+.walls{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible}.walls path{fill:none;stroke:#1d1a17;stroke-width:5px;stroke-linecap:square;vector-effect:non-scaling-stroke}
 .evprog p{margin-top:14px!important}
 /* winter event */
 .evtile{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(135deg,#2b3a55,#5B6FA8);color:#F5ECD7;border:3px solid var(--ink);border-radius:20px;padding:12px 14px;margin:14px 0 0;box-shadow:4px 4px 0 var(--ink);font:inherit;position:relative;overflow:hidden}
@@ -3698,23 +3700,37 @@ function drawStrings(){
 }
 function tray(){const pz=G.pz;return pz.sol.map((_,p)=>`<button class="tch ${G.sel===p?'sel':''} ${G.place[p]>=0?'pl':''}" data-a="sel" data-p="${p}">${pav(pz,p)}${pname(pz,p)}${p===pz.victim?`<span class="vt">${prole(pz,p)}</span>`:''}</button>`).join('')}
 const XSVG=c=>`<svg class="xx ${c}" viewBox="0 0 10 10"><path d="M2.4 2.4L7.6 7.6M7.6 2.4L2.4 7.6"/></svg>`;
+// название комнаты: ищем место, где оно помещается целиком и не закрывает мебель. Не влезло в строку — пишем сбоку, вдоль стены
+let LBK='',LBV=null,LBX=null;
+function roomLabels(pz,el){
+ const n=pz.n,big=document.body.classList.contains('big'),w=(el.clientWidth||340)/n,key=[pz.sol,pz.room,pz.rooms,S.lang,w,big,document.fonts&&document.fonts.status].join();
+ if(key===LBK)return LBV;
+ LBX=LBX||document.createElement('canvas').getContext('2d');const ff=getComputedStyle(el).fontFamily,out={};
+ pz.rooms.forEach((rt,rm)=>{const nm=Engine.ROOMS[rt][S.lang];let best=null;
+  for(const fs of(big?[11,10,9,8,7,6,5.5]:[9,8.5,8,7.5,7,6.5,6,5.5])){LBX.font='700 '+fs+'px '+ff;const need=LBX.measureText(nm).width*1.04+13;
+   for(let c=0;c<n*n;c++){if(pz.room[c]!==rm)continue;
+    for(const v of[0,1]){const st=v?n:1;let k=1;while((v?c+k*n<n*n:c%n+k<n)&&pz.room[c+k*st]===rm)k++;if(k*w<need)continue;
+     let cover=0;for(let q=0;q<Math.ceil(need/w);q++)if(pz.furn[c+q*st])cover++;
+     const sc=((big?11:9)-fs)*1.6+v*2.2+cover+Math.floor(c/n)*.02+(c%n)*.01;if(!best||sc<best.sc)best={c,v,fs,sc}}}}
+  out[rm]=best||{c:pz.room.indexOf(rm),v:0,fs:6}});
+ LBK=key;return LBV=out}
+// стены комнат: один жирный контур поверх клеток и пунктира
+function wallsSVG(pz){const n=pz.n;let d='';for(let c=0;c<n*n;c++){const y=Math.floor(c/n),x=c%n;if(x<n-1&&pz.room[c+1]!==pz.room[c])d+=`M${x+1} ${y}v1`;if(y<n-1&&pz.room[c+n]!==pz.room[c])d+=`M${x} ${y+1}h1`}
+ return `<svg class="walls" viewBox="0 0 ${n} ${n}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`}
 function drawBoard(){
  const pz=G.pz,n=pz.n,el=$('board');if(!el)return;
  const occ={};G.place.forEach((c,p)=>{if(c>=0)occ[c]=p});
  const rowU={},colU={};G.place.forEach(c=>{if(c>=0){rowU[Math.floor(c/n)]=1;colU[c%n]=1}});
- const firstOf={},runOf={};
- // подпись комнаты ставим в самый широкий её ряд, чтобы название не обрезалось
- for(let c=0;c<n*n;c++){const rm=pz.room[c];if(c%n&&pz.room[c-1]===rm)continue;let k=1;while(c%n+k<n&&pz.room[c+k]===rm)k++;const need=Math.max(2,Math.ceil(Engine.ROOMS[pz.rooms[rm]][S.lang].length*(n>7?.16:.14)));if(runOf[rm]===undefined||(runOf[rm]<need&&k>runOf[rm])){runOf[rm]=k;firstOf[rm]=c}}
+ const LB=roomLabels(pz,el),firstOf={};Object.keys(LB).forEach(k=>firstOf[k]=LB[k].c);
  const seed=G.quick?G.cfg.seed:G.l;
  const VAR=S.set.hlVar&&G.mode!=='er'&&G.sel>=0&&G.place[G.sel]<0?possible(G.sel):null;
  let h='';
  for(let c=0;c<n*n;c++){
   const r=Math.floor(c/n),col=c%n,rm=pz.room[c],rt=pz.rooms[rm],f=pz.furn[c],blk=f&&!Engine.FURN[f].walk;
-  const bt=r===0||pz.room[c-n]!==rm?3:.5,bb=r===n-1||pz.room[c+n]!==rm?3:.5,bl=col===0||pz.room[c-1]!==rm?3:.5,br=col===n-1||pz.room[c+1]!==rm?3:.5;
   const pat=PAT[(seed+rm)%PAT.length];
-  const style=`background:${pat==='none'?'':pat+','}${FLOOR[rt]};border-style:solid;border-color:${K};border-width:${bt/2}px ${br/2}px ${bb/2}px ${bl/2}px`;
+  const style=`background:${pat==='none'?'':pat+','}${FLOOR[rt]};border:.5px solid rgba(29,26,23,.4)`;
   let inner='';
-  if(firstOf[rm]===c){let k=1;while(col+k<n&&pz.room[c+k]===rm)k++;inner+=`<span class="lbl${k<2?' tight':''}" style="max-width:calc(${k*100}% - 4px)">${Engine.ROOMS[rt][S.lang]}</span>`}
+  if(firstOf[rm]===c)inner+=`<span class="lbl${LB[rm].v?' vert':''}" style="font-size:${LB[rm].fs}px">${Engine.ROOMS[rt][S.lang]}</span>`;
   const p=occ[c];
   if(f)inner+=`<div class="fu ${f==='rug'?'rug':p!==undefined?'under':''}">${furnSVG(f)}</div>`;
   if(p!==undefined)inner+=`<div class="pp">${pav(pz,p)}</div>`;
@@ -3732,8 +3748,10 @@ function drawBoard(){
   h+=`<div class="cell ${blk?'blk':''}${hl}" role="button" tabindex="0" aria-label="${al}" data-a="cell" data-c="${c}" style="${style}">${inner}</div>`;
  }
  if(n%2===0&&pz.clues.some(c=>c.t==='half'||c.t==='quarter'))h+='<i class="midl h"></i><i class="midl v"></i>';
+ h+=wallsSVG(pz);
  el.innerHTML=h;
 }
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(typeof screen==='string'&&screen==='game'&&G)drawBoard()}).catch(()=>{});
 const elapsed=()=>G?Math.floor((G.el||0)+(G.t0?(Date.now()-G.t0)/1000:0)):0;
 const fmtT=sec=>{sec=Math.max(0,sec|0);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),x=sec%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
 const pzSig=pz=>{let h=7;for(const ch of JSON.stringify([pz.sol,pz.furn,pz.clues]))h=(h*31+ch.charCodeAt(0))|0;return h};
