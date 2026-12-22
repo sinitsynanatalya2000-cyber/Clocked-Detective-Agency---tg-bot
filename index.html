@@ -4029,6 +4029,9 @@ function ping(){if(!payLive())return;clearTimeout(pingT);pingT=setTimeout(async(
  S.fr={n:d.invited,d:d.done};S.rem=d.rem;
  if(d.gift>0){S.hintInv=(S.hintInv|0)+d.gift*10;giftWait+=d.gift;showGift()}
  save();if(screen==='friends'||screen==='dcase')render()},1500)}
+// счётчик друзей обновляется, когда игрок открывает страницу «Друзья» или возвращается на неё из чата
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a="go"][data-s="friends"]');if(b)ping()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&screen==='friends')ping()});
 let giftWait=0;
 function showGift(){if(!giftWait)return;if($('ov')||screen==='game'||TOUR){setTimeout(showGift,2500);return}
  const n=giftWait*10,ru=S.lang==='ru';giftWait=0;sfx('win');
