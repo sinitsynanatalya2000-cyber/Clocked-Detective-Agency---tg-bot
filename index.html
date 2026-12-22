@@ -4165,13 +4165,13 @@ const loadAds=()=>adSdk||(adSdk=new Promise(res=>{if(typeof window.show_12543159
  s.onload=()=>res(true);s.onerror=()=>{adSdk=null;res(false)};document.head.appendChild(s)}));
 // ролик загружаем заранее, чтобы к нажатию он уже был; если сеть ответила «пусто» — пробуем снова позже
 let adReady=false,adPre=null;
-const ADSEC=10; // меньше стольких секунд на экране — точно закрыли раньше времени
+const ADSEC=14; // реклама Monetag идёт 15 секунд (проверила Наталья 22.12); меньше 14 на экране — закрыли раньше
 const ADFULL=15; // автореклама закрыта раньше: остаток до стольких секунд игрок ждёт на паузе
 let adLeft=0;
 // пауза после рано закрытой авторекламы: закрыть нельзя, время идёт, только пока игра на экране
-function adPause(sec,next){const ru=S.lang==='ru';let n=sec;
- sheet(`<div style="text-align:center"><h2>${ru?'Реклама закрыта раньше времени':'The ad was closed early'}</h2><p>${ru?'Игра продолжится через':'The game continues in'}</p><div class="adn2" id="adn2">${n}</div><p class="mut" style="font-size:13px">${ru?'Если досмотреть рекламу до конца, паузы не будет.':'Watch the ad to the end and there is no pause.'}</p></div>`,1);$('ov').classList.remove('sheet');
- const iv=setInterval(()=>{if(document.hidden)return;const e=$('adn2');n--;if(e&&n>0){e.textContent=n;return}clearInterval(iv);if(e)closeModal();next()},1000)}
+function adPause(sec,next,cut){const ru=S.lang==='ru';let n=sec;const old=$('adpz');if(old)old.remove();const o=document.createElement('div');o.className='ov must';o.id='adpz';o.style.zIndex=9999;
+ o.innerHTML=`<div class="mo"><div style="text-align:center"><h2>${cut?(ru?'Реклама была прервана':'The ad was interrupted'):(ru?'Реклама закрыта раньше времени':'The ad was closed early')}</h2><p>${ru?'Игра продолжится через':'The game continues in'}</p><div class="adn2" id="adn2">${n}</div><p class="mut" style="font-size:13px">${ru?'Если досмотреть рекламу до конца, паузы не будет.':'Watch the ad to the end and there is no pause.'}</p></div></div>`;document.body.appendChild(o);
+ const iv=setInterval(()=>{if(document.hidden)return;n--;if(n>0){$('adn2').textContent=n;return}clearInterval(iv);o.remove();next()},1000)}
 const adFetch=sec=>adReady?Promise.resolve():adPre||(adPre=new Promise((ok,no)=>{try{Promise.resolve(window.show_12543159({type:'preload',timeout:sec})).then(ok,no)}catch(e){no(e)}})
  .then(()=>{adPre=null;adReady=true},e=>{adPre=null;throw e}));
 function adPreload(n=0){
@@ -4190,7 +4190,7 @@ function realAd(reward){
  // реклама между делами: показываем только готовый ролик, игрока не задерживаем
  if(!reward&&!adReady){S.adDue=true;save();adWarm();return next()}
  if(Date.now()-adBusy<60e3)return;
- adBusy=Date.now();closeModal();
+ adBusy=Date.now();closeModal();try{TG.enableClosingConfirmation()}catch(e){}
  if(reward)toast(ru?'Загружаю рекламу… Досмотри до конца, чтобы получить награду':'Loading ad… Watch it to the end to get the reward',6000);
  const wait=ms=>new Promise(z=>setTimeout(z,ms)),noFeed=e=>!e||/empty feed|timeout|network|not ready/i.test(e.message||'');
  // показ один: повторяем, только если ролика не нашлось. Засчитываем по ответу Monetag: valued и не закрыто сразу (или был переход по рекламе)
@@ -4389,8 +4389,7 @@ async function pay(items){
 const AUTOADS=!!SHOP_API;
 // один раз спрашиваем про рекламу; после любого ответа игрок идёт туда, куда шёл
 function adAskOnce(cb){askAds();const iv=setInterval(()=>{if($('ov')&&$('ov').classList.contains('must'))return;clearInterval(iv);cb()},150)}
-function maybeAd(cb){if(S.adOwe){S.adOwe=0;S.adDue=true} // прошлую рекламу оборвали, закрыв игру
- if(AUTOADS&&S.adOk!==1&&S.adOk!==0&&!S.noAds&&S.wins>=ADFREE)adAskOnce(cb);else if(AUTOADS&&S.adOk===1&&S.adDue&&!S.noAds){S.adDue=false;if(adReady||!inTG){S.adPts=0;S.adTs=Date.now()}save();adCb=cb;showAd(false)}else cb()}
+function maybeAd(cb){S.adOwe=0;if(AUTOADS&&S.adOk!==1&&S.adOk!==0&&!S.noAds&&S.wins>=ADFREE)adAskOnce(cb);else if(AUTOADS&&S.adOk===1&&S.adDue&&!S.noAds){S.adDue=false;if(adReady||!inTG){S.adPts=0;S.adTs=Date.now()}save();adCb=cb;showAd(false)}else cb()}
 const A={
  go:d=>{if(d.tab)NAVS=[];if(d.s==='profile'&&screen==='profile'&&(d.g||d.t)){const y=window.scrollY;sub={t:d.t,g:d.g};render();window.scrollTo(0,y);return}go(d.s,{t:d.t,g:d.g})},
  back:()=>{if($('ov')){closeModal();return}while(NAVS.length){const p=NAVS.pop();if(p.s===screen||(screen==='game'&&p.s==='intro')||(p.s==='game'&&(!G||!S.cur)))continue;if(p.s==='game'){NAVBACK=true;G.t0=Date.now();go('game');return}NAVBACK=true;go(p.s,p.o);return}if(screen==='ach'||screen==='settings')go('profile');else if(screen==='intro'&&sub.quick)go('quick');else if(screen==='game'&&G.daily)go('dcase');else if(screen==='game'&&G.cfg&&G.cfg.event!==undefined)go('event');else if(screen==='game'&&G.quick)go('quick');else if(screen==='dcase')go('home');else go('home')},
@@ -4562,8 +4561,8 @@ if(inTG){
  // кнопка «Назад» Telegram + подтверждение закрытия во время дела
  const BACK=['game','map','intro','settings','ach','quick','season','dcase','legal','stats','event','quests'];
  window.tgSync=()=>{try{const show=!!$('ov')||BACK.includes(screen);show?TG.BackButton.show():TG.BackButton.hide();
-  screen==='game'?TG.enableClosingConfirmation():TG.disableClosingConfirmation()}catch(e){}};
- TG.BackButton.onClick(()=>{if($('langm')||(adBusy&&Date.now()-adBusy<60e3))return;if($('ov')){if($('ov').classList.contains('must'))return;closeModal();tgSync()}else A.back()});
+  screen==='game'||$('adpz')||(adBusy&&Date.now()-adBusy<60e3)?TG.enableClosingConfirmation():TG.disableClosingConfirmation()}catch(e){}};
+ TG.BackButton.onClick(()=>{if($('langm')||$('adpz')||(adBusy&&Date.now()-adBusy<60e3))return;if($('ov')){if($('ov').classList.contains('must'))return;closeModal();tgSync()}else A.back()});
  // лёгкая вибрация на нажатия
  document.addEventListener('click',e=>{if(e.target.closest('[data-a]'))try{TG.HapticFeedback.selectionChanged()}catch(x){}},true);
  // приглашение друга — через окно «Поделиться» Telegram
@@ -4671,7 +4670,8 @@ function tourStep(){
  TOUR.place=place;
 }
 function boot(d){load(d);if(window.tgFirstRun)setTimeout(tgFirstRun,0);document.documentElement.lang=S.lang;window.claude?.hot?.snapshot?.(()=>({S}));render();
- const first=()=>{if(!(S.tour&&S.tour.home)&&screen==='home'){setTimeout(()=>startTour('home',()=>{if(S.lastDaily!==today())daily()}),600)}
+ const first=()=>{if(S.adOwe&&S.adOk===1&&!S.noAds){adPause(ADFULL,()=>{S.adOwe=0;save();first()},1);return} // прошлую рекламу оборвали, закрыв игру
+  if(!(S.tour&&S.tour.home)&&screen==='home'){setTimeout(()=>startTour('home',()=>{if(S.lastDaily!==today())daily()}),600)}
  else if(S.lastDaily!==today())setTimeout(daily,500);};
  if(window.tgFirstRun&&!TG_HAD){window.afterFirst=first;setTimeout(()=>{if(window.afterFirst===first&&!$('langm')){window.afterFirst=null;first()}},6000)}else first();}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
