@@ -484,7 +484,7 @@ body.ingame .toast{bottom:calc(92px + var(--sab))}
 .hintc{display:flex;align-items:center;gap:10px;background:#FFF3C4;border:3px solid var(--ink);border-radius:16px;padding:8px 10px;margin:0 0 10px;box-shadow:3px 3px 0 var(--ink);font-size:15px;line-height:1.3;animation:pop .3s}
 .hintc.bad{background:#FBD9D5}
 .hintc .av,.hintc>svg{width:48px;height:48px;flex:none}
-.hintc span{flex:1}.hintc .btn{flex:none;width:auto}
+.hintc span{flex:1}.hst{display:block;font-size:13px;margin-bottom:2px}.hnx{display:block;font-size:12.5px;line-height:1.3;opacity:.8;margin-top:5px}.hintc{flex-wrap:wrap}.hintc>span{min-width:0;flex:1 1 200px}.hintc>.btn{flex:1 0 100%!important}.hst i{display:inline-flex;gap:3px;margin-right:7px;vertical-align:1px}.hst u{width:10px;height:10px;border-radius:50%;border:2px solid currentColor;text-decoration:none}.hst u.on{background:#C8312B}.hintc .btn{flex:none;width:auto}
 .okbox{background:#3E8E87;color:#fff;border-radius:14px;padding:10px 12px;margin-top:10px;font-size:14px;border:3px solid var(--ink)}
 .shopnav{position:sticky;top:calc(64px + var(--sat));z-index:15;display:flex;gap:6px;overflow-x:auto;padding:8px 2px;background:var(--cr);margin:0 -2px 4px}
 .shopnav .chip{flex:none}
@@ -3149,7 +3149,7 @@ function drawBoard(){
    else if(S.set.autoX&&(rowU[r]||colU[col]))inner+=XSVG('a');
    const pen=G.pen[c];if(pen&&pen.length&&!blk)inner+=`<div class="pen">${pen.slice(0,4).map(q=>pav(pz,q)).join('')}</div>`;
   }
-  let hl=G.hl&&G.hl.cells.includes(c)?' hl-'+G.hl.k:'';
+  let hl=G.hl?(G.hl.cells.includes(c)?' hl-'+G.hl.k:(G.hl.out||[]).includes(c)?' hl-bad':''):'';
   if(p!==undefined&&S.set.hlCon&&G.place.some((x,q)=>q!==p&&x>=0&&(Math.floor(x/n)===r||x%n===col)))hl+=' conf';
   if(p===undefined&&VAR&&VAR.includes(c))hl+=' var';
   const rnm=Engine.ROOMS[rt][S.lang];
@@ -3162,10 +3162,10 @@ function drawBoard(){
 }
 const elapsed=()=>G?Math.floor((G.el||0)+(G.t0?(Date.now()-G.t0)/1000:0)):0;
 const fmtT=sec=>{sec=Math.max(0,sec|0);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),x=sec%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
-function saveCur(){S.cur={el:elapsed(),daily:G.daily,quick:G.quick,cfg:G.cfg,l:G.l,place:G.place,xs:G.xs,pen:G.pen,hints:G.hints,wrongs:G.wrongs,struck:G.struck,det:G.det||0};save()}
+function saveCur(){S.cur={el:elapsed(),daily:G.daily,quick:G.quick,cfg:G.cfg,l:G.l,place:G.place,xs:G.xs,pen:G.pen,hints:G.hints,wrongs:G.wrongs,struck:G.struck,det:G.det||0,hs:G.hs||{}};save()}
 function refreshCluesQuiet(){const c=$('clues');if(c){c.innerHTML=cluesHTML();requestAnimationFrame(drawStrings)}}
 function clueBroken(cl){if(!G||cl.ts)return false;const pz=G.pz;if(cl.q===undefined){const c=G.place[cl.p];if(c<0||cl.t==='alone')return false;return !Engine.clueOk(pz,cl,c)}const a=G.place[cl.p],b=G.place[cl.q];if(a<0||b<0)return false;return !Engine.binaryOk(pz,cl,a,b)}
-function refreshGame(){drawBoard();$('tray').innerHTML=tray();const tl=$('tools');if(tl)tl.innerHTML=toolsHTML();const ct=$('ctl');if(ct)ct.innerHTML=ctlHTML();const pz=G.pz,all=G.place.every(c=>c>=0),b=document.querySelector('.reveal');b.disabled=!all;b.classList.toggle('ready',all);b.textContent=all?t('reveal'):t('placeAll')+' · '+G.place.filter(c=>c>=0).length+'/'+pz.n;if(all&&!G.allT){G.allT=1;toast(t('allIn'),2200)}if(!all)G.allT=0;if(S.set.hlBad)refreshCluesQuiet();saveCur()}
+function refreshGame(){if(G.hint&&((G.hint.p>=0&&(G.sel!==G.hint.p||G.place[G.hint.p]!==G.hint.at))||(G.hint.x!==undefined&&!G.xs.includes(G.hint.x))))hintClear();drawBoard();$('tray').innerHTML=tray();const tl=$('tools');if(tl)tl.innerHTML=toolsHTML();const ct=$('ctl');if(ct)ct.innerHTML=ctlHTML();const pz=G.pz,all=G.place.every(c=>c>=0),b=document.querySelector('.reveal');b.disabled=!all;b.classList.toggle('ready',all);b.textContent=all?t('reveal'):t('placeAll')+' · '+G.place.filter(c=>c>=0).length+'/'+pz.n;if(all&&!G.allT){G.allT=1;toast(t('allIn'),2200)}if(!all)G.allT=0;if(S.set.hlBad)refreshCluesQuiet();saveCur()}
 function refreshClues(){$('clues').innerHTML=cluesHTML();requestAnimationFrame(drawStrings);saveCur()}
 
 SCR.agency=()=>{
@@ -3771,7 +3771,7 @@ function startGame(o,saved){setTimeout(curtain,10);prevPack=null;
  const pz=o.quick?quickPz(o.cfg):level(o.l);
  G={daily:o.cfg&&o.cfg.daily||null,quick:!!o.quick,cfg:o.quick?o.cfg:campaignCfg(o.l),l:o.l,pz,place:new Array(pz.n).fill(-1),xs:[],pen:{},hist:[],sel:0,mode:'place',hints:0,wrongs:0,struck:[]};
  G.el=saved&&saved.el||0;G.t0=Date.now();
- if(saved)Object.assign(G,{place:saved.place.slice(),xs:saved.xs.slice(),pen:JSON.parse(JSON.stringify(saved.pen)),hints:saved.hints,wrongs:saved.wrongs,struck:saved.struck.slice(),det:saved.det||0});G.fut=[];
+ if(saved)Object.assign(G,{place:saved.place.slice(),xs:saved.xs.slice(),pen:JSON.parse(JSON.stringify(saved.pen)),hints:saved.hints,wrongs:saved.wrongs,struck:saved.struck.slice(),det:saved.det||0,hs:JSON.parse(JSON.stringify(saved.hs||{}))});G.fut=[];
  G.sel=G.place.findIndex(c=>c<0);
  go('game');saveCur();
  const liar1=()=>{if(screen==='game'&&G&&G.pz===pz&&pz.liar&&!S.liarSeen&&!$('ov')){S.liarSeen=1;save();liarInfo(true)}};
@@ -3839,67 +3839,85 @@ function ctlHTML(){const dl=detMax()-(G.det||0);
  <button class="cb" data-a="det" aria-label="${t('detT')}">${IC.magn}<small>${t('det')}</small><i class="cbn ${dl?'':'z'}">${dl}</i></button>
  <button class="cb" data-a="restartq" aria-label="${t('restart')}">${IC.redo}<small>${t('restart')}</small></button>
  <button class="cb" data-a="howto" aria-label="${t('helpS')}">${IC.qmark}<small>${t('helpS')}</small></button>`}
-function hintBtn(){const left=freeLeft(),inv=S.hintInv|0;return `${IC.bulb}<span>${t('hint')}</span><small>${left?t('hintLeft')+' · '+left:inv?t('hintInv')+' · '+inv:'150 '+CO}</small>`}
+function hintBtn(){const left=freeLeft(),inv=S.hintInv|0;const who=G&&G.sel>=0&&G.place[G.sel]<0?' '+Math.min(3,(((G.hs||{})[G.sel]||{}).lv||0)+1)+(S.lang==='ru'?' из 3 · ':' of 3 · ')+pname(G.pz,G.sel):'';return `${IC.bulb}<span>${t('hint')}${who}</span><small>${left?t('hintLeft')+' · '+left:inv?t('hintInv')+' · '+inv:'150 '+CO}</small>`}
 function noHints(){const al=adHintsLeft();modal(`<div class="bigic">${IC.bulb.replace('width=\"18\" height=\"18\"','width=\"44\" height=\"44\"')}</div><h2>${t('noHintsT')}</h2><p>${t('noHintsD')}</p>
  ${al?`<button class="btn t" data-a="adhint">▶ ${t('adHint')} · +2</button>`:''}<button class="btn y" data-a="mgo" data-s="shop" data-anchor="sh-hints">${t('toShopH')}</button><button class="btn w" data-a="hintcoin" ${S.coins<150?'disabled':''}>${t('hintCoin')}</button><button class="btn w" data-a="mclose">${t('cancel')}</button>`)}
 const freeLeft=()=>{const k=today();if(!S.frH||S.frH.k!==k)S.frH={k,n:0};return Math.max(0,3-S.frH.n)};
 const adHintsLeft=()=>{const k=today();if(!S.adH||S.adH.k!==k)S.adH={k,n:0};return Math.max(0,5-S.adH.n)};
-function hint(){
- if(freeLeft()>0){S.frH.n++}else{if(S.hintInv>0){S.hintInv--}else if(G.coinOk){G.coinOk=0;if(S.coins<150){toast(t('coinsNot'));return}S.coins-=150;hud()}else{return noHints()}}
- const pz=G.pz,ru=S.lang==='ru',n=pz.n;let p=G.sel,msg,k='good',cells=[];
+// подсказка: 1 — где может стоять герой, 2 — меньше клеток и почему, 3 — точное место. Повтор уже открытого бесплатный.
+function hintWhy(p,c){ // почему p не может стоять в c: идём по цепочке единственных вариантов
+ const pz=G.pz,n=pz.n,keep=G.place;G.place=keep.slice();G.place[p]=c;let res=null;
+ try{for(let g=0;g<n&&!res;g++){const un=[...Array(n).keys()].filter(q=>G.place[q]<0),op=un.map(q=>possible(q)),e=op.findIndex(o=>!o.length);
+  if(e>=0){res={q:un[e]};break}
+  for(let i=0;i<n&&!res;i++)for(const ax of ['row','col']){const f=x=>ax==='row'?Math.floor(x/n)===i:x%n===i;if(!G.place.some(x=>x>=0&&f(x))&&!op.some(o=>o.some(f))){res={ax,i};break}}
+  const s=op.findIndex(o=>o.length===1);if(res||s<0)break;G.place[un[s]]=op[s][0]}}finally{G.place=keep}
+ return res}
+function hintCalc(){
+ const pz=G.pz,ru=S.lang==='ru',n=pz.n;let p=G.sel,pre='';G.hs=G.hs||{};
  const nm=q=>`<b>${pname(pz,q)}</b>`,fm=q=>pfem(pz,q);
  const cellN=c=>{const r=Math.floor(c/n),cc=c%n,rm=Engine.ROOMS[pz.rooms[pz.room[c]]][S.lang];return ru?`ряд ${r+1}, колонка ${cc+1} (${rm})`:`row ${r+1}, column ${cc+1} (${rm})`};
- const OPEN=ru?['Подсказка детектива:','Присмотрись:','Обрати внимание:','Логика подсказывает:','Мысль вслух:']:['Detective\'s tip:','Look closer:','Notice this:','Logic says:','Thinking aloud:'];
- const op=`<i class="hop">${OPEN[G.hints%OPEN.length]}</i> `;
+ const cw=k=>ru?(k%10===1&&k%100!==11?'клетка':k%10>1&&k%10<5&&(k%100<10||k%100>20)?'клетки':'клеток'):(k===1?'cell':'cells');
  if(!G.steps)G.steps=Engine.explain(pz);
- // 1) something placed wrong?
  const wrong=G.place.findIndex((c,q)=>c>=0&&c!==pz.sol[q]);
- if(p===undefined||p<0||G.place[p]===pz.sol[p]){
-  if(wrong>=0)p=wrong;
-  else{const nx=G.steps.find(s=>s.p!==undefined&&s.k!=='liar'&&G.place[s.p]<0);p=nx?nx.p:-1}
- }
- if(p<0){msg=ru?'Все на местах — жми «Раскрыть дело»!':'Everyone is placed — solve the case!';}
- else if(G.place[p]>=0&&G.place[p]!==pz.sol[p]){
-  k='bad';cells=[G.place[p]];
-  const bad=pz.clues.filter(c=>c.p===p&&c.q===undefined&&c.t!=='alone'&&!c.ts&&!Engine.unaryOk(pz,c,G.place[p]));
+ if(p===undefined||p<0||G.place[p]===pz.sol[p]){if(wrong>=0)p=wrong;else{const nx=G.steps.find(s=>s.p!==undefined&&s.k!=='liar'&&G.place[s.p]<0);p=nx?nx.p:-1}}
+ if(p<0)return {p,k:'good',cells:[],free:1,msg:ru?'Все на местах — жми «Раскрыть дело»!':'Everyone is placed — solve the case!'};
+ // кто-то стоит не там и занимает место выбранного героя
+ if(G.place[p]<0&&wrong>=0&&!possible(p).includes(pz.sol[p])){pre=ru?`${nm(p)} пока не поставить: ${fm(p)?'ей':'ему'} мешает другой герой. `:`${nm(p)} can't be placed yet: someone else is in the way. `;p=wrong}
+ if(G.place[p]>=0){
+  const at=G.place[p],free=G.hs.b===p+':'+at,done=()=>{G.hs.b=p+':'+at};let msg;
+  const bad=pz.clues.filter(c=>c.p===p&&c.q===undefined&&c.t!=='alone'&&!c.ts&&!Engine.unaryOk(pz,c,at));
   const binBad=pz.clues.filter(c=>c.q!==undefined&&(c.p===p||c.q===p)&&G.place[c.p]>=0&&G.place[c.q]>=0&&!Engine.binaryOk(pz,c,G.place[c.p],G.place[c.q]));
-  if(bad.length)msg=op+(ru?`${nm(p)} стоит не там: улика «${Engine.factText(pz,bad[0],'ru')}» здесь не выполняется. Убери ${fm(p)?'её':'его'} и поищи клетку, где это правда.`:`${nm(p)} is in the wrong place: the clue "${Engine.factText(pz,bad[0],'en')}" isn't true here. Move them to a cell where it is.`);
-  else if(binBad.length){const c=binBad[0];msg=op+(ru?`Не сходится улика, где замешаны ${nm(c.p)} и ${nm(c.q)}: «${pname(pz,c.p)} ${Engine.factText(pz,c,'ru')}». Один из них стоит не там.`:`The clue about ${nm(c.p)} and ${nm(c.q)} doesn't hold: "${pname(pz,c.p)} ${Engine.factText(pz,c,'en')}". One of them is misplaced.`)}
-  else msg=op+(ru?`${nm(p)} стоит не на своём месте. Улики ${fm(p)?'её':'его'} вроде выполняются, но тогда другим персонажам не хватает места — проверь ряды и колонки.`:`${nm(p)} is not in the right spot. Their clues look fine, but it leaves no room for others — check rows and columns.`);
- }else{
-  const badX=G.xs.find(c=>c===pz.sol[p]);
-  G.hlv=G.hlv||{};let lv=(G.hlv[p]=(G.hlv[p]||0)+1),confirm=null;
-  // what the player already knows: their notes for this person, or the cells they have not crossed out
-  const userCand=q=>{const rows={},cols={};G.place.forEach((c,o)=>{if(c>=0&&o!==q){rows[Math.floor(c/n)]=1;cols[c%n]=1}});
-   const base=[...Array(n*n).keys()].filter(c=>{const f=pz.furn[c];if(f&&!Engine.FURN[f].walk)return false;if(G.xs.includes(c))return false;if(rows[Math.floor(c/n)]||cols[c%n])return false;return !G.place.some((x,o)=>x===c&&o!==q)});
-   const noted=Object.keys(G.pen).map(Number).filter(c=>(G.pen[c]||[]).includes(q)&&base.includes(c));return noted.length?noted:base};
-  const knows=q=>{const uc=userCand(q),pc=possible(q);return uc.length>0&&uc.every(c=>pc.includes(c))};
-  if(lv===1&&badX===undefined&&knows(p)){const uc=userCand(p);if(uc.length===1)confirm=uc[0];else lv=G.hlv[p]=2}
-  if(lv===2&&badX===undefined&&knows(p)){const uc=userCand(p),el=G.steps.find(s=>s.p===p&&s.k==='elim'&&uc.includes(s.c)),st0=G.steps.find(s=>s.p===p&&s.k!=='liar'&&s.k!=='final');
-   if(!el&&!(st0&&(st0.k==='row'||st0.k==='col'||st0.k==='pair'))){const other=G.steps.map(s=>s.p).find(q=>q!==undefined&&q!==p&&G.place[q]<0&&!knows(q));if(other!==undefined){p=other;G.hlv[p]=1;lv=1}else{lv=G.hlv[p]=3}}
-   else if(el){G.hintEl=el}}
-  if(confirm!==null){cells=[confirm];msg=op+(ru?`Твои пометки верны: ${nm(p)} может стоять только здесь — ${cellN(confirm)}. Ставь!`:`Your notes are right: ${nm(p)} can only stand here — ${cellN(confirm)}. Place them!`)}
-  else if(badX!==undefined){k='bad';cells=[badX];msg=op+(ru?`Этот крестик стоит зря: именно здесь может оказаться ${nm(p)}. Убери его.`:`This cross is a mistake: ${nm(p)} may well stand here. Remove it.`)}
-  else if(lv===1){
-   cells=possible(p);
-   const fs=pz.clues.filter(c=>c.p===p&&!c.ts).map(c=>'«'+(c.q!==undefined?pname(pz,c.p)+' ':'')+Engine.factText(pz,c,S.lang)+'»');
-   msg=op+(ru?`${nm(p)} — начни с ${fm(p)?'неё':'него'}. ${fs.length?'Улики: '+fs.join(', ')+'. ':''}С учётом уже расставленных подходит ${cells.length} ${cells.length===1?'клетка — она подсвечена':cells.length<5?'клетки — они подсвечены':'клеток — они подсвечены'}.${cells.length>1?' Нажми «Подсказка» ещё раз, чтобы узнать, как сузить выбор.':''}`:`Start with ${nm(p)}. ${fs.length?'Clues: '+fs.join(', ')+'. ':''}Given who's already placed, ${cells.length} cell${cells.length===1?' fits':'s fit'} — highlighted.${cells.length>1?' Tap "Hint" again to learn how to narrow it down.':''}`);
-  }else if(lv===2){
-   const st=G.hintEl&&G.hintEl.p===p?G.hintEl:G.steps.find(s=>s.p===p&&s.k!=='liar'&&s.k!=='final')||{k:'single',p,c:pz.sol[p]};G.hintEl=null;
-   const lie=pz.clues.find(c=>c.lie);
-   if(st.k==='row'||st.k==='col'){cells=[...Array(n).keys()].map(i=>st.k==='row'?st.i*n+i:i*n+st.i);msg=op+(ru?`Посмотри на ${st.k==='row'?'ряд':'колонку'} ${st.i+1}: из всех, кого ещё не расставили, туда может встать только ${nm(p)}. Значит, ${fm(p)?'она':'он'} именно там.`:`Look at ${st.k==='row'?'row':'column'} ${st.i+1}: of everyone still unplaced, only ${nm(p)} can go there.`)}
-   else if(st.k==='pair'){cells=possible(p);msg=op+(ru?`Улика «${pname(pz,st.cl.p)} ${Engine.factText(pz,st.cl,'ru')}» касается двоих — ${nm(st.cl.p)} и ${nm(st.cl.q)}. Сравни, где может стоять каждый, — часть клеток отпадёт.`:`The clue "${pname(pz,st.cl.p)} ${Engine.factText(pz,st.cl,'en')}" links ${nm(st.cl.p)} and ${nm(st.cl.q)}. Compare their options — some cells drop out.`)}
-   else if(st.k==='elim'){cells=[st.c];k='bad';msg=op+(ru?`Представь, что ${nm(p)} стоит здесь: ${cellN(st.c)}. Тогда ${st.b>=0?nm(st.b)+' будет некуда встать':'в одном из рядов никого не останется'} — значит, эта клетка отпадает.`:`Imagine ${nm(p)} at ${cellN(st.c)}. Then ${st.b>=0?nm(st.b)+' has nowhere to stand':'a row is left empty'} — so that cell is out.`)}
-   else{cells=possible(p);msg=op+(ru?`${nm(p)}: проверь, какие клетки уже заняты рядами и колонками других${lie&&lie.p===p?' — и помни, что кто-то врёт':''}. Из подсвеченных подходит ровно одна.`:`For ${nm(p)}, check which cells are already blocked by others' rows and columns. Exactly one highlighted cell fits.`)}
-  }else{cells=[pz.sol[p]];msg=op+(ru?`Ответ: ${nm(p)} — ${cellN(pz.sol[p])}.`:`Answer: ${nm(p)} — ${cellN(pz.sol[p])}.`)}
+  if(bad.length)msg=ru?`${nm(p)} стоит не там: улика «${Engine.factText(pz,bad[0],'ru')}» здесь не выполняется. Убери ${fm(p)?'её':'его'} и поищи клетку, где это правда.`:`${nm(p)} is in the wrong place: the clue "${Engine.factText(pz,bad[0],'en')}" isn't true here. Move them to a cell where it is.`;
+  else if(binBad.length){const c=binBad[0];msg=ru?`Не сходится улика, где замешаны ${nm(c.p)} и ${nm(c.q)}: «${pname(pz,c.p)} ${Engine.factText(pz,c,'ru')}». ${nm(p)} стоит не там.`:`The clue about ${nm(c.p)} and ${nm(c.q)} doesn't hold: "${pname(pz,c.p)} ${Engine.factText(pz,c,'en')}". ${nm(p)} is misplaced.`}
+  else msg=ru?`${nm(p)} стоит не на своём месте. Улики ${fm(p)?'её':'его'} вроде выполняются, но тогда другим персонажам не хватает места. Убери ${fm(p)?'её':'его'} отсюда.`:`${nm(p)} is not in the right spot. Their clues look fine, but it leaves no room for others. Move them.`;
+  return {p,k:'bad',cells:[at],msg:pre+msg,free,done}}
+ const sol=pz.sol[p],h=G.hs[p]||{lv:0};
+ if(G.xs.includes(sol))return {p,k:'bad',cells:[sol],x:sol,free:G.hs.x===sol,done:()=>{G.hs.x=sol},msg:ru?`Этот крестик стоит зря: именно здесь может оказаться ${nm(p)}. Убери его.`:`This cross is a mistake: ${nm(p)} may well stand here. Remove it.`};
+ const answer=(why,free)=>({p,k:'good',cells:[sol],st:3,free,done:()=>{G.hs[p]={lv:3}},msg:(why?why+' ':'')+(ru?`Ставь сюда: ${nm(p)} — ${cellN(sol)}.`:`Place them here: ${nm(p)} — ${cellN(sol)}.`)});
+ if(h.lv>=3)return Object.assign(answer(ru?'Эта подсказка уже открыта, повтор бесплатный.':'You already have this hint, so it is free.',1));
+ const pos=possible(p);
+ // что игрок уже понял сам: его заметки или клетки без крестиков
+ const noted=Object.keys(G.pen).map(Number).filter(c=>(G.pen[c]||[]).includes(p)&&G.place.indexOf(c)<0),uc=noted.length?noted:pos.filter(c=>!G.xs.includes(c));
+ const own=uc.includes(sol)&&uc.every(c=>pos.includes(c))&&(noted.length>0||uc.length<pos.length);
+ let A=h.lv&&h.left?pos.filter(c=>h.left.includes(c)):pos;if(own)A=A.filter(c=>uc.includes(c));
+ const fs=pz.clues.filter(c=>c.p===p&&!c.ts).map(c=>'«'+(c.q!==undefined?pname(pz,c.p)+' ':'')+Engine.factText(pz,c,S.lang)+'»');
+ const cl=fs.length?(ru?(fs.length>1?'Улики: ':'Улика: '):(fs.length>1?'Clues: ':'Clue: '))+fs.join(', ')+'. ':'';
+ const step=(st,cells,msg,x)=>Object.assign({p,k:'good',cells,st,msg,done:()=>{G.hs[p]=Object.assign({lv:st,left:A},x)}});
+ if(!h.lv){
+  if(own&&A.length===1)return answer(ru?'Твои пометки верны, осталась одна клетка.':'Your notes are right: only one cell is left.');
+  if(own)return step(1,A,ru?`Твои пометки верны: ${nm(p)} стоит на одной из этих клеток.`:`Your notes are right: ${nm(p)} is on one of these cells.`);
+  // одну-две клетки сразу не показываем: иначе первая подсказка была бы почти ответом
+  if(A.length===1)return step(1,[],cl+(ru?`Сейчас подходит всего одна клетка. Попробуй её найти: посмотри, какие ряды и колонки уже заняты.`:`Only one cell fits right now. Try to find it: check which rows and columns are taken.`),{hid:1});
+  if(A.length===2)return step(1,[],cl+(ru?`Сейчас подходят всего 2 клетки. Попробуй их найти.`:`Only 2 cells fit right now. Try to find them.`),{hid:1});
+  return step(1,A,cl+(ru?`Сейчас ${A.length%10===1&&A.length%100!==11?'подходит':'подходят'} ${A.length} ${cw(A.length)}, они подсвечены.`:`${A.length} cells fit right now — highlighted.`));
  }
- G.sel=p>=0?p:G.sel;
- G.hl={cells,k};G.hint={p,msg,k};G.hints++;const hbt=$('hintb');if(hbt)hbt.innerHTML=hintBtn();S.stats.hints++;tune([660,880]);
+ if(h.lv>=2)return answer('');
+ if(A.length===1&&!h.hid)return answer(ru?'Осталась одна подходящая клетка.':'Only one cell fits now.');
+ if(A.length===1){const r=Math.floor(sol/n);return step(2,[...Array(n).keys()].map(i=>r*n+i),ru?`${nm(p)} стоит в ряду ${r+1}. Найди здесь клетку, которая подходит по уликам и где колонка ещё свободна.`:`${nm(p)} is in row ${r+1}. Find the cell here that fits the clues and where the column is still free.`)}
+ if(A.length===2&&h.hid)return step(2,A,ru?`Вот эти 2 клетки. ${nm(p)} стоит на одной из них. Представь ${fm(p)?'её':'его'} на каждой: на неверной улики остальных не сойдутся.`:`Here are the 2 cells. ${nm(p)} is on one of them. Try each: on the wrong one, the other clues stop working.`);
+ // шаг 2: меньше клеток и объяснение
+ let keep=null,why='';const others=[...Array(n).keys()].filter(q=>q!==p&&G.place[q]<0).map(q=>possible(q));
+ for(let i=0;i<n&&!keep;i++)for(const ax of ['row','col']){const f=x=>ax==='row'?Math.floor(x/n)===i:x%n===i;const l=A.filter(f);if(f(sol)&&l.length>1&&l.length<A.length&&!others.some(o=>o.some(f))){keep=l;why=ru?`В ${ax==='row'?'ряд':'колонку'} ${i+1} больше никто встать не может, значит, ${nm(p)} там.`:`Nobody else can go in ${ax==='row'?'row':'column'} ${i+1}, so ${nm(p)} is there.`;break}}
+ if(!keep){const L2=A.filter(c=>c!==sol).map(c=>({c,w:hintWhy(p,c)})).sort((a,b)=>(b.w?1:0)-(a.w?1:0)),drop=L2.slice(0,A.length-(A.length===2?1:Math.max(2,Math.ceil(A.length/2)))),r=drop.find(x=>x.w);keep=A.filter(c=>!drop.some(x=>x.c===c));
+  why=r?(ru?`Если ${nm(p)} встанет сюда: ${cellN(r.c)}, то ${r.w.q!==undefined?`для героя ${nm(r.w.q)} не останется места`:`${r.w.ax==='row'?'ряд':'колонка'} ${r.w.i+1} останется без человека`}.`:`If ${nm(p)} stands at ${cellN(r.c)}, ${r.w.q!==undefined?`there is no room left for ${nm(r.w.q)}`:`${r.w.ax==='row'?'row':'column'} ${r.w.i+1} is left empty`}.`)+(drop.length>1?(ru?' Другие красные клетки тоже не подходят.':' The other red cells do not fit either.'):''):(ru?'Красные клетки не сходятся с уликами остальных.':'The red cells clash with the other clues.')}
+ const out=A.filter(c=>!keep.includes(c));
+ if(keep.length===1)return Object.assign(answer(why),{out});
+ return {p,k:'good',cells:keep,out,st:2,done:()=>{G.hs[p]={lv:2,left:keep}},msg:why+(ru?` Было ${A.length} ${cw(A.length)}, осталось ${keep.length}.`:` ${A.length} ${cw(A.length)} before, ${keep.length} now.`)};
+}
+function hint(){
+ const H=hintCalc();
+ if(!H.free){if(freeLeft()>0){S.frH.n++}else if(S.hintInv>0){S.hintInv--}else if(G.coinOk){G.coinOk=0;if(S.coins<150){toast(t('coinsNot'));return}S.coins-=150;hud()}else return noHints();G.hints++;S.stats.hints++}
+ G.coinOk=0;if(H.done)H.done();const p=H.p;
+ G.sel=p>=0?p:G.sel;G.hl={cells:H.cells,k:H.k,out:H.out||[]};G.hint={p,msg:H.msg,k:H.k,st:H.st,x:H.x,at:p>=0?G.place[p]:null};const hbt=$('hintb');if(hbt)hbt.innerHTML=hintBtn();tune([660,880]);
  drawBoard();$('tray').innerHTML=tray();$('hintbox').innerHTML=hintHTML();const tl=$('tools');if(tl)tl.innerHTML=toolsHTML();
  const hb=$('hintbox');if(hb){const r=hb.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)hb.scrollIntoView({behavior:'smooth',block:'center'})}
  saveCur();
 }
-function hintHTML(){const h=G.hint;if(!h)return '';return `<div class="hintc ${h.k}">${h.p>=0?pav(G.pz,h.p):IC.bulb}<span>${h.msg}</span><button class="btn sm y" data-a="hintok">${t('ok')}</button></div>`}
+function hintClear(){G.hint=null;G.hl=null;const b=$('hintbox');if(b)b.innerHTML=''}
+function hintHTML(){const h=G.hint;if(!h)return '';const ru=S.lang==='ru',N=h.p>=0?pname(G.pz,h.p):'';
+ const nx=h.st===1?(ru?`Мало? Второй раз покажет намного больше, третий даст ответ. Для другого героя сначала выбери его внизу.`:`Not enough? The second hint shows much more, the third gives the answer. For someone else, pick them below first.`):h.st===2?(ru?'Третья подсказка покажет ответ.':'The third hint shows the answer.'):'';
+ const nmS=ru?['Намёк','Уже легче','Ответ']:['A nudge','Much closer','The answer'];
+ return `<div class="hintc ${h.k}">${h.p>=0?pav(G.pz,h.p):IC.bulb}<span>${h.st?`<b class="hst"><i>${[1,2,3].map(x=>`<u class="${x<=h.st?'on':''}"></u>`).join('')}</i>${N} · ${h.st} ${ru?'из':'of'} 3 · ${nmS[h.st-1]}</b>`:''}${h.msg}${nx?`<small class="hnx">${nx}</small>`:''}</span><button class="btn sm y" data-a="hintok">${t('ok')}</button></div>`}
 function reveal(){
  const pz=G.pz;if(!G.place.every(c=>c>=0))return;
  if(!canPlay())return noLives();
@@ -4156,6 +4174,7 @@ function howto(){
  ${tool(iX,ru?'Крестик':'Cross',ru?'отметь клетку, где точно никого нет.':'mark a cell where nobody can be.')}
  ${tool(iNote,ru?'Заметка':'Note',ru?'маленькие пометки «здесь может стоять…». В клетке их может быть несколько.':'small marks “this one could stand here”. A cell can hold several.')}
  ${tool(IC.eraser.replace('width="18" height="18"','width="24" height="24"'),ru?'Ластик':'Eraser',ru?'стирает отметку. Если в клетке несколько заметок, спросит, какую убрать.':'removes a mark. If a cell has several notes, it asks which one to remove.')}
+ ${tool(IC.bulb.replace('width="18" height="18"','width="24" height="24"'),ru?'Подсказка':'Hint',ru?'работает для героя, который выбран внизу. Первый раз — намёк, второй — уже легче, третий — ответ.':'helps with the suspect you picked. First a nudge, then much closer, then the answer.')}
  <p class='mut' style='margin-top:10px'>${ru?'Ошибка видна только при раскрытии дела: тогда сгорает жизнь (в «Смертельно ☠️» — все).':'Mistakes only show when you solve the case: that costs a life (all of them on Deadly ☠️).'}</p>
  </div><button class='btn' data-a='mclose'>${t('ok')}</button>`);
 }
@@ -4284,8 +4303,8 @@ const A={
   G.det++;S.stats.dets=(S.stats.dets|0)+1;const w=G.place.filter((c,p)=>c>=0&&c!==pz.sol[p]).length;sfx(w?'bad':'good');saveCur();$('ctl').innerHTML=ctlHTML();
   modal(`<div class="bigic detic">${IC.magn}</div><h2>${t('detT')}</h2><p>${t('detD')(w,pl)}</p><p class="mut">${t('detLeft')}: <b>${detMax()-G.det}</b></p><button class="btn" data-a="mclose">${t('ok')}</button>`)},
  hint:hint,
- hintok:()=>{G.hint=null;G.hl=null;$('hintbox').innerHTML='';drawBoard()},
- restart:()=>{closeModal();S.cur=null;startGame(G.quick?{quick:true,cfg:G.cfg}:{l:G.l},{place:new Array(G.pz.n).fill(-1),xs:[],pen:{},hints:G.hints,wrongs:G.wrongs,struck:[],det:G.det||0,el:elapsed()})},
+ hintok:()=>{hintClear();drawBoard()},
+ restart:()=>{closeModal();S.cur=null;startGame(G.quick?{quick:true,cfg:G.cfg}:{l:G.l},{place:new Array(G.pz.n).fill(-1),xs:[],pen:{},hints:G.hints,wrongs:G.wrongs,struck:[],det:G.det||0,hs:G.hs,el:elapsed()})},
  reveal:reveal,
  tournext:()=>{TOUR.i++;tourStep()},
  tourskip:()=>tourEnd(),
