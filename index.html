@@ -2500,7 +2500,7 @@ const TX={
   coinsNot:'Не хватает монет',hintToast:'Подсказка поставила одного персонажа',pickFirst:'Сначала выбери персонажа внизу',blocked:'Сюда встать нельзя',
   livesT:'Жизни',livesD:'Жизнь сгорает, если раскрыть дело с ошибкой или начать дело заново. В «Смертельно ☠️» ошибка сжигает все жизни. Жизни восстанавливаются сами: одна каждые 20 минут, максимум 5.',livesFull:'Все жизни на месте',
   coinsT:'Монеты',coinsD:'Монеты дают за раскрытые дела, награду дня и достижения. Их тратят на отмену хода и вещи для персонажа.',
-  starsT2:'Купоны',starsD:'За каждую звезду в сюжетном деле — 1 купон. 3 звезды — без подсказок и ошибок, 2 — с подсказкой или ошибкой, 1 — с тем и другим. На купоны обустраивают агентство и нанимают сотрудников. Перепройди дело лучше — получишь разницу.',
+  starsT2:'Купоны',starsD:'За сюжетное дело на 3 звезды — 2 купона, на 1–2 звезды — 1 купон. 3 звезды — без подсказок и ошибок, 2 — с подсказкой или ошибкой, 1 — с тем и другим. На купоны обустраивают агентство и нанимают сотрудников. Перепройди дело лучше — получишь разницу.',
   agencyT:'Твоё агентство',agencyD:'Трать купоны за раскрытые дела: каждая вещь бывает в 6 стилях — собери офис по вкусу.',done:'Готово',chDone:'Агентство обустроено! Новые вещи — в следующем обновлении.',needStars:'Нужно больше купонов — раскрывай дела',
   signName:'Название агентства',signHint:'Повесь вывеску, чтобы назвать агентство',save:'Сохранить',styleAll:'Весь офис в одном стиле',style:'Стиль',chooseStyle:'Выбери стиль',walls:'Стены и пол',agencyDefault:'Агентство',
   tour:'Турнир',fr:'Друзья',tourD:'Звёзды за неделю. Топ-3 получают монеты.',ends:'До конца',invite:'Пригласить друга',copied:'Ссылка скопирована',sendLife:'Подарить жизнь',sent:'Жизнь отправлена',demoFr:'Демо-данные. В релизе — Game Center / Google Play Games, без своего сервера.',you:'Ты',
@@ -2525,7 +2525,7 @@ const TX={
   coinsNot:'Not enough coins',hintToast:'The hint placed one person',pickFirst:'Pick a person below first',blocked:'Nobody can stand here',
   livesT:'Lives',livesD:'You lose a life when you solve a case with a mistake or restart it. In Deadly ☠️ a mistake costs all your lives. Lives come back on their own: one every 20 minutes, up to 5.',livesFull:'All lives are full',
   coinsT:'Coins',coinsD:'You earn coins for solved cases, the daily reward and achievements. Spend them on undo and items for your character.',
-  starsT2:'Coupons',starsD:'Each star in a story case gives 1 coupon. 3 stars — no hints or mistakes, 2 — a hint or a mistake, 1 — both. Spend coupons to fit out your agency and hire staff. Replay a case better to get the difference.',
+  starsT2:'Coupons',starsD:'A story case solved with 3 stars gives 2 coupons, with 1–2 stars — 1 coupon. 3 stars — no hints or mistakes, 2 — a hint or a mistake, 1 — both. Spend coupons to fit out your agency and hire staff. Replay a case better to get the difference.',
   agencyT:'Your agency',agencyD:'Spend coupons from solved cases: every item comes in 6 styles — make the office your own.',done:'Done',chDone:'The agency is complete! New items come in an update.',needStars:'Need more coupons — solve cases',
   signName:'Agency name',signHint:'Hang the sign to name your agency',save:'Save',styleAll:'Whole office in one style',style:'Style',chooseStyle:'Choose a style',walls:'Walls and floor',agencyDefault:'Agency',
   tour:'Tournament',fr:'Friends',tourD:'Stars this week. Top 3 win coins.',ends:'Ends in',invite:'Invite a friend',copied:'Link copied',sendLife:'Send a life',sent:'Life sent',demoFr:'Demo data. The release uses Game Center / Google Play Games, no own server.',you:'You',
@@ -2580,7 +2580,7 @@ Object.assign(TX.ru,{looksT:'Оформление'});Object.assign(TX.en,{looksT
 const MAXL=5,REGEN=30*60*1000,LEVELS=36,KEY='murdoku-v1',VER=4;
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const weekKey=()=>{const d=new Date();const j=new Date(d.getFullYear(),0,1);return d.getFullYear()+'w'+Math.ceil(((d-j)/864e5+j.getDay()+1)/7)};
-function fresh(){return{ver:VER,lang:'ru',lives:MAXL,livesTs:Date.now(),coins:50,stars:0,level:1,best:{},tasks:{room:0},claimed:{},noAds:false,passUntil:0,agencyName:'',tvar:{},looks:[],theme:0,themes:{0:1},
+function fresh(){return{ver:VER,lang:'ru',lives:MAXL,livesTs:Date.now(),coins:30,stars:0,level:1,best:{},tasks:{room:0},claimed:{},noAds:false,passUntil:0,agencyName:'',tvar:{},looks:[],theme:0,themes:{0:1},
  av:{g:'f',skin:0,hair:'long',hc:1,hat:'fedora',hatc:'#5b4636',top:1,bg:1,eyes:'dot',lash:'long',brows:'thin',mouth:'smile',lipc:1,outfit:'v'},owned:{i_fedorahat:1},name:'',
  stats:{solved:0,perfect:0,nohint:0,hints:0,wrong:0,quick:0,all:0,first:0,dailyW:0},lastDaily:'',streak:0,seenTut:false,set:{sound:true,music:true,vib:true,dark:false,hlCon:true,hlBad:false,hlVar:false,autoX:true,view:'board'},week:{k:weekKey(),stars:0},wins:0,cur:null,
  q:{diff:1,n:5,k:4,crime:'any',liar:false},dc:{done:{},streak:0,best:0,last:'',fr:1}}}
@@ -2598,12 +2598,12 @@ function load(d){
 }
 function save(){S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(window.tgCloudSave)tgCloudSave()}
 Object.assign(TX.ru,{statsT:'Статистика',packsLeg:'Наборы покупаются за Telegram Stars (⭐). Отдельные вещи ниже — за монеты',hintLeft:'сегодня',hintPaid:'Бесплатные подсказки на сегодня закончились — дальше по 150 монет',newRoom:'Открыть новую комнату',roomsT:'История агентства',roomsD:'Все обставленные комнаты сохраняются здесь — нажми, чтобы посмотреть.',roomN:'Комната',chDone2:'Все 12 вещей на месте! Открой следующую комнату — эта останется в истории агентства.',luxSeeAll:'Посмотреть',cfT:'Подтверди покупку',contCase:'Продолжить',newCase:'Начать заново',unfin:'Незаконченное дело',placed:'на месте',decWhere:'Где видно оформление',decW1:'Гирлянда над верхней панелью',decW2:'Снег, листья, сердечки и другие частицы на всех экранах',decW3:'Люкс: украшенная карточка дела на главной и в два раза больше частиц',decW4:'Во время расследования эффекты прячутся, чтобы не мешать',decOnT:'Оформление включено — посмотри на гирлянду сверху',livesD:'Жизнь сгорает, только если раскрыть дело с ошибкой.<br>Начать заново — бесплатно.<br>В уровне сложности «Смертельно ☠️» ошибка сжигает все жизни.<br>Жизни восстанавливаются сами: одна каждые 30 минут, максимум жизней: 5.',fair:'Начатое дело никогда не сбрасывается: ни рекламой, ни кончившимися жизнями. Прогресс сохраняется после каждого хода.',
- dcase:'Дело дня',dcaseD:'Одно новое дело каждый день — одинаковое у всех игроков',streak:'Серия',best:'Рекорд',days:'дн.',dPlay:'Играть дело дня',dDone:'Раскрыто! Новое дело — завтра',dCont:'Продолжить дело дня',freeze:'Заморозка серии',freezeD:'Спасает серию, если пропустишь день. Срабатывает сама. Можно хранить до 3.',freezeBuy:'Купить · 150',dWeek:'Сложность по дням',dBonus:'Каждые 7 дней серии — бонус +50 монет',dLost:'Серия прервалась — начни новую сегодня',dSaved:'Пропуск закрыт заморозкой',dWin:'Серия',wd:['Вс','Пн','Вт','Ср','Чт','Пт','Сб'],months:['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],
+ dcase:'Дело дня',dcaseD:'Одно новое дело каждый день — одинаковое у всех игроков',streak:'Серия',best:'Рекорд',days:'дн.',dPlay:'Играть дело дня',dDone:'Раскрыто! Новое дело — завтра',dCont:'Продолжить дело дня',freeze:'Заморозка серии',freezeD:'Спасает серию, если пропустишь день. Срабатывает сама. Можно хранить до 3.',freezeBuy:'Купить · 150',dWeek:'Сложность по дням',dBonus:'Каждые 7 дней серии — бонус +25 монет',dLost:'Серия прервалась — начни новую сегодня',dSaved:'Пропуск закрыт заморозкой',dWin:'Серия',wd:['Вс','Пн','Вт','Ср','Чт','Пт','Сб'],months:['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],
  expl:'Разбор решения',explD:'Как дело раскрывается чистой логикой, шаг за шагом',back2:'Назад',
  liarT:'Лжец',liarRule:'Один подозреваемый лжёт в своих показаниях 💬 — и это преступник. Все остальные улики правдивы.',liarQ:'С лжецом',lieWas:'Ложные показания',tsL:'показания',
  a11y:'Доступность',big:'Крупный текст',cb:'Без опоры на цвет',calm:'Меньше анимации',saveT:'Сохранение',saveD:'Игра работает без интернета, прогресс хранится на устройстве. В версии для App Store и Google Play — синхронизация через iCloud и Google Play Games. Пока можно перенести прогресс кодом.',saveCopy:'Скопировать код',saveLoad:'Загрузить из кода',saveBad:'Код не подошёл',saveOk:'Прогресс загружен',copied2:'Код скопирован'});
 Object.assign(TX.en,{statsT:'Statistics',packsLeg:'Packs are bought with Telegram Stars (⭐). Single items below cost coins',hintLeft:'today',hintPaid:'No free hints left today — now 150 coins each',newRoom:'Open a new room',roomsT:'Agency history',roomsD:'Every furnished room is kept here — tap to look.',roomN:'Room',chDone2:'All 12 items are in place! Open the next room — this one stays in the agency history.',luxSeeAll:'Preview',cfT:'Confirm purchase',contCase:'Continue',newCase:'Start over',unfin:'Unfinished case',placed:'placed',decWhere:'Where the decor shows',decW1:'A garland above the top bar',decW2:'Snow, leaves, hearts and other particles on every screen',decW3:'Luxe: a decorated case card on the home screen and twice the particles',decW4:'During an investigation the effects hide so they don\'t get in the way',decOnT:'Decor is on — look at the garland at the top',livesD:'You only lose a life when you solve a case with a mistake.<br>Starting over is free.<br>On the Deadly ☠️ difficulty a mistake burns all your lives.<br>Lives come back on their own: one every 30 minutes, up to 5 lives.',fair:'A started case is never reset — not by ads, not by running out of lives. Progress is saved after every move.',
- dcase:'Case of the day',dcaseD:'One new case every day — the same for every player',streak:'Streak',best:'Best',days:'d',dPlay:'Play today\'s case',dDone:'Solved! A new case tomorrow',dCont:'Continue today\'s case',freeze:'Streak freeze',freezeD:'Saves your streak if you miss a day. Works automatically. Hold up to 3.',freezeBuy:'Buy · 150',dWeek:'Difficulty by day',dBonus:'Every 7 days of streak — +50 coins bonus',dLost:'Streak broken — start a new one today',dSaved:'Missed day covered by a freeze',dWin:'Streak',wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],months:['January','February','March','April','May','June','July','August','September','October','November','December'],
+ dcase:'Case of the day',dcaseD:'One new case every day — the same for every player',streak:'Streak',best:'Best',days:'d',dPlay:'Play today\'s case',dDone:'Solved! A new case tomorrow',dCont:'Continue today\'s case',freeze:'Streak freeze',freezeD:'Saves your streak if you miss a day. Works automatically. Hold up to 3.',freezeBuy:'Buy · 150',dWeek:'Difficulty by day',dBonus:'Every 7 days of streak — +25 coins bonus',dLost:'Streak broken — start a new one today',dSaved:'Missed day covered by a freeze',dWin:'Streak',wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],months:['January','February','March','April','May','June','July','August','September','October','November','December'],
  expl:'Solution walkthrough',explD:'How the case is cracked with pure logic, step by step',back2:'Back',
  liarT:'Liar',liarRule:'One suspect lies in their statement 💬 — and the liar is the culprit. Every other clue is true.',liarQ:'With a liar',lieWas:'False statement',tsL:'statement',
  a11y:'Accessibility',big:'Larger text',cb:'Don\'t rely on colour',calm:'Reduce motion',saveT:'Saving',saveD:'The game works offline and keeps progress on this device. The App Store and Google Play versions sync via iCloud and Google Play Games. For now you can move progress with a code.',saveCopy:'Copy save code',saveLoad:'Load from code',saveBad:'That code didn\'t work',saveOk:'Progress loaded',copied2:'Code copied'});
@@ -2756,17 +2756,17 @@ function rankBadge(i){const c=['#9a9086','#5B6FA8','#3E8E87','#C8312B','#8C5A8F'
 function rankHTML(){const r=rankOf(S.wins);return `<div class="rank"><span class="rkic">${rankBadge(r.i)}</span><span class="rkt"><small>${S.lang==='ru'?'Звание':'Rank'}</small><b>${r.name}</b>${r.next?`<i class="bar"><i style="width:${r.pct}%"></i></i><small>${S.lang==='ru'?`ещё ${r.need} ${plDel(r.need)} до звания «${r.next}»`:`${r.need} more case${r.need>1?'s':''} to ${r.next}`}</small>`:`<small>${S.lang==='ru'?'Высшее звание':'Top rank'}</small>`}</span></div>`}
 const plDel=n=>{n=Math.abs(n)%100;const a=n%10;return n>10&&n<20?'дел':a===1?'дело':a>=2&&a<=4?'дела':'дел'};
 const ACH=[
- {id:'first',ru:'Первое дело',en:'First case',dr:'Раскрой 1 дело',de:'Solve 1 case',g:1,v:()=>S.stats.solved,r:10},
- {id:'five',ru:'Детектив',en:'Detective',dr:'Раскрой 5 дел',de:'Solve 5 cases',g:5,v:()=>S.stats.solved,r:25},
- {id:'ten',ru:'Гроза особняка',en:'Terror of the manor',dr:'Раскрой 10 дел',de:'Solve 10 cases',g:10,v:()=>S.stats.solved,r:50},
- {id:'perf',ru:'Чистая работа',en:'Clean work',dr:'3 дела на 3 звезды',de:'3 cases with 3 stars',g:3,v:()=>S.stats.perfect,r:30},
- {id:'nohint',ru:'Своим умом',en:'All by myself',dr:'5 дел без подсказок',de:'5 cases without hints',g:5,v:()=>S.stats.nohint,r:30},
- {id:'quick',ru:'Быстрый ум',en:'Quick mind',dr:'5 быстрых дел',de:'5 quick cases',g:5,v:()=>S.stats.quick,r:20},
- {id:'reno',ru:'Новосёл',en:'Moving in',dr:'3 вещи в агентстве',de:'3 agency items',g:3,v:tasksDone,r:20},
- {id:'agency',ru:'Своё агентство',en:'My own agency',dr:'Обустрой всё агентство',de:'Fit out the whole agency',g:12,v:tasksDone,r:100},
- {id:'daily',ru:'Постоянство',en:'Regular',dr:'Заходи 3 дня подряд',de:'Visit 3 days in a row',g:3,v:()=>S.streak,r:25},
- {id:'winter3',ru:'Снежинка сыщика',en:'Sleuth\'s Snowflake',dr:'Раскрой 3 бесплатные зимние папки',de:'Solve the 3 free winter files',g:3,v:()=>S.ev?[0,1,2].filter(i=>S.ev.done&&S.ev.done[i]).length:0,r:40},
- {id:'stylish',ru:'Модник',en:'Stylish',dr:'Купи вещь для персонажа',de:'Buy a character item',g:1,v:()=>Object.keys(S.owned).filter(k=>k!=='i_fedorahat').length?1:0,r:15}
+ {id:'first',ru:'Первое дело',en:'First case',dr:'Раскрой 1 дело',de:'Solve 1 case',g:1,v:()=>S.stats.solved,r:5},
+ {id:'five',ru:'Детектив',en:'Detective',dr:'Раскрой 5 дел',de:'Solve 5 cases',g:5,v:()=>S.stats.solved,r:15},
+ {id:'ten',ru:'Гроза особняка',en:'Terror of the manor',dr:'Раскрой 10 дел',de:'Solve 10 cases',g:10,v:()=>S.stats.solved,r:25},
+ {id:'perf',ru:'Чистая работа',en:'Clean work',dr:'3 дела на 3 звезды',de:'3 cases with 3 stars',g:3,v:()=>S.stats.perfect,r:15},
+ {id:'nohint',ru:'Своим умом',en:'All by myself',dr:'5 дел без подсказок',de:'5 cases without hints',g:5,v:()=>S.stats.nohint,r:15},
+ {id:'quick',ru:'Быстрый ум',en:'Quick mind',dr:'5 быстрых дел',de:'5 quick cases',g:5,v:()=>S.stats.quick,r:10},
+ {id:'reno',ru:'Новосёл',en:'Moving in',dr:'3 вещи в агентстве',de:'3 agency items',g:3,v:tasksDone,r:10},
+ {id:'agency',ru:'Своё агентство',en:'My own agency',dr:'Обустрой всё агентство',de:'Fit out the whole agency',g:12,v:tasksDone,r:50},
+ {id:'daily',ru:'Постоянство',en:'Regular',dr:'Заходи 3 дня подряд',de:'Visit 3 days in a row',g:3,v:()=>S.streak,r:15},
+ {id:'winter3',ru:'Снежинка сыщика',en:'Sleuth\'s Snowflake',dr:'Раскрой 3 бесплатные зимние папки',de:'Solve the 3 free winter files',g:3,v:()=>S.ev?[0,1,2].filter(i=>S.ev.done&&S.ev.done[i]).length:0,r:20},
+ {id:'stylish',ru:'Модник',en:'Stylish',dr:'Купи вещь для персонажа',de:'Buy a character item',g:1,v:()=>Object.keys(S.owned).filter(k=>k!=='i_fedorahat').length?1:0,r:10}
 ];
 const achReady=()=>ACH.filter(a=>!S.claimed[a.id]&&a.v()>=a.g).length;
 const THEMES=[
@@ -3306,7 +3306,7 @@ function evSt(){const y=evDates().s.getFullYear(),k=EV.id+y;if(!S.ev||S.ev.k!==k
 const EVFREE=3;function evUnl(i){const e=evSt();return i<EVFREE||e.pass||e.paid[i]}
 const evFree3=()=>{const e=evSt();return [0,1,2].filter(i=>e.done[i]).length}
 function evCfg(i){const diff=[0,0,1,1,1,2,2,2,3,3,3,4,4,4,5][i],n=[5,5,5,6,6,6,6,7,7,7,7,7,8,8,8][i],y=evDates().s.getFullYear();return {seed:(y*977+i*7919+31)%2147483647,n,k:Engine.roomsFor(n),diff,crime:Engine.CRIMES[i%4],liar:diff>=3&&i%3===0,set:'winterset',event:i}}
-const EVMS=[[5,{c:75,h:3}],[10,{c:150,h:5}],[15,{pack:'wsleuth',h:5}]];
+const EVMS=[[5,{c:50,h:3}],[10,{c:100,h:5}],[15,{pack:'wsleuth',h:5}]];
 function evCredit(i){const e=evSt();if(e.done[i])return 0;const today_=evDay()===i;const g=today_?2:1;e.done[i]=today_?2:1;e.seals+=g;
  const solved=Object.keys(e.done).length;let msg='';EVMS.forEach(([n,r])=>{if(solved>=n&&!e.ms[n]){e.ms[n]=1;if(r.c)S.coins+=r.c;if(r.h)S.hintInv=(S.hintInv|0)+r.h;if(r.pack)S.owned[r.pack]=1;msg+=(msg?' · ':'')+(r.pack?(S.lang==='ru'?'образ «Снежный сыщик»':'Snow Sleuth look'):'')+(r.c?'+'+r.c+' '+(S.lang==='ru'?'монет':'coins'):'')+(r.h?' +'+r.h+' '+(S.lang==='ru'?'подсказок':'hints'):'')}});return {g,msg}}
 const SEAL=`<svg viewBox="0 0 40 40" class="seal"><path d="M20 3c3 0 4 3 7 3s4 3 5 6 4 4 4 8-3 5-4 8-2 6-5 6-4 3-7 3-4-3-7-3-4-3-5-6-4-4-4-8 3-5 4-8 2-6 5-6 4-3 7-3z" fill="#C8312B" stroke="#1d1a17" stroke-width="1.6"/><circle cx="20" cy="20" r="10" fill="none" stroke="#8f1f1a" stroke-width="1.6"/><path d="M20 12l1.8 5h5l-4 3 1.6 5-4.4-3-4.4 3 1.6-5-4-3h5z" fill="#F5ECD7"/></svg>`;
@@ -3333,21 +3333,21 @@ SCR.event=()=>{const ru=S.lang==='ru',d=evActive(),e=evSt(),day=evDay(),solved=O
  ${Object.keys(PACKS).filter(id=>PACKS[id].lim).some(id=>!S.owned[id])?`<div class="sec">${ru?'Образы — только сейчас':'Looks — only now'}</div><div class="evshop">${Object.keys(PACKS).filter(id=>PACKS[id].lim).map(id=>`<div class="pcard">${avatar(withPack(S.av,id),{bg:1})}<b>${L(PACKS[id])}</b>${S.owned[id]?`<span class="mut">✓</span>`:`<span class="limb">⏳ ${evLeftTxt(1)}</span><button class="btn sm w" data-a="tryon" data-id="${id}">${t('tryOn')}</button><button class="btn sm y" data-a="buy" data-id="${id}">${PACKS[id].p}</button>`}</div>`).join('')}</div>`:''}`};
 /* ===== daily & weekly quests ===== */
 const QD=[
- {id:'win2',g:2,ru:'Раскрой 2 дела',en:'Solve 2 cases',r:15},
- {id:'nohint',g:1,ru:'Раскрой дело без подсказок',en:'Solve a case without hints',r:15},
- {id:'clean',g:1,ru:'Раскрой дело без ошибок',en:'Solve a case without mistakes',r:15},
- {id:'fast',g:1,ru:'Раскрой дело быстрее, чем за 3 минуты',en:'Solve a case in under 3 minutes',r:20},
- {id:'dcase',g:1,ru:'Раскрой дело дня',en:'Solve the case of the day',r:15},
- {id:'quick',g:1,ru:'Сыграй в быструю игру',en:'Play a quick case',r:10},
- {id:'hard',g:1,ru:'Раскрой дело сложностью «Тяжело» или выше',en:'Solve a case on Hard or above',r:25},
- {id:'nodet',g:1,ru:'Раскрой дело без детектора ошибок',en:'Solve a case without the error detector',r:10}];
+ {id:'win2',g:2,ru:'Раскрой 2 дела',en:'Solve 2 cases',r:8},
+ {id:'nohint',g:1,ru:'Раскрой дело без подсказок',en:'Solve a case without hints',r:8},
+ {id:'clean',g:1,ru:'Раскрой дело без ошибок',en:'Solve a case without mistakes',r:8},
+ {id:'fast',g:1,ru:'Раскрой дело быстрее, чем за 3 минуты',en:'Solve a case in under 3 minutes',r:10},
+ {id:'dcase',g:1,ru:'Раскрой дело дня',en:'Solve the case of the day',r:8},
+ {id:'quick',g:1,ru:'Сыграй в быструю игру',en:'Play a quick case',r:5},
+ {id:'hard',g:1,ru:'Раскрой дело сложностью «Тяжело» или выше',en:'Solve a case on Hard or above',r:12},
+ {id:'nodet',g:1,ru:'Раскрой дело без детектора ошибок',en:'Solve a case without the error detector',r:5}];
 const QW=[
- {id:'win10',g:10,ru:'Раскрой 10 дел',en:'Solve 10 cases',r:60},
- {id:'nohint5',g:5,ru:'5 дел без подсказок',en:'5 cases without hints',r:60},
- {id:'clean5',g:5,ru:'5 дел без ошибок',en:'5 cases without mistakes',r:60},
- {id:'dcase4',g:4,ru:'4 дела дня за неделю',en:'4 cases of the day this week',r:80},
- {id:'fast3',g:3,ru:'3 дела быстрее, чем за 3 минуты',en:'3 cases in under 3 minutes',r:70},
- {id:'hard3',g:3,ru:'3 дела «Тяжело» или выше',en:'3 cases on Hard or above',r:80}];
+ {id:'win10',g:10,ru:'Раскрой 10 дел',en:'Solve 10 cases',r:30},
+ {id:'nohint5',g:5,ru:'5 дел без подсказок',en:'5 cases without hints',r:30},
+ {id:'clean5',g:5,ru:'5 дел без ошибок',en:'5 cases without mistakes',r:30},
+ {id:'dcase4',g:4,ru:'4 дела дня за неделю',en:'4 cases of the day this week',r:40},
+ {id:'fast3',g:3,ru:'3 дела быстрее, чем за 3 минуты',en:'3 cases in under 3 minutes',r:35},
+ {id:'hard3',g:3,ru:'3 дела «Тяжело» или выше',en:'3 cases on Hard or above',r:40}];
 function qPick(pool,n,seed){const R=Engine.rng(seed),a=pool.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n).map(x=>x.id)}
 function qSt(){const dk=today(),wk=weekKey();S.qs=S.qs||{};
  if(!S.qs.d||S.qs.d.k!==dk)S.qs.d={k:dk,ids:qPick(QD,3,hashS(dk)),p:{},got:{},all:0};
@@ -3360,7 +3360,7 @@ const qLeft=w=>{const n=new Date(),e=w?new Date(n.getFullYear(),n.getMonth(),n.g
 SCR.quests=()=>{const ru=S.lang==='ru',q=qSt();
  const blk=(b,P,w)=>{const done=b.ids.filter(id=>b.got[id]).length;return `<div class="card qcard"><div class="qhd"><b>${w?(ru?'Задания недели':'Weekly tasks'):(ru?'Задания дня':'Daily tasks')}</b><span class="mut">⏳ ${qLeft(w)}</span></div>
   ${b.ids.map(id=>{const o=P.find(z=>z.id===id),v=Math.min(o.g,b.p[id]|0),ok=v>=o.g,got=b.got[id];return `<div class="qrow ${got?'got':''}"><span class="qtx"><b>${L(o)}</b><i class="bar"><i style="width:${v/o.g*100}%"></i></i><small>${v}/${o.g}</small></span>${got?'<span class="qok">✓</span>':`<button class="btn sm ${ok?'y':'w'}" data-a="qclaim" data-w="${w?1:0}" data-id="${id}" ${ok?'':'disabled'}>${IC.coin.replace('<svg','<svg width="16" height="16"')} ${o.r}</button>`}</div>`}).join('')}
-  <div class="qall ${b.all?'got':''}"><span>${SI.h3}<b>${ru?'Все три':'All three'}: ${w?(ru?'5 подсказок + 80 монет':'5 hints + 80 coins'):(ru?'1 подсказка + 20 монет':'1 hint + 20 coins')}</b></span>${b.all?'<span class="qok">✓</span>':`<button class="btn sm ${done===3?'y':'w'}" data-a="qall" data-w="${w?1:0}" ${done===3?'':'disabled'}>${done}/3</button>`}</div></div>`};
+  <div class="qall ${b.all?'got':''}"><span>${SI.h3}<b>${ru?'Все три':'All three'}: ${w?(ru?'5 подсказок + 40 монет':'5 hints + 40 coins'):(ru?'1 подсказка + 10 монет':'1 hint + 10 coins')}</b></span>${b.all?'<span class="qok">✓</span>':`<button class="btn sm ${done===3?'y':'w'}" data-a="qall" data-w="${w?1:0}" ${done===3?'':'disabled'}>${done}/3</button>`}</div></div>`};
  return `<h1 style="margin:4px 0 12px">${ru?'Задания':'Tasks'}</h1>${blk(q.d,QD,0)}${blk(q.w,QW,1)}<p class="demo">${ru?'Задания обновляются каждый день и каждый понедельник.':'Tasks refresh every day and every Monday.'}</p>`};
 const LINES={
 mary:{ru:[
@@ -3615,7 +3615,7 @@ en:[
 
 const STAFF=[
  {id:'mary',p:RECUR[0],c:8,b:{ru:'Каждый день — 1 бесплатная подсказка',en:'1 free hint every day'}},
- {id:'luigi',p:RECUR[1],c:12,b:{ru:'+3 монеты за каждое дело без ошибок',en:'+3 coins for every case without mistakes'}},
+ {id:'luigi',p:RECUR[1],c:12,b:{ru:'+2 монеты за каждое дело без ошибок',en:'+2 coins for every case without mistakes'}},
  {id:'vivian',p:RECUR[2],c:16,b:{ru:'Раз в день +1 жизнь',en:'+1 life once a day'}},
  {id:'dougherty',p:RECUR[3],c:20,b:{ru:'+1 проверка детектора ошибок в каждом деле',en:'+1 error-detector check in every case'}}];
 const hired=id=>!!(S.staff&&S.staff[id]);
@@ -3814,6 +3814,8 @@ function winFxDemo(c){if(S.set.calm)return;const kind=c==='cab'?'petal':c==='sno
 function winFx(){const c=thCls(),np=document.querySelector('.np');if(np){np.classList.add('np-'+c);if(c==='yard'){const s=document.querySelector('.npstamp');if(s)s.textContent='SCOTLAND YARD'}}
  if(S.set.calm)return;const kind=c==='cab'?'petal':c==='snow'?'flake':c==='deco'?'gold':c==='mint'?'conf':null;if(!kind)return;
  for(let i=0;i<34;i++){const p=document.createElement('i');p.className='fall f-'+kind;p.style.left=(Math.random()*100)+'vw';p.style.animationDelay=(Math.random()*1.6)+'s';p.style.animationDuration=(2.4+Math.random()*1.8)+'s';p.style.setProperty('--h',(Math.random()*360|0));document.body.appendChild(p);setTimeout(()=>p.remove(),5200)}}
+// купоны за дело: 3 звезды — 2, 1–2 звезды — 1
+const coupN=s=>s>=3?2:s>0?1:0;
 function win(){
  const pz=G.pz,l=G.l,q=G.quick;
  const st=Math.max(1,3-(G.hints?1:0)-(G.wrongs?1:0));const q0=q;const achB=new Set(ACH.filter(a=>a.v()>=a.g).map(a=>a.id)),rkB=rankOf(S.wins).i;
@@ -3821,16 +3823,16 @@ function win(){
  const bucket=G.daily?['daily',G.daily]:q?['diff',pz.diff+'_'+pz.n]:['camp',l];const prevT=S.times[bucket[0]][bucket[1]];
  const newRec=!prevT||sec<prevT;if(newRec)S.times[bucket[0]][bucket[1]]=sec;
  const dk=String(pz.diff);if(!S.times.diff[dk]||sec<S.times.diff[dk])S.times.diff[dk]=sec;S.times.total=(S.times.total||0)+sec;S.times.n=(S.times.n||0)+1;
- let coins,prev=0;
+ let coins,prev=0,cpn=0;
  let dres=0;
- if(G.daily){coins=15+pz.diff*5;dres=dComplete(G.daily);S.dc.done[G.daily]=st;if(S.dc.streak%7===0)coins+=50}
- else if(q){coins=5+pz.diff*3;S.stats.quick++;if(G.cfg&&G.cfg.event!==undefined){const r=evCredit(G.cfg.event);if(r){G.evR=r}}}
- else{prev=S.best[l]||0;if(st>prev){S.stars+=st-prev;S.week.stars+=st-prev;S.best[l]=st}
-  coins=prev?3:5+st*5+pz.diff*5;
+ if(G.daily){coins=8+pz.diff*2;dres=dComplete(G.daily);S.dc.done[G.daily]=st;if(S.dc.streak%7===0)coins+=25}
+ else if(q){coins=2+pz.diff;S.stats.quick++;if(G.cfg&&G.cfg.event!==undefined){const r=evCredit(G.cfg.event);if(r){G.evR=r}}}
+ else{prev=S.best[l]||0;cpn=coupN(st)-coupN(prev);if(st>prev){S.stars+=cpn;S.week.stars+=st-prev;S.best[l]=st}
+  coins=prev?1:2+st*2+pz.diff*2;
   if(!prev){S.stats.solved++;if(st===3)S.stats.perfect++;if(!G.hints)S.stats.nohint++}
   S.level=Math.max(S.level,Math.min(l+1,LEVELS))}
  const cmb=S.combo&&Date.now()-S.combo.ts<45*60e3?S.combo.n:0;S.combo={n:G.wrongs?0:cmb+1,ts:Date.now()};const mult=G.wrongs?1:S.combo.n>=3?1.5:S.combo.n===2?1.25:1;coins=Math.round(coins*mult);G.mult=mult;G.cmbN=S.combo.n;
- if(!G.wrongs&&hired('luigi'))coins+=3;
+ if(!G.wrongs&&hired('luigi'))coins+=2;
  qEvent({hints:G.hints,wrongs:G.wrongs,sec:elapsed(),daily:!!G.daily,quick:!!q,event:G.cfg&&G.cfg.event!==undefined,diff:pz.diff,det:G.det|0});
  S.coins+=coins;S.cur=null;S.wins++;S.stats.all=(S.stats.all|0)+1;if(!G.wrongs)S.stats.first=(S.stats.first|0)+1;if(!G.hints)S.stats.nh2=(S.stats.nh2|0)+1;if(G.daily)S.stats.dailyW=(S.stats.dailyW|0)+1;
  if(!G.daily&&S.wins>ADFREE&&(q||l<LEVELS)){S.adPts=Math.floor(S.adPts||0)+1;if(S.adPts>=ADEVERY[pz.diff]&&Date.now()-(S.adTs||0)>4*60e3)S.adDue=true}
@@ -3859,7 +3861,7 @@ function win(){
  ${q?'':`<div class="stars npstars">${[1,2,3].map(k=>IC.star.replace('<svg',`<svg class="${k<=st?'':'off'}"`)).join('')}</div>`}
  <div class="npstamp">${ru?'РАСКРЫТО':'SOLVED'}</div></div>
  ${G.cmbN>=2?`<div class="combo">🔥 ${ru?`Серия без ошибок: ${G.cmbN} подряд · монеты ×${G.mult}`:`Clean streak: ${G.cmbN} in a row · coins ×${G.mult}`}</div>`:G.cmbN===1?`<div class="combo soft">🔥 ${ru?'Следующее дело без ошибок — монеты ×1,25':'Next case without mistakes — coins ×1.25'}</div>`:''}
- <div class="rew"><span class="pill">${IC.coin}+${coins}</span>${!q&&st>prev?`<span class="pill">${IC.coup}+${st-prev}</span>`:''}</div>
+ <div class="rew"><span class="pill">${IC.coin}+${coins}</span>${!q&&cpn>0?`<span class="pill">${IC.coup}+${cpn}</span>`:''}</div>
  ${rkUp?`<div class="rankup">${rankBadge(rkA.i)}<span><small>${ru?'Новое звание!':'New rank!'}</small><b>${rkA.name}</b></span></div>`:`<div class="wrank">${rankHTML()}</div>`}
  ${G.evR?`<div class="wach evwin">${SEAL}<b>+${G.evR.g} ${ru?(G.evR.g>1?'печати':'печать'):(G.evR.g>1?'seals':'seal')}</b>${G.evR.msg?`<small>🎁 ${G.evR.msg}</small>`:''}</div>`:''}
  ${achN.length?`<div class="wach">${achN.map(a=>`<span>🏅 ${L(a)}</span>`).join('')}<small>${ru?'Забери награду в профиле':'Claim the reward in your profile'}</small></div>`:''}
@@ -3988,7 +3990,7 @@ function showAd(reward){
  let n=5;modal(`<span class="mut">${t('ad')}</span><div class="adbox">${t('adDemo')}<div style="font-size:40px;margin-top:8px" id="adn">${n}</div></div><button class="btn w" id="adc" disabled data-a="adclose">${t('close')}</button>`);
  const iv=setInterval(()=>{n--;const e=$('adn');if(!e){clearInterval(iv);return}e.textContent=n;if(n<=0){clearInterval(iv);$('adc').disabled=false;if(typeof reward==='function'){reward()}else if(reward){S.lives=Math.min(MAXL,S.lives+1);save();hud();toast(t('lifeAd'))}}},1000);
 }
-const DAILY=[{c:10},{c:15},{c:20,l:1},{c:25},{c:30},{c:40,l:1},{c:75,inf:1}];
+const DAILY=[{c:5},{c:5},{c:10,l:1},{c:10},{c:15},{c:20,l:1},{c:40,inf:1}];
 function coinStack(n){let g='';for(let i=0;i<n;i++){const y=33-i*5;g+=`<path d="M8 ${y} v4 a12 5 0 0 0 24 0 v-4" fill="#c98f2a" stroke="${K}" stroke-width="1.5"/><ellipse cx="20" cy="${y}" rx="12" ry="5" fill="${MU}" stroke="${K}" stroke-width="1.5"/>`}return `<svg viewBox="0 0 40 42">${g}</svg>`}
 const CHEST=`<svg viewBox="0 0 64 48"><g stroke="${K}" stroke-width="2.2" stroke-linejoin="round"><path d="M8 20 Q8 6 32 6 Q56 6 56 20Z" fill="#a8693a"/><rect x="8" y="20" width="48" height="24" rx="2" fill="#8A5A3B"/><path d="M8 20h48" /><rect x="28" y="6" width="8" height="38" fill="${MU}"/><rect x="26" y="18" width="12" height="11" rx="2" fill="${MU}"/></g><circle cx="32" cy="24" r="2" fill="${K}"/><path d="M52 4l2 4 4 1-4 2-2 4-2-4-4-2 4-1z" fill="${MU}"/><path d="M10 2l1.5 3 3 1-3 1.5L10 11 8.5 7.5 5 6l3.5-1z" fill="#fff"/></svg>`;
 const rewardTxt=r=>`+${r.c} ${t('coinsW')}`+(r.l?` · ${t('lifeAd')}`:'')+(r.inf?` · ${t('inf1')}`:'');
@@ -4161,7 +4163,7 @@ const A={
  stalk:d=>{staffNext(d.id);sfx('tick');const y=window.scrollY,sx=(document.querySelector('.rstrip')||{}).scrollLeft;render();window.scrollTo(0,y);const r=document.querySelector('.rstrip');if(r&&sx)r.scrollLeft=sx},
  shire:d=>{const x=STAFF.find(z=>z.id===d.id);if(S.stars<x.c){toast(t('needStars'));return}if(!d.ok)return confirmBuy({k:'staff',id:x.id},`<div class="cfprev">${avatar(Object.assign({g:x.p.g},genAv(x.p)),{bg:1})}</div>`,(S.lang==='ru'?'Нанять: ':'Hire: ')+L(x.p)+'<br><small class="mut">'+L(x.b)+'</small>',x.c+' '+IC.coup.replace('<svg','<svg width="18" height="18" style="vertical-align:-3px"'))},
  qclaim:d=>{const q=qSt(),b=+d.w?q.w:q.d,P=+d.w?QW:QD,o=P.find(z=>z.id===d.id);if(b.got[o.id]||(b.p[o.id]|0)<o.g)return;b.got[o.id]=1;S.coins+=o.r;sfx('coin');render()},
- qall:d=>{const q=qSt(),b=+d.w?q.w:q.d;if(b.all||!b.ids.every(id=>b.got[id]))return;b.all=1;if(+d.w){S.hintInv=(S.hintInv|0)+5;S.coins+=80}else{S.hintInv=(S.hintInv|0)+1;S.coins+=20}sfx('win');toast(S.lang==='ru'?'Награда получена!':'Reward claimed!');render()},
+ qall:d=>{const q=qSt(),b=+d.w?q.w:q.d;if(b.all||!b.ids.every(id=>b.got[id]))return;b.all=1;if(+d.w){S.hintInv=(S.hintInv|0)+5;S.coins+=40}else{S.hintInv=(S.hintInv|0)+1;S.coins+=10}sfx('win');toast(S.lang==='ru'?'Награда получена!':'Reward claimed!');render()},
  dcat:d=>{S.dcat=d.v;const y=window.scrollY;render();window.scrollTo(0,y)},
  thcoin:d=>{const i=+d.v,th=THEMES[i];if(S.coins<th.c){toast(t('coinsNot'));return}confirmBuy({k:'th',i},`<div class="cfprev wide">${themePreview(i)}</div>`,t('theme')+' «'+L(th)+'»',th.c+' '+CO)},
  evplay:d=>{const i=+d.i;if(i>evDay())return;if(!evUnl(i))return evLockModal(i);const cfg=evCfg(i);if(S.cur&&S.cur.quick&&S.cur.cfg&&S.cur.cfg.event===i)return startGame({quick:true,cfg},S.cur);startGame({quick:true,cfg})},
@@ -4330,7 +4332,7 @@ const TOURS={
   ['.hero .casebtn',{ru:'Это твоё первое дело. Нажми сюда, чтобы начать расследование по сюжету.',en:'This is your first case. Tap here to start the story investigation.'}],
   ['#hud .pill:nth-of-type(1)',{ru:'Жизни. Одна сгорает, только если раскрыть дело с ошибкой. Восстанавливаются сами.',en:'Lives. You only lose one when you solve a case with a mistake. They refill on their own.'}],
   ['#hud .pill:nth-of-type(2)',{ru:'Монеты — за раскрытые дела. На них можно купить подсказки и вещи для детектива.',en:'Coins — for solved cases. Spend them on hints and items for your detective.'}],
-  ['#hud .pill:nth-of-type(3)',{ru:'Купоны дают за раскрытые дела: одна звезда — один купон. На них ты обставляешь своё агентство.',en:'Solved cases give coupons: one star, one coupon. You use them to furnish your agency.'}],
+  ['#hud .pill:nth-of-type(3)',{ru:'Купоны дают за сюжетные дела: за 3 звезды — два, иначе один. На них ты обставляешь своё агентство.',en:'Story cases give coupons: two for 3 stars, otherwise one. You use them to furnish your agency.'}],
   ['.fold.f-day',{ru:'В этой папке всё на сегодня: дело дня, задания и награда за вход. Нажми, чтобы открыть.',en:'This folder holds everything for today: the case of the day, tasks and a login reward. Tap to open.'}],
   ['.fold.f-side',{ru:'А здесь дела вне сюжета: быстрая игра и праздничные события. Можно играть, когда хочется.',en:'And here are cases outside the story: quick play and holiday events. Play them whenever you like.'}],
   ['#nav [data-s=agency]',{ru:'Агентство: трать купоны на мебель и обставляй офис.',en:'Agency: spend coupons on furniture and decorate your office.'}],
