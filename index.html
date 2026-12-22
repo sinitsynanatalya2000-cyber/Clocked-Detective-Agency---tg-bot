@@ -3372,7 +3372,7 @@ function quickPz(cfg){for(let d=cfg.diff;d>=0;d--){try{return Engine.gen(Object.
 const dParse=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 const dKey=D=>D.getFullYear()+'-'+(D.getMonth()+1)+'-'+D.getDate();
 const dGap=(a,b)=>Math.round((dParse(b)-dParse(a))/864e5);
-const DDIFF=[4,0,1,1,2,2,3];
+const DDIFF=[4,1,1,1,2,2,3]; // вс, пн…сб; легче «Нормально» дело дня не бывает (решение Натальи, 22.12)
 function dailyCfg(k){const D=dParse(k),wd=D.getDay(),diff=DDIFF[wd],n=Math.min(7,Engine.sizeForDiff(diff)),seed=(D.getFullYear()*372+D.getMonth()*31+D.getDate())*2654435761%2147483647;
  return {seed,n,k:Engine.roomsFor(n),diff,crime:Engine.CRIMES[seed%4],liar:wd===0||wd===6,daily:k}}
 function dStreakNow(){const c=S.dc;if(!c.last)return 0;const g=dGap(c.last,today());if(g<=1)return c.streak;return g-1<=c.fr?c.streak:0}
@@ -3768,6 +3768,7 @@ SCR.agency=()=>{
  <div class="sec" style="margin:0 0 6px">${S.lang==='ru'?'Комнаты агентства':'Agency rooms'} <small class="mut">${S.lang==='ru'?'листай →':'swipe →'}</small></div>${roomsStrip(nm)}
  ${staffHTML()}
  ${nt?`<div class="card nextc"><span><small class="mut">${t('nextItem')}</small><b>${L(nt)}</b></span><button class="btn sm ${S.stars>=nt.c?'y':'w'}" data-a="task" data-id="${nt.id}">${nt.c} ${IC.coup.replace('<svg','<svg width="18" height="18"')}</button></div>`:''}
+ ${nt?adCoupCard():''}
  <div class="sec" style="margin-top:4px">${t('styleAll')}</div><div class="chips" style="margin-bottom:12px">${STYLES.map((s,i)=>`<button class="chip stc" data-a="styleall" data-v="${i}">${swatch(s)}${L(s)}</button>`).join('')}</div>
  <div class="task"><span class="tx">${t('walls')}</span><button class="btn sm w" data-a="stylepick" data-id="room">${swatch(STYLES[S.tasks.room|0])} ${L({ru:MODELS.wall[S.tvar.wall|0][0],en:MODELS.wall[S.tvar.wall|0][1]})}</button></div>
  ${itemsOf(curRoom()).map(x=>{const dn=S.tasks[x.id]!==undefined;return `<div class="task ${dn?'dn':''}"><span class="tx">${dn?'✓ ':''}${L(x)}</span>${dn?`<button class="btn sm w" data-a="stylepick" data-id="${x.id}">${swatch(STYLES[S.tasks[x.id]|0])} ${modelName(curRoom(),x.id,S.tvar[x.id])}</button>`:`<button class="btn sm ${S.stars>=x.c&&nt&&x.id===nt.id?'y':'w'}" data-a="task" data-id="${x.id}" ${nt&&x.id===nt.id?'':'disabled'}>${x.c} ${IC.coup.replace('<svg','<svg width="18" height="18"')}</button>`}</div>`}).join('')}
@@ -4537,13 +4538,13 @@ function reveal(){
  const pz=G.pz;if(!G.place.every(c=>c>=0))return;
  if(!canPlay())return noLives();
  const wrong=G.place.filter((c,p)=>c!==pz.sol[p]).length;
- if(wrong){G.wrongs++;S.stats.wrong++;const dead=pz.diff===5,inf=unlimited();loseLife(dead);hud();beep(160,.4,'sawtooth');saveCur();
+ if(wrong){G.wrongs++;S.stats.wrong++;RETRY=G.daily&&!S.dc.done[G.daily]&&rwLeft('retry')?{g:G,lives:S.lives}:null;const dead=pz.diff===5,inf=unlimited();loseLife(dead);hud();beep(160,.4,'sawtooth');saveCur();
   const out=!canPlay();
   const pill=inf?`<span class="pill">${IC.heartInf}∞</span>`:`<span class="pill">${IC.heart}−${dead?MAXL:1}</span>`;
   const note=inf?`<div class="okbox">${t('passSaved')}</div>`:dead?`<div class="dead">${t('deadWrong')}</div>`:'';
-  const btns=out?`<button class="btn t" data-a="ad">${t('watchAd')} · ${t('lifeAd')}</button><button class="btn y" data-a="mgo" data-s="shop" data-anchor="passes">${t('buyPass')}</button><button class="btn w" data-a="mclose">${t('wait')}</button>`
+  const btns=out?`${RETRY?'':`<button class="btn t" data-a="ad">${t('watchAd')} · ${t('lifeAd')}</button>`}<button class="btn y" data-a="mgo" data-s="shop" data-anchor="passes">${t('buyPass')}</button><button class="btn w" data-a="mclose">${t('wait')}</button>`
    :`<button class="btn" data-a="mclose">${t('cont')}</button>${dead&&!inf?'':`<button class="btn w" data-a="restart">${t('restartL')} · ${t('free')}</button>`}`;
-  modal(`<h2>${t('wrongT')}</h2><p>${t('wrongD')}</p>${note}<div class="rew">${pill}</div>${out?`<p class="mut">${t('nextLife')} <b id="nlt">${mmss(nextLifeIn())}</b></p><p class="okbox">${t('fair')}</p>`:''}${btns}`);
+  modal(`<h2>${t('wrongT')}</h2><p>${t('wrongD')}</p>${note}<div class="rew">${pill}</div>${RETRY?`<button class="btn y" data-a="adretry">▶ ${S.lang==='ru'?'Вторая попытка за рекламу':'Second try for an ad'}</button><p class="mut" style="margin:4px 0 8px;font-size:13px">${S.lang==='ru'?(inf?'Ошибка не засчитается. Один раз в день.':'Жизнь вернётся, ошибка не засчитается. Один раз в день.'):(inf?'The mistake won’t count. Once a day.':'You get the life back and the mistake won’t count. Once a day.')}</p>`:''}${out?`<p class="mut">${t('nextLife')} <b id="nlt">${mmss(nextLifeIn())}</b></p><p class="okbox">${t('fair')}</p>`:''}${btns}`);
   return}
  win();
 }
@@ -4564,7 +4565,7 @@ function win(){
  const dk=String(pz.diff);if(!S.times.diff[dk]||sec<S.times.diff[dk])S.times.diff[dk]=sec;S.times.total=(S.times.total||0)+sec;S.times.n=(S.times.n||0)+1;
  let coins,prev=0,cpn=0;
  let dres=0;
- if(G.daily){coins=8+pz.diff*2;dres=dComplete(G.daily);S.dc.done[G.daily]=st;if(S.dc.streak%7===0)coins+=25}
+ if(G.daily){const was=S.dc.done[G.daily];coins=was?1:8+pz.diff*2;dres=dComplete(G.daily);S.dc.done[G.daily]=Math.max(st,was||0);if(!was&&S.dc.streak%7===0)coins+=25}
  else if(q){coins=2+pz.diff;S.stats.quick++;if(G.cfg&&G.cfg.event!==undefined){const r=evCredit(G.cfg.event);if(r){G.evR=r}}}
  else{prev=S.best[l]||0;cpn=coupN(st)-coupN(prev);if(st>prev){S.stars+=cpn;S.week.stars+=st-prev;S.best[l]=st}
   coins=prev?1:2+st*2+pz.diff*2;
@@ -4601,6 +4602,7 @@ function win(){
  <div class="npstamp">${ru?'РАСКРЫТО':'SOLVED'}</div></div></div>
  ${G.cmbN>=2?`<div class="combo">🔥 ${ru?`Серия без ошибок: ${G.cmbN} подряд · монеты ×${G.mult}`:`Clean streak: ${G.cmbN} in a row · coins ×${G.mult}`}</div>`:G.cmbN===1?`<div class="combo soft">🔥 ${ru?'Следующее дело без ошибок — монеты ×1,25':'Next case without mistakes — coins ×1.25'}</div>`:''}
  <div class="rew"><span class="pill">${IC.coin}+${coins}</span>${!q&&cpn>0?`<span class="pill">${IC.coup}+${cpn}</span>`:''}</div>
+ ${coins>1&&rwLeft('dbl')?`<button class="btn t" data-a="addbl">▶ ${ru?'Удвоить монеты':'Double the coins'}: ${coins} → ${coins*2}</button>`:''}
  ${rkUp?`<div class="rankup">${rankBadge(rkA.i)}<span><small>${ru?'Новое звание!':'New rank!'}</small><b>${rkA.name}</b></span></div>`:`<div class="wrank">${rankHTML()}</div>`}
  ${G.evR?`<div class="wach evwin">${SEAL}<b>+${G.evR.g} ${ru?(G.evR.g>1?'печати':'печать'):(G.evR.g>1?'seals':'seal')}</b>${G.evR.msg?`<small>🎁 ${G.evR.msg}</small>`:''}</div>`:''}
  ${achN.length?`<div class="wach">${achN.map(a=>`<span>🏅 ${L(a)}</span>`).join('')}<small>${ru?'Забери награду в профиле':'Claim the reward in your profile'}</small></div>`:''}
@@ -4610,7 +4612,7 @@ function win(){
  <button class="btn k" data-a="explain">${IC.bulb} ${t('expl')}</button>
  <div class="wbtns">${q?'':`<button class="btn w" data-a="mgo" data-s="season">${t('season')}</button>`}
  <button class="btn ${nt&&S.stars>=nt.c?'y':'w'}" data-a="mgo" data-s="${q?'quick':'agency'}">${q?t('quick'):t('toAgency')+(nt&&S.stars>=nt.c?' · '+L(nt):'')}</button></div>`,'wmo');
- G.won={sec,st,l,q,daily:G.daily};G.evR=null;winFx();
+ G.won={sec,st,l,q,daily:G.daily,dbl:coins>1?coins:0};G.evR=null;winFx();
  WIN=$('ov').querySelector('.mo').innerHTML;
 }
 let WIN='';
@@ -4715,7 +4717,7 @@ function adPreload(n=0){
 }
 const adWarm=()=>{if(inTG&&S.adOk===1)loadAds().then(ok=>ok&&adPreload())};
 let adAfter=null;
-function askAds(after){adAfter=after||null;const ru=S.lang==='ru';sheet(`<p><b>${ru?'Игра бесплатная благодаря рекламе. Показывать?':'Ads keep the game free. Show them?'}</b><br>${ru?'Она редкая. Monetag использует cookie и данные устройства.':'They are rare. Monetag uses cookies and device data.'}</p><div class="row2"><button class="btn sm y" data-a="adyes">${ru?'Да, хорошо':'Yes, fine'}</button><button class="btn sm y" data-a="adno">${ru?'Нет, спасибо':'No, thanks'}</button></div><details><summary>${ru?'Подробнее':'Details'}</summary><p>${ru?'Ролик может появиться после раскрытого дела, не чаще раза в несколько дел, или по твоей кнопке за награду. Monetag может получать IP-адрес и данные об устройстве и подбирать по ним рекламу. Без согласия можно играть как обычно. Изменить решение: Настройки → Реклама. Если тебе меньше 15 лет, спроси родителей.':'A video may appear after a solved case, at most once every few cases, or when you tap a button for a reward. Monetag may receive your IP address and device data and use them to select ads. You can play as usual without ads. Change your mind in Settings → Ads. If you are under 15, ask a parent.'} <a href="legal.html" data-a="adlegal">${ru?'Политика конфиденциальности':'Privacy policy'}</a></p></details>`,1)}
+function askAds(after){adAfter=after||null;const ru=S.lang==='ru';sheet(`<p><b>${ru?'Игра бесплатная благодаря рекламе. Показывать?':'Ads keep the game free. Show them?'}</b><br>${ru?'Ролик 15 секунд, не чаще раза в 2 дела. Monetag использует cookie и данные устройства.':'A 15-second video, at most once every 2 cases. Monetag uses cookies and device data.'}</p><div class="row2"><button class="btn sm y" data-a="adyes">${ru?'Да, хорошо':'Yes, fine'}</button><button class="btn sm y" data-a="adno">${ru?'Нет, спасибо':'No, thanks'}</button></div><details><summary>${ru?'Подробнее':'Details'}</summary><p>${ru?'Ролик может появиться после раскрытого дела, не чаще раза в 2 дела, или по твоей кнопке за награду. Monetag может получать IP-адрес и данные об устройстве и подбирать по ним рекламу. Без согласия можно играть как обычно. Изменить решение: Настройки → Реклама. Если тебе меньше 15 лет, спроси родителей.':'A video may appear after a solved case, at most once every 2 cases, or when you tap a button for a reward. Monetag may receive your IP address and device data and use them to select ads. You can play as usual without ads. Change your mind in Settings → Ads. If you are under 15, ask a parent.'} <a href="legal.html" data-a="adlegal">${ru?'Политика конфиденциальности':'Privacy policy'}</a></p></details>`,1)}
 // плашка снизу; must — закрыть можно только ответом
 function sheet(html,must){modal(html);const o=$('ov');o.classList.add('sheet');if(must)o.classList.add('must')}
 const lifeReward=()=>{S.lives=Math.max(S.lives,Math.min(MAXL,S.lives+1));save();hud();toast(t('lifeAd'))};
@@ -4749,6 +4751,22 @@ function realAd(reward){
   next()}).finally(()=>setTimeout(adPreload,3000));
 }
 function hintsShown(){const hb=$('hintb');if(hb&&G)hb.innerHTML=hintBtn();if(screen==='shop')render()}
+// награды за рекламу с дневным пределом: удвоить монеты за дело (3 в день), купон (1 в день), вторая попытка в деле дня (1 в день)
+const RWMAX={dbl:3,coup:1,retry:1};
+const rwLeft=k=>{const d=today();if(!S.adW||S.adW.k!==d)S.adW={k:d};return Math.max(0,RWMAX[k]-(S.adW[k]|0))};
+// окно, из которого запустили рекламу, возвращаем после неё
+const reopen=(html,cls)=>{const g=G;return()=>{if(screen==='game'&&G===g&&!$('ov'))modal(html,cls)}};
+function adDouble(){const w=G&&G.won;if(!w||!w.dbl||!rwLeft('dbl'))return;
+ adCb=()=>reopen(WIN,'wmo')();
+ showAd(()=>{if(!w.dbl||!rwLeft('dbl'))return;const n=w.dbl;w.dbl=0;S.adW.dbl=(S.adW.dbl|0)+1;S.coins+=n;S.adDue=false;S.adPts=0;S.adTs=Date.now();save();hud();tune([660,880,1100]);
+  const b=document.createElement('div');b.innerHTML=WIN;const q=b.querySelector('[data-a=addbl]');if(q)q.outerHTML=`<p class="okbox">${S.lang==='ru'?'Монеты удвоены':'Coins doubled'}: +${n*2}</p>`;WIN=b.innerHTML;toast(`+${n} ${t('coinsW')}`)})}
+function adCoupon(){if(!rwLeft('coup'))return;adCb=null;
+ showAd(()=>{if(!rwLeft('coup'))return;S.adW.coup=(S.adW.coup|0)+1;S.stars++;save();hud();tune([660,880]);if(screen==='agency'&&!$('ov'))render();toast(S.lang==='ru'?'+1 купон':'+1 coupon')})}
+let RETRY=null;
+function adRetry(){const g=G,x=RETRY;if(!g||!g.daily||!x||x.g!==g||!rwLeft('retry'))return;const o=$('ov');adCb=o?reopen(o.querySelector('.mo').innerHTML,''):null;
+ showAd(()=>{if(!rwLeft('retry')||RETRY!==x)return;RETRY=null;adCb=null;S.adW.retry=(S.adW.retry|0)+1;if(!unlimited())S.lives=Math.max(S.lives,x.lives);g.wrongs=Math.max(0,g.wrongs-1);S.stats.wrong=Math.max(0,S.stats.wrong-1);if(G===g)saveCur();save();hud();
+  if(!inTG)closeModal();toast(S.lang==='ru'?'Ошибка прощена, жизнь вернулась':'Mistake forgiven, your life is back',3500)})}
+const adCoupCard=()=>{const ru=S.lang==='ru',ok=rwLeft('coup');return `<div class="card nextc"><span><small class="mut">${ru?'Реклама за награду':'Watch an ad'}</small><b>${ok?(ru?'Купон за ролик':'A coupon for a video'):(ru?'Купон получен. Новый — завтра':'Coupon collected. Next one tomorrow')}</b></span><button class="btn sm t" data-a="adcoup" ${ok?'':'disabled'}>▶ +1 ${IC.coup.replace('<svg','<svg width="18" height="18"')}</button></div>`};
 function showAd(reward){
  if(inTG)return realAd(reward);
  let n=5;modal(`<span class="mut">${t('ad')}</span><div class="adbox">${t('adDemo')}<div style="font-size:40px;margin-top:8px" id="adn">${n}</div></div><button class="btn w" id="adc" disabled data-a="adclose">${t('close')}</button>`);
@@ -4827,7 +4845,7 @@ function rndCfg(){const d=Math.floor(Math.random()*5),n=Engine.sizeForDiff(d)-(M
 /* ================= events ================= */
 let adCb=null;
 // автореклама: первые ADFREE дел без неё, дальше каждые N дел по сложности (Легко … Смертельно)
-const ADFREE=5,ADEVERY=[4,4,4,3,3,2];
+const ADFREE=3,ADEVERY=[2,2,2,2,2,2];
 // ===== оплата Telegram Stars: адрес сервера Cloudflare. Пусто — покупки тестовые =====
 const SHOP_API='https://clocked-bot.sinitsynanatalya2000.workers.dev';
 const waiveBox=()=>payLive()?`<label class="waive" style="display:flex;gap:10px;text-align:left;align-items:flex-start"><input type="checkbox" id="wv" style="width:22px;height:22px;flex:none;margin:0"><span>${S.lang==='ru'?'Прошу выдать товар сразу и понимаю, что поэтому теряю право отказаться от покупки в течение 14 дней.':'Please deliver the item immediately. I understand that I therefore lose the 14-day right of withdrawal.'}</span></label>`:`<p class="waive">${t('euWaive')}</p>`;
@@ -4986,7 +5004,7 @@ const A={
  evswap:()=>{const e=evSt();if(e.seals-e.spent<3)return;e.spent+=3;S.hintInv=(S.hintInv|0)+1;sfx('coin');toast(S.lang==='ru'?'+1 подсказка':'+1 hint');render()},
  fold:d=>{S.fold=S.fold||{};S.fold[d.s]=S.fold[d.s]?0:1;const y=scrollY;render();scrollTo(0,y)},
  evinfo:()=>{const ru=S.lang==='ru';modal(`<h2>${L(EV)}</h2><div class="evrules"><p>${SEAL}<span>${ru?'Каждый день открывается новая папка. Раскрой дело — получи печать. В день открытия — две.':'A new file opens every day. Solve the case for a seal — two on its opening day.'}</span></p><p>${SI.h1}<span>${ru?'3 печати меняются на 1 подсказку.':'3 seals trade for 1 hint.'}</span></p><p>${SI.h3}<span>${ru?'За 5, 10 и 15 раскрытых папок — подарки. За все 15 — образ «Снежный сыщик».':'Gifts for 5, 10 and 15 solved files. All 15 unlock the Snow Sleuth look.'}</span></p><p>⏳<span>${ru?'Пропущенные папки можно раскрыть позже, пока идёт событие.':'You can catch up on missed files while the event lasts.'}</span></p></div><button class="btn" data-a="mclose">${t('ok')}</button>`)},
- adhint:()=>{if(!adHintsLeft())return;showAd(()=>{S.adH.n++;S.hintInv=(S.hintInv|0)+2;save();toast('+2 '+t('hintsT').toLowerCase());hintsShown()})},
+ adhint:()=>{if(!adHintsLeft())return;adCb=null;showAd(()=>{S.adH.n++;S.hintInv=(S.hintInv|0)+2;save();toast('+2 '+t('hintsT').toLowerCase());hintsShown()})},
  hintcoin:()=>{closeModal();G.coinOk=1;hint()},
  restore:()=>{if(window.tgCloudRestore)window.tgCloudRestore(ok=>toast(ok?t('restored'):t('restoreLocal'),3200));else toast(t('restoreLocal'),3600)},
  mgo:d=>{closeModal();const f=()=>go(d.s,d.anchor?{a:d.anchor}:{});if(d.s==='shop'||d.anchor)f();else maybeAd(f)},
@@ -5002,10 +5020,13 @@ const A={
  qcont:()=>startGame({quick:true,cfg:S.cur.cfg},S.cur),
  qdrop:()=>{S.cur=null;render()},
  qstart:()=>{const q=S.q;newQuick({seed:Math.floor(Math.random()*1e9),n:q.n,k:q.k,diff:q.diff,liar:q.diff>=2&&!!q.liar,crime:q.crime==='any'?Engine.CRIMES[Math.floor(Math.random()*4)]:q.crime})},
- ad:()=>showAd(true),
+ ad:()=>{adCb=null;showAd(true)},
+ addbl:()=>adDouble(),
+ adcoup:()=>adCoupon(),
+ adretry:()=>adRetry(),
  adlegal:()=>{const h=new URL('legal.html',location.href.split(/[?#]/)[0]).href+'#'+S.lang;if(inTG&&TG.openLink)TG.openLink(h);else window.open(h,'_blank')},
  adyes:()=>{S.adOk=1;save();ping();closeModal();const f=adAfter;adAfter=null;if(f)f();else{adWarm();render()}},
- adno:()=>{S.adOk=0;save();ping();closeModal();adAfter=null;if(screen==='settings')render()},
+ adno:()=>{S.adOk=0;save();ping();closeModal();const f=adAfter,cb=adCb;adAfter=null;if(f&&cb){adCb=null;cb()}if(screen==='settings')render()},
  tkset:()=>{if(!S.noTk){TK={};S.noTk=1}else S.noTk=0;save();render()},
  adset:()=>{if(S.adOk===1){S.adOk=0;save();ping();render();toast(S.lang==='ru'?'Согласие отозвано':'Consent withdrawn')}else askAds()},
  adclose:()=>{closeModal();const cb=adCb;adCb=null;cb&&cb()},
