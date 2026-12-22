@@ -3101,7 +3101,8 @@ function leaderboard(){
 SCR.friends=()=>{const ru=S.lang==='ru',f=S.fr||{n:0,d:0};
  return `<h1 style="margin:4px 0 12px">${t('friends')}</h1><div class="card refc"><div class="refi">${SI.h3}</div><b>${t('refT')}</b><p class="mut">${t('refD')}</p><button class="btn y" data-a="invite">${t('invite')}</button></div>
  ${payLive()?`<div class="card"><div class="stat st3"><div><b>${f.n}</b><span>${ru?'друзей пришло':'friends joined'}</span></div><div><b>${f.d}</b><span>${ru?'раскрыли 10 дел':'solved 10 cases'}</span></div><div><b>${f.d*10}</b><span>${ru?'подсказок получено':'hints earned'}</span></div></div></div>`:''}
- <p class="mut" style="font-size:13px">${ru?'Друг засчитывается, когда откроет игру по твоей ссылке отсюда. Важно: он раскрыл меньше 10 дел, и его ещё никто не пригласил.':'A friend counts once they open the game through your link from this page. They must have solved fewer than 10 cases and not been invited by anyone yet.'}</p>
+ ${f.n>f.d?`<p class="okbox">${ru?`Ждём, пока друзья раскроют по 10 дел: ${f.n-f.d}. За каждого придёт 10 подсказок, бот пришлёт сообщение.`:`Waiting for friends to solve 10 cases each: ${f.n-f.d}. You get 10 hints for each one, and the bot will message you.`}</p>`:''}
+ <p class="mut" style="font-size:13px">${ru?'Друг засчитывается, когда откроет игру по твоей ссылке отсюда. Важно: он раскрыл меньше 10 дел, и его ещё никто не пригласил. Друг зовёт своих друзей своей кнопкой, тогда приз получит он.':'A friend counts once they open the game through your link from this page. They must have solved fewer than 10 cases and not been invited by anyone yet. Your friend should invite others with their own button to get their own rewards.'}</p>
  ${TG_CHANNEL?`<div class="card"><b>📣 ${ru?'Канал игры':'Game channel'}</b><p class="mut">${ru?'Загадки, новости и новые дела.':'Puzzles, news and new cases.'}</p><button class="btn w" data-a="channel">${ru?'Открыть канал':'Open channel'}</button></div>`:''}`};
 function themePreview(i){const v=Object.assign({'--red':'#C8312B','--cr':'#F5ECD7','--card':'#FFF8E8','--mus':'#E3A83B','--teal':'#3E8E87'},THEMES[i].v);
  return `<div class="tprev tp-${THEMES[i].cls}" style="background-color:${v['--cr']}"><div style="background:${v['--red']}"><i style="background:${K}"></i><i style="background:${K}"></i></div><span style="background:${v['--card']}"></span><em style="background:${v['--mus']}"></em><em style="background:${v['--red']}"></em></div>`}
@@ -3944,7 +3945,7 @@ function adPreload(n=0){
 }
 const adWarm=()=>{if(inTG&&S.adOk===1)loadAds().then(ok=>ok&&adPreload())};
 let adAfter=null;
-function askAds(after){adAfter=after||null;const ru=S.lang==='ru';modal(`<h2>${ru?'Показывать рекламу?':'Show ads?'}</h2><p>${ru?'Рекламу показывает сеть Monetag. Она может получать IP-адрес, данные об устройстве и использовать cookie, в том числе чтобы подбирать рекламу. Если тебе меньше 15 лет, спроси родителей.':'Ads are shown by the Monetag network. It may receive your IP address and device data and use cookies, including to select ads. If you are under 15, ask a parent.'}</p><p class="mut">${ru?'Без согласия можно играть как обычно. Изменить решение: Настройки → Реклама.':'You can play as usual without it. Change your mind in Settings → Ads.'}</p><button class="btn y" data-a="adyes">${ru?'Разрешить':'Allow'}</button><button class="btn y" data-a="adno">${ru?'Не разрешать':'Do not allow'}</button><button class="btn w" data-a="go" data-s="legal" onclick="document.getElementById('ov').remove()">${ru?'Подробнее':'Details'}</button>`)}
+function askAds(after){adAfter=after||null;const ru=S.lang==='ru';modal(`<h2>${ru?'Показывать рекламу?':'Show ads?'}</h2><p>${ru?'Игра бесплатная благодаря рекламе. Ролик может появиться после раскрытого дела, не чаще раза в несколько дел, или по твоей кнопке за награду.':'Ads help keep the game free. A video may appear after a solved case, at most once every few cases, or when you tap a button for a reward.'}</p><p>${ru?'Рекламу показывает сеть Monetag. Она может получать IP-адрес, данные об устройстве и использовать cookie, в том числе чтобы подбирать рекламу. Если тебе меньше 15 лет, спроси родителей.':'Ads are shown by the Monetag network. It may receive your IP address and device data and use cookies, including to select ads. If you are under 15, ask a parent.'}</p><p class="mut">${ru?'Без согласия можно играть как обычно. Изменить решение: Настройки → Реклама.':'You can play as usual without it. Change your mind in Settings → Ads.'}</p><button class="btn y" data-a="adyes">${ru?'Разрешить':'Allow'}</button><button class="btn y" data-a="adno">${ru?'Не разрешать':'Do not allow'}</button><button class="btn w" data-a="go" data-s="legal" onclick="document.getElementById('ov').remove()">${ru?'Подробнее':'Details'}</button>`)}
 const lifeReward=()=>{S.lives=Math.max(S.lives,Math.min(MAXL,S.lives+1));save();hud();toast(t('lifeAd'))};
 function realAd(reward){
  const ru=S.lang==='ru',next=()=>{const cb=adCb;adCb=null;cb&&cb()};
@@ -4057,12 +4058,16 @@ function tkStart(){if(!payLive())return;tk('c:visit');
 // канал игры: вписать ссылку, например https://t.me/clocked_detective — появится кнопка на странице «Друзья»
 const TG_CHANNEL='';
 // статистика для /stats: день входа, до какого дела дошёл, язык, согласие на рекламу
-let pingT=0;
+let pingT=0,pingN=0;
 function ping(){if(!payLive())return;clearTimeout(pingT);pingT=setTimeout(async()=>{let d;
- try{d=await shopApi('/ping',{level:Object.keys(S.best).length,wins:S.wins|0,ads:S.adOk===1?1:S.adOk===0?0:null,daily:!!S.dc.done[today()]})}catch(e){return}
- if(!d||!d.ok||d.invited===undefined)return;
+ try{d=await shopApi('/ping',{level:Object.keys(S.best).length,wins:S.wins|0,ads:S.adOk===1?1:S.adOk===0?0:null,daily:!!S.dc.done[today()]})}catch(e){d=null}
+ if(!d||!d.ok||d.invited===undefined){if(pingN<4)setTimeout(ping,[4,15,60,180][pingN++]*1e3);return}
+ pingN=0;
  S.fr={n:d.invited,d:d.done};S.rem=d.rem;
- if(d.gift>0){S.hintInv=(S.hintInv|0)+d.gift*10;giftWait+=d.gift;showGift()}
+ // S.frGot — за скольких друзей награда уже получена
+ if(S.frGot===undefined)S.frGot=Math.max(0,d.done-(d.gift|0));
+ const gift=d.done-S.frGot;S.frGot=d.done;
+ if(gift>0){S.hintInv=(S.hintInv|0)+gift*10;giftWait+=gift;showGift()}
  save();if(screen==='friends'||screen==='dcase')render()},1500)}
 // счётчик друзей обновляется, когда игрок открывает страницу «Друзья» или возвращается на неё из чата
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a="go"][data-s="friends"]');if(b)ping()});
@@ -4089,7 +4094,9 @@ async function pay(items){
 }
 // автореклама включится вместе с оплатой «Без рекламы»: работает, только когда задан SHOP_API
 const AUTOADS=!!SHOP_API;
-function maybeAd(cb){if(AUTOADS&&S.adOk===1&&S.adDue&&!S.noAds){S.adDue=false;if(adReady||!inTG){S.adPts=0;S.adTs=Date.now()}save();adCb=cb;showAd(false)}else cb()}
+// один раз спрашиваем про рекламу; после любого ответа игрок идёт туда, куда шёл
+function adAskOnce(cb){S.adAsk=1;save();askAds();const iv=setInterval(()=>{if($('ov'))return;clearInterval(iv);if(screen!=='legal')cb()},150)}
+function maybeAd(cb){if(AUTOADS&&S.adOk!==1&&S.adOk!==0&&!S.adAsk&&!S.noAds&&S.wins>=ADFREE)adAskOnce(cb);else if(AUTOADS&&S.adOk===1&&S.adDue&&!S.noAds){S.adDue=false;if(adReady||!inTG){S.adPts=0;S.adTs=Date.now()}save();adCb=cb;showAd(false)}else cb()}
 const A={
  go:d=>{if(d.tab)NAVS=[];if(d.s==='profile'&&screen==='profile'&&(d.g||d.t)){const y=window.scrollY;sub={t:d.t,g:d.g};render();window.scrollTo(0,y);return}go(d.s,{t:d.t,g:d.g})},
  back:()=>{if($('ov')){closeModal();return}while(NAVS.length){const p=NAVS.pop();if(p.s===screen||(screen==='game'&&p.s==='intro')||(p.s==='game'&&(!G||!S.cur)))continue;if(p.s==='game'){NAVBACK=true;G.t0=Date.now();go('game');return}NAVBACK=true;go(p.s,p.o);return}if(screen==='ach'||screen==='settings')go('profile');else if(screen==='intro'&&sub.quick)go('quick');else if(screen==='game'&&G.daily)go('dcase');else if(screen==='game'&&G.cfg&&G.cfg.event!==undefined)go('event');else if(screen==='game'&&G.quick)go('quick');else if(screen==='dcase')go('home');else go('home')},
@@ -4264,7 +4271,12 @@ if(inTG){
  // приглашение друга — через окно «Поделиться» Telegram
  A.invite=()=>{const ref=u.id?'?startapp=ref_'+u.id:'';const link=TG_APP_LINK+ref;
   const txt=S.lang==='ru'?'Раскроешь дело быстрее меня? 🕵️ Детективная головоломка Clocked':'Can you crack the case faster than me? 🕵️ Clocked detective puzzles';
-  TG.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent(txt))};
+  const url='https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent(txt),ru=S.lang==='ru';
+  const send=()=>{try{TG.openTelegramLink(url)}catch(e){try{TG.openLink(url)}catch(x){}}};
+  modal(`<div class="bigic">${SI.h3}</div><h2>${ru?'Пригласить друга':'Invite a friend'}</h2><p>${ru?'Если список чатов не открылся, скопируй ссылку и отправь её другу.':'If the chat list did not open, copy the link and send it to your friend.'}</p><input class="inp" id="invl" readonly value="${esc(link)}" style="font-size:13px"><button class="btn y" data-a="invcopy" style="margin-top:10px">${ru?'Скопировать ссылку':'Copy link'}</button><button class="btn w" id="invs">${ru?'Выбрать чат в Telegram':'Choose a chat in Telegram'}</button><button class="btn w" data-a="mclose">${t('close')}</button>`);
+  $('invs').onclick=send;send()};
+ A.invcopy=async()=>{const i=$('invl'),ok=()=>toast(t('copied'));try{await navigator.clipboard.writeText(i.value);ok()}catch(e){i.focus();i.select();i.setSelectionRange(0,i.value.length);let c=false;try{c=document.execCommand('copy')}catch(x){}
+  c?ok():toast(S.lang==='ru'?'Нажми на ссылку и удерживай, чтобы скопировать':'Press and hold the link to copy it',3500)}};
  Object.assign(TX.ru,{saveD:'Прогресс сохраняется на устройстве и в облаке Telegram — открой игру на другом телефоне или компьютере, и он подтянется.'});
  Object.assign(TX.en,{saveD:'Progress is saved on this device and in Telegram cloud — open the game on another phone or computer and it follows you.'});
  window.tgCloudRestore=cb=>cloudLoad(c=>{if(c&&c.ver){load({S:c});render();paySync().catch(()=>{});cb(true)}else{paySync().then(()=>cb(payLive()),()=>cb(false))}});
