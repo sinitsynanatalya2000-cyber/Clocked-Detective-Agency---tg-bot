@@ -3897,21 +3897,45 @@ let adBusy=0,adSdk=null;
 const loadAds=()=>adSdk||(adSdk=new Promise(res=>{if(typeof window.show_12543159==='function')return res(true);
  const s=document.createElement('script');s.src='https://libtl.com/sdk.js';s.dataset.zone='12543159';s.dataset.sdk='show_12543159';
  s.onload=()=>res(true);s.onerror=()=>{adSdk=null;res(false)};document.head.appendChild(s)}));
+// ролик загружаем заранее, чтобы к нажатию он уже был; если сеть ответила «пусто» — пробуем снова позже
+let adReady=false,adPre=null;
+const ADSEC=10; // меньше стольких секунд на экране — точно закрыли раньше времени
+const adFetch=sec=>adReady?Promise.resolve():adPre||(adPre=new Promise((ok,no)=>{try{Promise.resolve(window.show_12543159({type:'preload',timeout:sec})).then(ok,no)}catch(e){no(e)}})
+ .then(()=>{adPre=null;adReady=true},e=>{adPre=null;throw e}));
+function adPreload(n=0){
+ if(S.adOk!==1||adReady||adPre||adBusy||typeof window.show_12543159!=='function')return;
+ adFetch(20).catch(()=>{if(n<5)setTimeout(()=>adPreload(n+1),[20,60,120,240,480][n]*1e3)});
+}
+const adWarm=()=>{if(inTG&&S.adOk===1)loadAds().then(ok=>ok&&adPreload())};
 let adAfter=null;
 function askAds(after){adAfter=after||null;const ru=S.lang==='ru';modal(`<h2>${ru?'Показывать рекламу?':'Show ads?'}</h2><p>${ru?'Рекламу показывает сеть Monetag. Она может получать IP-адрес, данные об устройстве и использовать cookie, в том числе чтобы подбирать рекламу. Если тебе меньше 15 лет, спроси родителей.':'Ads are shown by the Monetag network. It may receive your IP address and device data and use cookies, including to select ads. If you are under 15, ask a parent.'}</p><p class="mut">${ru?'Без согласия можно играть как обычно. Изменить решение: Настройки → Реклама.':'You can play as usual without it. Change your mind in Settings → Ads.'}</p><button class="btn y" data-a="adyes">${ru?'Разрешить':'Allow'}</button><button class="btn y" data-a="adno">${ru?'Не разрешать':'Do not allow'}</button><button class="btn w" data-a="go" data-s="legal" onclick="document.getElementById('ov').remove()">${ru?'Подробнее':'Details'}</button>`)}
 const lifeReward=()=>{S.lives=Math.max(S.lives,Math.min(MAXL,S.lives+1));save();hud();toast(t('lifeAd'))};
 function realAd(reward){
- if(S.adOk!==1)return reward?askAds(()=>realAd(reward)):(()=>{const cb=adCb;adCb=null;cb&&cb()})();
- if(typeof window.show_12543159!=='function'&&!adSdk){return loadAds().then(()=>realAd(reward))}
+ const ru=S.lang==='ru',next=()=>{const cb=adCb;adCb=null;cb&&cb()};
+ if(S.adOk!==1)return reward?askAds(()=>realAd(reward)):next();
+ // реклама между делами: показываем только готовый ролик, игрока не задерживаем
+ if(!reward&&!adReady){S.adDue=true;save();adWarm();return next()}
  if(Date.now()-adBusy<60e3)return;
- const ru=S.lang==='ru',none=()=>toast(ru?'Рекламы сейчас нет. Попробуй чуть позже':'No ad available right now. Try again later',3000);
- const next=()=>{const cb=adCb;adCb=null;cb&&cb()};
- closeModal();
- if(typeof window.show_12543159!=='function'){if(reward)none();next();return}
- adBusy=Date.now();if(reward)toast(ru?'Загружаю рекламу…':'Loading ad…',3000);
- let p;try{p=Promise.resolve(window.show_12543159())}catch(e){p=Promise.reject(e)}
- p.then(()=>{adBusy=0;if(typeof reward==='function')reward();else if(reward)lifeReward();next()},()=>{adBusy=0;if(reward)none();next()});
+ adBusy=Date.now();closeModal();
+ if(reward)toast(ru?'Загружаю рекламу… Досмотри до конца, чтобы получить награду':'Loading ad… Watch it to the end to get the reward',6000);
+ const wait=ms=>new Promise(z=>setTimeout(z,ms)),noFeed=e=>!e||/empty feed|timeout|network|not ready/i.test(e.message||'');
+ // показ один: повторяем, только если ролика не нашлось. Засчитываем по ответу Monetag: valued и не закрыто сразу (или был переход по рекламе)
+ const once=async()=>{if(!await loadAds()||typeof window.show_12543159!=='function')throw 0;await adFetch(7);adReady=false;
+  const t0=Date.now();let x;try{x=await window.show_12543159()}catch(e){if(noFeed(e))throw e;return false}
+  const sec=(Date.now()-t0)/1e3;return x?x.reward_event_type==='valued'&&(x.event_type==='click'||sec>=ADSEC):sec>=15};
+ const run=async()=>{for(let i=0;;i++)try{return await once()}catch(e){if(!reward||i>=2)throw e;await wait(1500*(i+1))}};
+ run().then(full=>{adBusy=0;tk(full?'c:ad_ok':'c:ad_early');
+  if(reward&&!full)toast(ru?'Просмотр не засчитан. Чтобы получить награду, досмотри рекламу до конца':'View not counted. Watch the ad to the end to get the reward',4500);
+  else if(typeof reward==='function')reward();else if(reward)lifeReward();next()},
+ ()=>{adBusy=0;tk('c:ad_none');
+  if(!reward){S.adDue=true;save()}
+  else if(S.adGift!==today()){S.adGift=today(); // раз в день дарим награду, если рекламы не нашлось
+   if(reward===true)S.lives=Math.max(S.lives,Math.min(MAXL,S.lives+1));else S.hintInv=(S.hintInv|0)+1;
+   save();hud();hintsShown();toast(reward===true?(ru?'Рекламы сейчас нет. Держи жизнь в подарок!':'No ad right now. Here is a free life!'):(ru?'Рекламы сейчас нет. Держи подсказку в подарок!':'No ad right now. Here is a free hint!'),4000)}
+  else toast(ru?'Рекламы сейчас нет. Попробуй через пару минут':'No ad right now. Try again in a couple of minutes',3500);
+  next()}).finally(()=>setTimeout(adPreload,3000));
 }
+function hintsShown(){const hb=$('hintb');if(hb&&G)hb.innerHTML=hintBtn();if(screen==='shop')render()}
 function showAd(reward){
  if(inTG)return realAd(reward);
  let n=5;modal(`<span class="mut">${t('ad')}</span><div class="adbox">${t('adDemo')}<div style="font-size:40px;margin-top:8px" id="adn">${n}</div></div><button class="btn w" id="adc" disabled data-a="adclose">${t('close')}</button>`);
@@ -4026,7 +4050,7 @@ async function pay(items){
 }
 // автореклама включится вместе с оплатой «Без рекламы»: работает, только когда задан SHOP_API
 const AUTOADS=!!SHOP_API;
-function maybeAd(cb){if(AUTOADS&&S.adOk===1&&S.adDue&&!S.noAds){S.adDue=false;S.adPts=0;S.adTs=Date.now();save();adCb=cb;showAd(false)}else cb()}
+function maybeAd(cb){if(AUTOADS&&S.adOk===1&&S.adDue&&!S.noAds){S.adDue=false;if(adReady||!inTG){S.adPts=0;S.adTs=Date.now()}save();adCb=cb;showAd(false)}else cb()}
 const A={
  go:d=>{if(d.tab)NAVS=[];if(d.s==='profile'&&screen==='profile'&&(d.g||d.t)){const y=window.scrollY;sub={t:d.t,g:d.g};render();window.scrollTo(0,y);return}go(d.s,{t:d.t,g:d.g})},
  back:()=>{if($('ov')){closeModal();return}while(NAVS.length){const p=NAVS.pop();if(p.s===screen||(screen==='game'&&p.s==='intro')||(p.s==='game'&&(!G||!S.cur)))continue;if(p.s==='game'){NAVBACK=true;G.t0=Date.now();go('game');return}NAVBACK=true;go(p.s,p.o);return}if(screen==='ach'||screen==='settings')go('profile');else if(screen==='intro'&&sub.quick)go('quick');else if(screen==='game'&&G.daily)go('dcase');else if(screen==='game'&&G.cfg&&G.cfg.event!==undefined)go('event');else if(screen==='game'&&G.quick)go('quick');else if(screen==='dcase')go('home');else go('home')},
@@ -4085,7 +4109,7 @@ const A={
  evcoin:d=>{const i=+d.i;confirmBuy({k:'evf',i},`<div class="bigic">${SEAL}</div>`,(S.lang==='ru'?'Папка №':'File #')+(i+1),'150 '+CO)},
  evswap:()=>{const e=evSt();if(e.seals-e.spent<3)return;e.spent+=3;S.hintInv=(S.hintInv|0)+1;sfx('coin');toast(S.lang==='ru'?'+1 подсказка':'+1 hint');render()},
  evinfo:()=>{const ru=S.lang==='ru';modal(`<h2>${L(EV)}</h2><div class="evrules"><p>${SEAL}<span>${ru?'Каждый день открывается новая папка. Раскрой дело — получи печать. В день открытия — две.':'A new file opens every day. Solve the case for a seal — two on its opening day.'}</span></p><p>${SI.h1}<span>${ru?'3 печати меняются на 1 подсказку.':'3 seals trade for 1 hint.'}</span></p><p>${SI.h3}<span>${ru?'За 5, 10 и 15 раскрытых папок — подарки. За все 15 — образ «Снежный сыщик».':'Gifts for 5, 10 and 15 solved files. All 15 unlock the Snow Sleuth look.'}</span></p><p>⏳<span>${ru?'Пропущенные папки можно раскрыть позже, пока идёт событие.':'You can catch up on missed files while the event lasts.'}</span></p></div><button class="btn" data-a="mclose">${t('ok')}</button>`)},
- adhint:()=>{if(!adHintsLeft())return;showAd(()=>{S.adH.n++;S.hintInv=(S.hintInv|0)+2;save();toast('+2 '+t('hintsT').toLowerCase());const hb=$('hintb');if(hb&&G)hb.innerHTML=hintBtn();if(screen==='shop')render()})},
+ adhint:()=>{if(!adHintsLeft())return;showAd(()=>{S.adH.n++;S.hintInv=(S.hintInv|0)+2;save();toast('+2 '+t('hintsT').toLowerCase());hintsShown()})},
  hintcoin:()=>{closeModal();G.coinOk=1;hint()},
  restore:()=>{if(window.tgCloudRestore)window.tgCloudRestore(ok=>toast(ok?t('restored'):t('restoreLocal'),3200));else toast(t('restoreLocal'),3600)},
  mgo:d=>{closeModal();const f=()=>go(d.s,d.anchor?{a:d.anchor}:{});if(d.s==='shop'||d.anchor)f();else maybeAd(f)},
@@ -4098,7 +4122,7 @@ const A={
  qdrop:()=>{S.cur=null;render()},
  qstart:()=>{const q=S.q;newQuick({seed:Math.floor(Math.random()*1e9),n:q.n,k:q.k,diff:q.diff,liar:q.diff>=2&&!!q.liar,crime:q.crime==='any'?Engine.CRIMES[Math.floor(Math.random()*4)]:q.crime})},
  ad:()=>showAd(true),
- adyes:()=>{S.adOk=1;save();ping();closeModal();loadAds();const f=adAfter;adAfter=null;if(f)f();else render()},
+ adyes:()=>{S.adOk=1;save();ping();closeModal();const f=adAfter;adAfter=null;if(f)f();else{adWarm();render()}},
  adno:()=>{S.adOk=0;save();ping();closeModal();adAfter=null;if(screen==='settings')render()},
  tkset:()=>{if(!S.noTk){TK={};S.noTk=1}else S.noTk=0;save();render()},
  adset:()=>{if(S.adOk===1){S.adOk=0;save();ping();render();toast(S.lang==='ru'?'Согласие отозвано':'Consent withdrawn')}else askAds()},
@@ -4212,7 +4236,7 @@ if(inTG){
     const go1=window.afterFirst;window.afterFirst=()=>{if(window.refGift){window.refGift();window.refGift=null;if(go1)setTimeout(()=>{const iv=setInterval(()=>{if(!$('ov')){clearInterval(iv);go1()}},400)},1600)}else if(go1)go1()};
     modal(`<div id="langm" class="bigic">${IC.bulb.replace('<svg','<svg width="44" height="44"')}</div><h2>Язык · Language</h2>${(S.lang==='ru'?['ru','en']:['en','ru']).map((l,i)=>`<button class="btn ${i?'w':'y'}" data-a="langpick" data-v="${l}">${l==='ru'?'Русский':'English'}</button>`).join('')}`)}
    else if(window.afterFirst){const f=window.afterFirst;window.afterFirst=null;f()}
-   tkStart();ping();
+   tkStart();ping();setTimeout(adWarm,4000);
    paySync().then(n=>{if(n)toast(t('bought'))},()=>{})})};
 }
 
