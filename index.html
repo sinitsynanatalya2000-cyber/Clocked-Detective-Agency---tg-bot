@@ -307,7 +307,7 @@ body.dark .evtile .mut,body.dark .qstile .mut{color:#dfe6f2}
 .fact.done{opacity:.4;text-decoration:line-through}
 .vt{margin-bottom:10px}.vt button{display:flex;align-items:center;justify-content:center;gap:6px}
 .cork{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;padding:20px 12px;border:6px solid #6e4630;border-radius:12px;background:#C9935E radial-gradient(rgba(0,0,0,.12) 1px,transparent 1.5px) 0 0/7px 7px;margin-bottom:12px;box-shadow:3px 3px 0 var(--ink)}
-.strings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.strings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .pol{position:relative;background:#fff;padding:8px 8px 6px;box-shadow:2px 3px 6px rgba(0,0,0,.35);transform:rotate(var(--rot));text-align:center;font-family:Caveat,Rubik,cursive}
 .pol b{font-size:20px;line-height:1}
 .pol .ph{background:#e8dcc4;aspect-ratio:1.15;display:grid;place-items:center;overflow:hidden}
@@ -1033,6 +1033,7 @@ body.ingame:not(.hasov) .toast{top:calc(70px + var(--sat))!important;bottom:auto
 .toast{width:max-content;max-width:min(92vw,440px);box-sizing:border-box}
 .cheer{height:132px}.chfig{height:124px;width:88px}
 body.nosnow #decor i,body.nosnow .thfx .sn{display:none!important}
+.cork .pol{z-index:1}.cork::after{z-index:0!important}
 body.hasov #pbar{display:none}
 body.haspb:not(.ingame) main{padding-bottom:calc(176px + var(--sab))}body.haspb.ingame main{padding-top:calc(var(--pbh,70px) + 18px)}
 body.haspb:not(.hasov):not(.ingame) .toast{bottom:calc(164px + var(--sab))}
@@ -1979,7 +1980,7 @@ var Engine = (function () {
     var fu = cl.f ? FURN[cl.f] : null;
     var D = { n: ['север', 'north'], s: ['юг', 'south'], w: ['запад', 'west'], e: ['восток', 'east'] }[cl.d] || ['', ''];
     var adjF = { n: ['северной', 'northern'], s: ['южной', 'southern'], w: ['западной', 'western'], e: ['восточной', 'eastern'] }[cl.d] || ['', ''];
-    var cmp = { n: ['севернее', 'further north'], s: ['южнее', 'further south'], w: ['западнее', 'further west'], e: ['восточнее', 'further east'] }[cl.d] || ['', ''];
+    var cmp = { n: ['выше', 'higher up'], s: ['ниже', 'lower down'], w: ['левее', 'further left'], e: ['правее', 'further right'] }[cl.d] || ['', ''], anyL = cl.d === 'n' || cl.d === 's' ? ['колонка любая', 'any column'] : ['ряд любой', 'any row'];
     switch (cl.t) {
       case 'room': return ru ? w + ' ' + rm.inRu : 'was ' + rm.inEn;
       case 'notroom': return ru ? 'не ' + w + ' ' + rm.inRu : 'was not ' + rm.inEn;
@@ -1999,11 +2000,12 @@ var Engine = (function () {
       }
       case 'edge': return ru ? w + ' у ' + adjF[0] + ' стены' : 'was by the ' + D[1] + ' wall';
       case 'half': return ru ? w + ' в ' + adjF[0] + ' половине дома' : 'was in the ' + adjF[1] + ' half of the house';
-      case 'dirobj': return ru ? w + ' строго ' + { n: 'к северу', s: 'к югу', w: 'к западу', e: 'к востоку' }[cl.d] + ' от ' + fu.gen : 'was due ' + D[1] + ' of ' + fu.en;
+      case 'dirobj': { var ln = cl.d === 'w' || cl.d === 'e'; // в одной линии с предметом, расстояние любое
+        return ru ? w + ' ' + { n: 'выше', s: 'ниже', w: 'левее', e: 'правее' }[cl.d] + ' ' + fu.gen + (ln ? ', в том же ряду' : ', в той же колонке') : 'was ' + { n: 'above', s: 'below', w: 'to the left of', e: 'to the right of' }[cl.d] + ' ' + fu.en + ', in the same ' + (ln ? 'row' : 'column'); }
       case 'alone': return ru ? w + ' в комнате ' + (f ? 'одна' : 'один') : 'was alone in the room';
       case 'same': return ru ? w + ' в той же комнате, что и ' + Q : 'was in the same room as ' + Q;
       case 'diff': return ru ? w + ' не в той комнате, где ' + Q : 'was not in the same room as ' + Q;
-      case 'rel': return ru ? w + ' ' + cmp[0] + ', чем ' + Q : 'was ' + cmp[1] + ' than ' + Q;
+      case 'rel': return ru ? w + ' ' + cmp[0] + ', чем ' + Q + ' (' + anyL[0] + ')' : 'was ' + cmp[1] + ' than ' + Q + ' (' + anyL[1] + ')';
     }
     return '';
   }
@@ -5169,6 +5171,9 @@ function howto(){
  <h3>${ru?'3. Что значит «рядом»':'3. What “next to” means'}</h3>
  <p>${ru?'«Рядом с предметом» — клетка вплотную сверху, снизу, слева или справа и обязательно в той же комнате. Стена всё разделяет.':'“Next to an object” means the cell right above, below, left or right of it, and always in the same room. A wall separates everything.'}</p>
  <div class='rgrid'>${fig(true,ru?'Вплотную по прямой, в одной комнате':'Straight next to it, same room',hdiag({cols:3,rows:3,obj:[1,1],tint:orth,persons:[[2,1]],al:ru?'Человек справа от предмета':'Person right of the object'}))}${fig(true,ru?'Тоже рядом: оба в одной комнате':'Also next to it: both in the same room',hdiag({cols:3,rows:3,wall:2,obj:[0,1],persons:[[1,1]],al:ru?'Человек рядом с предметом в той же комнате':'Person next to the object in the same room'}))}${fig(false,ru?'По диагонали — не рядом':'Diagonal is not next to it',hdiag({cols:3,rows:3,obj:[1,1],tint:dg,persons:[[2,0]],al:ru?'Человек по диагонали от предмета':'Person diagonal to the object'}))}${fig(false,ru?'Через стену — не рядом, даже вплотную':'Across a wall is not next to it, even when touching',hdiag({cols:3,rows:3,wall:2,obj:[1,1],persons:[[2,1]],al:ru?'Человек за стеной от предмета':'Person behind a wall from the object'}))}</div>
+ <h3>${ru?'Левее, правее, выше, ниже':'Left, right, above, below'}</h3>
+ <p>${ru?'Смотри, как на поле. «Левее аптечки, в том же ряду» — любая клетка этого ряда слева от неё, стены не мешают. «Левее, чем Джо (ряд любой)» — любая колонка слева от него. Север сверху, юг снизу, запад слева, восток справа.':'Just as you see it on the board. “Left of the kit, in the same row” means any cell of that row to its left, walls do not matter. “Further left than Joe (any row)” means any column to his left. North is up, south is down, west is left, east is right.'}</p>
+ <div class='rgrid'>${fig(true,ru?'Левее предмета, в том же ряду':'Left of the object, same row',hdiag({cols:4,rows:3,obj:[3,1],tint:{'0,1':G,'1,1':G,'2,1':G},persons:[[0,1]],al:ru?'Человек слева от предмета в том же ряду':'Person left of the object in the same row'}))}${fig(false,ru?'Слева, но ряд другой':'To the left, but another row',hdiag({cols:4,rows:3,obj:[3,1],persons:[[1,0]],al:ru?'Человек слева, но в другом ряду':'Person to the left but in another row'}))}</div>
  <h3>${ru?'4. Кто убийца':'4. Who is the culprit'}</h3>
  <p><b>${ru?'Преступник — единственный, кто оказался в одной комнате с пострадавшим.':'The culprit is the only person who was in the same room as the victim.'}</b></p>
  <h3>${ru?'5. Как думать':'5. How to think'}</h3>
