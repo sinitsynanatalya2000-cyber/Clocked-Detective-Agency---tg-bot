@@ -5034,7 +5034,7 @@ const adWarm=()=>{if(adsOff())return;if(inTG&&gramOk())loadGram();if(inTG&&S.adO
 const GRAM={r:'67290',i:'int-67291'};let gramSdk=null,gramOff=0;const gramCtl={};
 // пока AdsGram не одобрила блоки, она показывает игроку служебное окно «Block is not active». До одобрения сеть включена только по ссылке ?startapp=adsgram
 // ПАУЗА ВСЕЙ РЕКЛАМЫ: true — пока сети не отключили казино и 18+. Вернуть рекламу: поставить false. Ссылка ?startapp=adsgram показывает AdsGram и на паузе
-const ADS_OFF=true;const adsOff=()=>ADS_OFF&&!gramTest;
+const ADS_OFF=false;const adsOff=()=>ADS_OFF&&!gramTest;
 const GRAM_ON=true;let gramTest=false;try{gramTest=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe||{}).start_param==='adsgram'}catch(e){}
 const gramOk=()=>(GRAM_ON||gramTest)&&S.adV===3&&S.adOk===1;
 const loadGram=()=>gramSdk||(gramSdk=new Promise(res=>{if(window.Adsgram)return res(true);
