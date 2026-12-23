@@ -1028,6 +1028,7 @@ body.calm .chp{bottom:8px;opacity:.9}body.calm .chp:nth-of-type(n+4){display:non
 .j-spin{animation:jsp 1.8s ease-in-out infinite}@keyframes jsp{0%,55%,100%{transform:scaleX(1)}65%{transform:scaleX(0)}75%{transform:scaleX(-1)}85%{transform:scaleX(0)}}
 .j-cool{animation:jco 1.6s ease-in-out infinite}@keyframes jco{0%,60%,100%{transform:none}30%{transform:translateY(3px) scaleY(.94)}}
 
+body.adsoff #sh-noads,body.adsoff #sh-noads+.prod,body.adsoff .shopnav [data-v=sh-noads],body.adsoff .set:has([data-anchor=sh-noads]),body.adsoff [data-a=ad],body.adsoff .prod.adh,body.adsoff .card.nextc:has([data-a=adcoup]){display:none!important}
 body.hasov #pbar{display:none}
 body.haspb:not(.ingame) main{padding-bottom:calc(176px + var(--sab))}body.haspb.ingame main{padding-top:calc(var(--pbh,70px) + 18px)}
 body.haspb:not(.hasov):not(.ingame) .toast{bottom:calc(164px + var(--sab))}
@@ -3839,7 +3840,7 @@ function nav(){
  $('nav').innerHTML=tabs.map(([k,i])=>`<button class="${screen===k?'on':''}" data-a="go" data-tab="1" data-s="${k}">${dots[k]?'<span class="dot"></span>':''}${IC[i]}${t(k)}</button>`).join('');
 }
 function render(){
- staffDaily();applyTheme();themeFx();document.body.classList.toggle('ev-winter',screen==='event'||(screen==='game'&&!!G&&!!G.cfg&&G.cfg.event!==undefined));if(MUS&&MUS.mood!==musicMood())setTimeout(musicOn,50);hud();nav();pbar();renderDecor();document.body.classList.toggle('ingame',screen==='game');['big','cb','calm'].forEach(k=>document.body.classList.toggle(k,!!S.set[k]));
+ staffDaily();applyTheme();themeFx();document.body.classList.toggle('ev-winter',screen==='event'||(screen==='game'&&!!G&&!!G.cfg&&G.cfg.event!==undefined));if(MUS&&MUS.mood!==musicMood())setTimeout(musicOn,50);hud();nav();pbar();renderDecor();document.body.classList.toggle('ingame',screen==='game');document.body.classList.toggle('adsoff',adsOff());['big','cb','calm'].forEach(k=>document.body.classList.toggle(k,!!S.set[k]));
  const m=$('main');m.className=screen==='game'?'game':'';
  m.innerHTML=(SCR[screen]||SCR.home)();
  if(screen==='game'){drawBoard();requestAnimationFrame(drawStrings)}
@@ -4758,7 +4759,7 @@ function hintBtn(){const left=freeLeft(),inv=S.hintInv|0;const who=G&&G.sel>=0&&
 function noHints(){const al=adHintsLeft();modal(`<div class="bigic">${IC.bulb.replace('width=\"18\" height=\"18\"','width=\"44\" height=\"44\"')}</div><h2>${t('noHintsT')}</h2><p>${t('noHintsD')}</p>
  ${al?`<button class="btn t" data-a="adhint">▶ ${t('adHint')} · +2</button>`:''}<button class="btn y" data-a="mgo" data-s="shop" data-anchor="sh-hints">${t('toShopH')}</button><button class="btn w" data-a="hintcoin" ${S.coins<150?'disabled':''}>${t('hintCoin')}</button><button class="btn w" data-a="mclose">${t('cancel')}</button>`)}
 const freeLeft=()=>{const k=today();if(!S.frH||S.frH.k!==k)S.frH={k,n:0};return Math.max(0,3-S.frH.n)};
-const adHintsLeft=()=>{const k=today();if(!S.adH||S.adH.k!==k)S.adH={k,n:0};return Math.max(0,5-S.adH.n)};
+const adHintsLeft=()=>{if(adsOff())return 0;const k=today();if(!S.adH||S.adH.k!==k)S.adH={k,n:0};return Math.max(0,5-S.adH.n)};
 // подсказка: 1 — где может стоять герой, 2 — меньше клеток и почему, 3 — точное место. Повтор уже открытого бесплатный.
 // объяснение для героя p: идём по цепочке выводов, без «а что если»
 function hintLogic(p){const pz=G.pz,st=G.place.map((c,q)=>c===pz.sol[q]?c:-1),r=Engine.logic(pz,pz.clues,1,st),pos=possible(p).length;
@@ -5028,10 +5029,12 @@ function adPreload(n=0){
  if(S.adOk!==1||adReady||adPre||adBusy||typeof window.show_12543159!=='function')return;
  adFetch(20).catch(()=>{if(n<5)setTimeout(()=>adPreload(n+1),[20,60,120,240,480][n]*1e3)});
 }
-const adWarm=()=>{if(inTG&&gramOk())loadGram();if(inTG&&S.adOk===1)loadAds().then(ok=>ok&&adPreload())};
+const adWarm=()=>{if(adsOff())return;if(inTG&&gramOk())loadGram();if(inTG&&S.adOk===1)loadAds().then(ok=>ok&&adPreload())};
 // AdsGram, вторая сеть: 67290 — за награду, int-67291 — между делами. Только для тех, кто согласился на обе сети (S.adV=3)
 const GRAM={r:'67290',i:'int-67291'};let gramSdk=null,gramOff=0;const gramCtl={};
 // пока AdsGram не одобрила блоки, она показывает игроку служебное окно «Block is not active». До одобрения сеть включена только по ссылке ?startapp=adsgram
+// ПАУЗА ВСЕЙ РЕКЛАМЫ: true — пока сети не отключили казино и 18+. Вернуть рекламу: поставить false. Ссылка ?startapp=adsgram показывает AdsGram и на паузе
+const ADS_OFF=true;const adsOff=()=>ADS_OFF&&!gramTest;
 const GRAM_ON=true;let gramTest=false;try{gramTest=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe||{}).start_param==='adsgram'}catch(e){}
 const gramOk=()=>(GRAM_ON||gramTest)&&S.adV===3&&S.adOk===1;
 const loadGram=()=>gramSdk||(gramSdk=new Promise(res=>{if(window.Adsgram)return res(true);
@@ -5086,7 +5089,7 @@ function realAd(reward){
 function hintsShown(){const hb=$('hintb');if(hb&&G)hb.innerHTML=hintBtn();if(screen==='shop')render()}
 // награды за рекламу с дневным пределом: удвоить монеты за дело (3 в день), купон (1 в день), вторая попытка в деле дня (1 в день)
 const RWMAX={dbl:3,coup:1,retry:1};
-const rwLeft=k=>{const d=today();if(!S.adW||S.adW.k!==d)S.adW={k:d};return Math.max(0,RWMAX[k]-(S.adW[k]|0))};
+const rwLeft=k=>{if(adsOff())return 0;const d=today();if(!S.adW||S.adW.k!==d)S.adW={k:d};return Math.max(0,RWMAX[k]-(S.adW[k]|0))};
 // окно, из которого запустили рекламу, возвращаем после неё
 const reopen=(html,cls)=>{const g=G;return()=>{if(screen==='game'&&G===g&&!$('ov'))modal(html,cls)}};
 function adDouble(){const w=G&&G.won;if(!w||!w.dbl||!rwLeft('dbl'))return;
@@ -5101,6 +5104,7 @@ function adRetry(){const g=G,x=RETRY;if(!g||!g.daily||!x||x.g!==g||!rwLeft('retr
   if(!inTG)closeModal();toast(S.lang==='ru'?'Ошибка прощена, жизнь вернулась':'Mistake forgiven, your life is back',3500)})}
 const adCoupCard=()=>{const ru=S.lang==='ru',ok=rwLeft('coup');return `<div class="card nextc"><span><small class="mut">${ru?'Реклама за награду':'Watch an ad'}</small><b>${ok?(ru?'Купон за ролик':'A coupon for a video'):(ru?'Купон получен. Новый — завтра':'Coupon collected. Next one tomorrow')}</b></span><button class="btn sm t" data-a="adcoup" ${ok?'':'disabled'}>▶ +1 ${IC.coup.replace('<svg','<svg width="18" height="18"')}</button></div>`};
 function showAd(reward){
+ if(adsOff()){const cb=adCb;adCb=null;cb&&cb();return}
  if(inTG)return realAd(reward);
  let n=5;modal(`<span class="mut">${t('ad')}</span><div class="adbox">${t('adDemo')}<div style="font-size:40px;margin-top:8px" id="adn">${n}</div></div><button class="btn w" id="adc" disabled data-a="adclose">${t('close')}</button>`);
  const iv=setInterval(()=>{n--;const e=$('adn');if(!e){clearInterval(iv);return}e.textContent=n;if(n<=0){clearInterval(iv);$('adc').disabled=false;if(typeof reward==='function'){reward()}else if(reward){S.lives=Math.min(MAXL,S.lives+1);save();hud();toast(t('lifeAd'))}}},1000);
@@ -5276,7 +5280,7 @@ async function pay(items){
 const AUTOADS=!!SHOP_API;
 // один раз спрашиваем про рекламу; после любого ответа игрок идёт туда, куда шёл
 function adAskOnce(cb){askAds();const iv=setInterval(()=>{if($('ov')&&$('ov').classList.contains('must'))return;clearInterval(iv);cb()},150)}
-function maybeAd(cb){if(AUTOADS&&(S.adOk===1?S.adV!==3:S.adOk!==0)&&!S.noAds&&S.wins>=ADFREE)adAskOnce(cb);else if(AUTOADS&&S.adOk===1&&S.adDue&&!S.noAds){S.adDue=false;if(!inTG){S.adPts=0;S.adTs=Date.now()}save();adCb=cb;showAd(false)}else if(chDue())chAsk(cb);else cb()}
+function maybeAd(cb){if(adsOff())return chDue()?chAsk(cb):cb();if(AUTOADS&&(S.adOk===1?S.adV!==3:S.adOk!==0)&&!S.noAds&&S.wins>=ADFREE)adAskOnce(cb);else if(AUTOADS&&S.adOk===1&&S.adDue&&!S.noAds){S.adDue=false;if(!inTG){S.adPts=0;S.adTs=Date.now()}save();adCb=cb;showAd(false)}else if(chDue())chAsk(cb);else cb()}
 const CHAT4=[4,12];let chSeen=false,chWait=false;
 const chDone=()=>Object.keys(S.best).filter(k=>S.best[k]).length;
 // приглашаем после 4-го и 12-го дела. Канал открыт, но подписки нет — напомним один раз через 2 дела
