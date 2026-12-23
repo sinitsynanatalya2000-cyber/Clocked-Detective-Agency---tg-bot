@@ -5055,7 +5055,7 @@ function realAd(reward){
  const ru=S.lang==='ru',next=()=>{const cb=adCb;adCb=null;cb&&cb()};
  if(S.adOk!==1)return reward?askAds(()=>realAd(reward)):next();
  // реклама между делами: показываем только готовый ролик, игрока не задерживаем
- // сети чередуются пополам; если у первой пусто, спрашиваем вторую. AdsGram после отказа отдыхает 5 минут
+ // первой всегда идёт AdsGram, Monetag — запасная, когда у AdsGram пусто. AdsGram после отказа отдыхает 5 минут
  const gOn=gramOk()&&Date.now()-gramOff>3e5;if(!reward&&!adReady&&!gOn){S.adDue=true;save();adWarm();return next()}
  if(Date.now()-adBusy<60e3)return;
  adBusy=Date.now();closeModal();try{TG.enableClosingConfirmation()}catch(e){}
@@ -5068,7 +5068,7 @@ function realAd(reward){
  const mon=async()=>{if(!reward&&!adReady)throw 0;for(let i=0;;i++)try{return await once()}catch(e){if(!reward||i>=2)throw e;await wait(1500*(i+1))}};
  let net='mon';const use=async(n,f)=>{adBusy=Date.now();net=n;return f()},gram=()=>gramShow(!!reward);
  const run=async()=>{if(gramTest){try{return await use('gram',gram)}catch(e){toast('AdsGram: '+(ru?'ролика нет':'no ad')+' ('+(e&&e.message||'?')+')',6000);throw e}}
-  const first=gOn&&S.adNet!=='gram';if(gOn)S.adNet=first?'gram':'mon';
+  const first=gOn;
   if(first)try{return await use('gram',gram)}catch(e){return use('mon',mon)}
   try{return await use('mon',mon)}catch(e){if(!gramOk()||(!reward&&!gOn))throw e;return use('gram',gram)}};
  run().then(full=>{adBusy=0;tk(full?'c:ad_ok':'c:ad_early');tk('c:ad_'+net);if(!reward){S.adPts=0;S.adTs=Date.now();save()}
