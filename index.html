@@ -18,45 +18,6 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 button:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
 b{font-weight:700}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
-.fig,.hnd{overflow:visible}.hero .herofig{right:12px}
-.hscene{position:absolute!important;right:0;bottom:auto;top:0;width:150px;height:210px;z-index:0;pointer-events:none;overflow:visible}
-.hpet{position:absolute!important;right:94px;top:132px;width:62px;height:70px;z-index:3;background:none;border:0;padding:0;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.3))}
-.pet{display:block;width:100%;height:100%;overflow:visible}.haspet .suspects{padding-right:140px!important}
-.haspet .tag{padding-right:150px!important}
-.pbody{transform-origin:30px 58px;animation:pbre 3.2s ease-in-out infinite}@keyframes pbre{50%{transform:scaleY(1.025)}}
-.ptail{transform-origin:43px 50px;animation:ptl 1.6s ease-in-out infinite}@keyframes ptl{50%{transform:rotate(9deg)}}
-.pwing{transform-origin:43px 30px;animation:ptl 2.4s ease-in-out infinite}
-.peye{transform-box:fill-box;transform-origin:center;animation:pbl 4.6s infinite}@keyframes pbl{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
-.hop1 .pet,.pet.hop{animation:phop .5s ease-out 2}@keyframes phop{40%{transform:translateY(-13px) rotate(-5deg)}70%{transform:translateY(0) scaleY(.93)}}
-.petsay{background:#fff;color:#1d1a17;border:2px solid #1d1a17;border-radius:14px;padding:7px 10px;font-size:13px;line-height:1.25;font-weight:600;text-align:left;box-shadow:2px 2px 0 rgba(0,0,0,.3)}
-.hero .petsay.home{position:absolute;right:112px;bottom:auto;top:58px;max-width:178px;z-index:5;animation:pop .2s}
-.petsay.home::after{content:"";position:absolute;right:22px;bottom:-9px;width:14px;height:14px;background:#fff;border:solid #1d1a17;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.petstrip .pcard{flex-basis:138px}.petb{background:var(--cr);border:2px solid var(--ink);border-radius:12px;width:100%;height:104px;padding:6px}.petd{font-size:12px;line-height:1.25;flex:1}
-.petpv{width:130px;height:140px;margin:4px auto 8px}.petpv.big{width:auto;display:flex;align-items:center;gap:12px;justify-content:center;height:150px}.petpv.big .pet{width:128px;flex:none}
-.pethats{display:flex;gap:8px;justify-content:center;margin-bottom:12px}.pethats .pet{width:58px;height:64px}
-.pfig{position:relative;width:100%;height:158px;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff}.pfig .fig{position:relative;width:100%;height:100%}
-.pfig .fig,.cheer .fig{filter:drop-shadow(0 0 1.4px rgba(255,255,255,.95)) drop-shadow(0 0 1.4px rgba(255,255,255,.95))}
-.pfig .figbg .av{width:100%;height:100%;border:0;border-radius:0;filter:none}.pstrip{align-items:flex-start}
-body.th-cab .bwrap,body.th-snow .bwrap{padding-top:42px}body.th-cab .cmp.n,body.th-snow .cmp.n{top:23px}body.th-noir .bwrap{padding-top:36px;padding-bottom:32px}body.th-noir .cmp.n{top:15px}body.th-noir .cmp.s{bottom:13px}
-.frow{display:flex;justify-content:center;gap:3px}.frow svg{width:26px;height:26px;overflow:visible}
-.btop{position:absolute;left:0;right:0;top:0;height:22px;z-index:3;pointer-events:none;line-height:0}.btop>svg{width:100%;height:100%;display:block}
-.btop.film{height:9px;background:repeating-linear-gradient(90deg,#0f0d0c 0 5px,#d9d2c4 5px 11px,#0f0d0c 11px 16px);border:solid #0f0d0c;border-width:2px 0;box-sizing:border-box}.btop.film.bot{top:auto;bottom:0}
-.btop.lamps{display:flex;justify-content:space-between;padding:0 92px 0 34px;box-sizing:border-box}.btop.lamps>svg{width:22px;height:22px}
-.cheer{position:relative;height:150px;border:3px solid var(--ink);border-radius:16px;overflow:hidden;margin:12px 0 10px;box-shadow:3px 3px 0 var(--ink)}
-.cheer .hscene.wide{left:0;right:0;top:0;width:100%;height:100%}
-.chfig{position:absolute;left:4px;bottom:3px;width:98px;height:140px;transform-origin:50% 95%}.chfig .fig{width:100%;height:100%}
-.chpet{position:absolute;left:92px;bottom:6px;width:58px;height:64px}.chpet .pet{animation:phop .7s ease-out infinite}
-.chsay{position:absolute;right:10px;top:12px;max-width:52%;background:#fff;color:#1d1a17;border:2px solid #1d1a17;border-radius:14px;padding:8px 10px;text-align:left;line-height:1.25;z-index:2}.chsay b{display:block;font-size:14px}.chsay small{display:block;margin-top:4px;font-size:12px;color:#5a524c}
-.chsay::after{content:"";position:absolute;left:-7px;top:18px;width:11px;height:11px;background:#fff;border:solid #1d1a17;border-width:0 0 2px 2px;transform:rotate(45deg)}
-.chp{position:absolute;left:var(--x);bottom:-24px;font-style:normal;font-size:19px;z-index:1;animation:chup 2.6s linear var(--d) infinite}@keyframes chup{0%{transform:none;opacity:0}12%{opacity:1}100%{transform:translateY(-190px) rotate(50deg);opacity:0}}
-body.calm .chp{bottom:8px;opacity:.9}body.calm .chp:nth-of-type(n+4){display:none}
-.j-jump{animation:jjump .75s ease-out infinite}@keyframes jjump{0%,100%{transform:scaleY(.96)}45%{transform:translateY(-12px)}}
-.j-sway{animation:jsway 1.2s ease-in-out infinite}@keyframes jsway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
-.j-twist{animation:jtw .5s ease-in-out infinite}@keyframes jtw{0%,100%{transform:skewX(-7deg)}50%{transform:skewX(7deg) translateY(-3px)}}
-.j-float{animation:jfl 2.6s ease-in-out infinite}@keyframes jfl{0%,100%{transform:translateY(-1px) rotate(-3deg)}50%{transform:translateY(-10px) rotate(4deg)}}
-.j-spin{animation:jsp 1.8s ease-in-out infinite}@keyframes jsp{0%,55%,100%{transform:scaleX(1)}65%{transform:scaleX(0)}75%{transform:scaleX(-1)}85%{transform:scaleX(0)}}
-.j-cool{animation:jco 1.6s ease-in-out infinite}@keyframes jco{0%,60%,100%{transform:none}30%{transform:translateY(3px) scaleY(.94)}}
 </style>
 </head>
 <body>
@@ -1027,6 +988,59 @@ body.dark .rlock small{color:#efe6d6;border-color:#5a5047}
 body.dark .limb,body.dark .hp{color:#ff8f80}
 body.dark .chip.on{box-shadow:0 0 0 2px #ff8f80}
 body.dark h1,body.dark h2,body.dark .sec{color:#F5ECD7}
+
+.fig,.hnd{overflow:visible}.hero .herofig{right:12px}
+.hscene{position:absolute!important;right:0;bottom:auto;top:0;width:150px;height:210px;z-index:0;pointer-events:none;overflow:visible}
+.hpet{position:absolute!important;right:94px;top:132px;width:62px;height:70px;z-index:3;background:none;border:0;padding:0;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.3))}
+.pet{display:block;width:100%;height:100%;overflow:visible}.haspet .suspects{padding-right:140px!important}
+.haspet .tag{padding-right:150px!important}
+.pbody{transform-origin:30px 58px;animation:pbre 3.2s ease-in-out infinite}@keyframes pbre{50%{transform:scaleY(1.025)}}
+.ptail{transform-origin:43px 50px;animation:ptl 1.6s ease-in-out infinite}@keyframes ptl{50%{transform:rotate(9deg)}}
+.pwing{transform-origin:43px 30px;animation:ptl 2.4s ease-in-out infinite}
+.peye{transform-box:fill-box;transform-origin:center;animation:pbl 4.6s infinite}@keyframes pbl{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+.hop1 .pet,.pet.hop{animation:phop .5s ease-out 2}@keyframes phop{40%{transform:translateY(-13px) rotate(-5deg)}70%{transform:translateY(0) scaleY(.93)}}
+.petsay{background:#fff;color:#1d1a17;border:2px solid #1d1a17;border-radius:14px;padding:7px 10px;font-size:13px;line-height:1.25;font-weight:600;text-align:left;box-shadow:2px 2px 0 rgba(0,0,0,.3)}
+.hero .petsay.home{position:absolute;right:112px;bottom:auto;top:58px;max-width:178px;z-index:5;animation:pop .2s}
+.petsay.home::after{content:"";position:absolute;right:22px;bottom:-9px;width:14px;height:14px;background:#fff;border:solid #1d1a17;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.petstrip .pcard{flex-basis:138px}.petb{background:var(--cr);border:2px solid var(--ink);border-radius:12px;width:100%;height:104px;padding:6px}.petd{font-size:12px;line-height:1.25;flex:1}
+.petpv{width:130px;height:140px;margin:4px auto 8px}.petpv.big{width:auto;display:flex;align-items:center;gap:12px;justify-content:center;height:150px}.petpv.big .pet{width:128px;flex:none}
+.pethats{display:flex;gap:8px;justify-content:center;margin-bottom:12px}.pethats .pet{width:58px;height:64px}
+.pfig{position:relative;width:100%;height:158px;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff}.pfig .fig{position:relative;width:100%;height:100%}
+.pfig .fig,.cheer .fig{filter:drop-shadow(0 0 1.4px rgba(255,255,255,.95)) drop-shadow(0 0 1.4px rgba(255,255,255,.95))}
+.pfig .figbg .av{width:100%;height:100%;border:0;border-radius:0;filter:none}.pstrip{align-items:flex-start}
+body.th-cab .bwrap,body.th-snow .bwrap{padding-top:42px}body.th-cab .cmp.n,body.th-snow .cmp.n{top:23px}body.th-noir .bwrap{padding-top:36px;padding-bottom:32px}body.th-noir .cmp.n{top:15px}body.th-noir .cmp.s{bottom:13px}
+.frow{display:flex;justify-content:center;gap:3px}.frow svg{width:26px;height:26px;overflow:visible}
+.btop{position:absolute;left:0;right:0;top:0;height:22px;z-index:3;pointer-events:none;line-height:0}.btop>svg{width:100%;height:100%;display:block}
+.btop.film{height:9px;background:repeating-linear-gradient(90deg,#0f0d0c 0 5px,#d9d2c4 5px 11px,#0f0d0c 11px 16px);border:solid #0f0d0c;border-width:2px 0;box-sizing:border-box}.btop.film.bot{top:auto;bottom:0}
+.btop.lamps{display:flex;justify-content:space-between;padding:0 92px 0 34px;box-sizing:border-box}.btop.lamps>svg{width:22px;height:22px}
+.cheer{position:relative;height:150px;border:3px solid var(--ink);border-radius:16px;overflow:hidden;margin:12px 0 10px;box-shadow:3px 3px 0 var(--ink)}
+.cheer .hscene.wide{left:0;right:0;top:0;width:100%;height:100%}
+.chfig{position:absolute;left:4px;bottom:3px;width:98px;height:140px;transform-origin:50% 95%}.chfig .fig{width:100%;height:100%}
+.chpet{position:absolute;left:92px;bottom:6px;width:58px;height:64px}.chpet .pet{animation:phop .7s ease-out infinite}
+.chsay{position:absolute;right:10px;top:12px;max-width:52%;background:#fff;color:#1d1a17;border:2px solid #1d1a17;border-radius:14px;padding:8px 10px;text-align:left;line-height:1.25;z-index:2}.chsay b{display:block;font-size:14px}.chsay small{display:block;margin-top:4px;font-size:12px;color:#5a524c}
+.chsay::after{content:"";position:absolute;left:-7px;top:18px;width:11px;height:11px;background:#fff;border:solid #1d1a17;border-width:0 0 2px 2px;transform:rotate(45deg)}
+.chp{position:absolute;left:var(--x);bottom:-24px;font-style:normal;font-size:19px;z-index:1;animation:chup 2.6s linear var(--d) infinite}@keyframes chup{0%{transform:none;opacity:0}12%{opacity:1}100%{transform:translateY(-190px) rotate(50deg);opacity:0}}
+body.calm .chp{bottom:8px;opacity:.9}body.calm .chp:nth-of-type(n+4){display:none}
+.j-jump{animation:jjump .75s ease-out infinite}@keyframes jjump{0%,100%{transform:scaleY(.96)}45%{transform:translateY(-12px)}}
+.j-sway{animation:jsway 1.2s ease-in-out infinite}@keyframes jsway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.j-twist{animation:jtw .5s ease-in-out infinite}@keyframes jtw{0%,100%{transform:skewX(-7deg)}50%{transform:skewX(7deg) translateY(-3px)}}
+.j-float{animation:jfl 2.6s ease-in-out infinite}@keyframes jfl{0%,100%{transform:translateY(-1px) rotate(-3deg)}50%{transform:translateY(-10px) rotate(4deg)}}
+.j-spin{animation:jsp 1.8s ease-in-out infinite}@keyframes jsp{0%,55%,100%{transform:scaleX(1)}65%{transform:scaleX(0)}75%{transform:scaleX(-1)}85%{transform:scaleX(0)}}
+.j-cool{animation:jco 1.6s ease-in-out infinite}@keyframes jco{0%,60%,100%{transform:none}30%{transform:translateY(3px) scaleY(.94)}}
+
+body.hasov #pbar{display:none}
+body.haspb:not(.ingame) main{padding-bottom:calc(176px + var(--sab))}body.haspb.ingame main{padding-top:calc(var(--pbh,70px) + 18px)}
+body.haspb:not(.hasov):not(.ingame) .toast{bottom:calc(164px + var(--sab))}
+#pbar .pbb{flex:none;flex-direction:row;gap:6px}#pbar>span:first-child{min-width:0}#pbar b{font-size:14px}
+.cork .secret{display:none}.haspet .tag{min-height:64px}body.th-noir .hero .logo{font-size:clamp(28px,10.4vw,44px)}
+.hero.talk .tag{visibility:hidden}.hero .petsay.home{left:14px;right:158px;top:96px;max-width:none}
+.petsay.home::after{right:-9px;bottom:14px;border-width:2px 2px 0 0}
+.cb{min-width:0}.cb small{letter-spacing:-.25px;white-space:nowrap}
+.pkb{white-space:normal!important;overflow:visible!important;line-height:1.05!important;padding:2px 1px!important;font-size:7.5px!important}
+.gtop{flex-wrap:wrap;row-gap:6px}.gtop h2{min-width:max-content}
+.chinv{display:flex;align-items:center;gap:12px;text-align:left}.chinv p{margin:0;flex:1}.chinvp{width:78px;height:86px;flex:none}
+.hpet{right:100px}
+@media (max-width:350px){[data-a=go].btn{font-size:14px;padding-left:6px;padding-right:6px}.cfpair .avb1{width:122px;height:122px}.cfpair .avb2{width:90px;height:140px}.tdemo .btn{font-size:11px;padding:4px 2px}#pbar small{display:none}#pbar b{font-size:12px}#pbar .btn{font-size:12px;padding:6px 9px}#avbar{gap:6px;padding:8px}#avbar .avb1{width:92px;height:92px}#avbar .avb2{width:64px;height:92px}#avbar .btn{font-size:12px;padding:5px 4px}.row2 .btn{font-size:13px;padding-left:6px;padding-right:6px}}
 </style>
 <script>
 /* ===== Engine: level generation, solver, clue text ===== */
@@ -3710,7 +3724,7 @@ function heroScene(c,w){let s='';const v=w?'0 0 340 150':'0 0 150 210';
  else if(c==='noir')s=w?`<path d="M0 0H340V150H0Z" fill="#26231f"/>`+cP('M188 14H322V112H188Z','#4A5560')+cN('M192 112V74H208V60H226V82H242V50H262V78H280V64H300V88H318V112Z','#1d1a17')+[[213,68],[219,76],[248,58],[254,68],[248,78],[287,72],[293,82],[198,84]].map(([x,y])=>`<rect x="${x}" y="${y}" width="3" height="4" fill="#F7D774"/>`).join('')+cC(300,32,9,'#EDE6D6',1)+cL([0,1,2,3,4,5].map(k=>`M188 ${20+k*9}H322`).join(''),'#D9CDB6',3)+cL('M314 14V118','#D9CDB6',1.200)+cN('M0 40L150 0H190L0 60ZM0 76L190 14V34L0 96ZM0 112L190 52V72L0 132Z','rgba(255,255,255,.07)')+cP('M-4 134H344V154H-4Z','#3a3431')
   :cN('M24 46L-8 200Q40 212 86 200L42 46Z','rgba(247,232,180,.3)')+cL('M33 200V40Q33 24 50 24H58',K,6)+cP('M10 40Q10 26 34 26Q56 26 56 40Z','#4a433d')+cC(33,42,6,'#FFF3C4')+cP('M23 204H43L39 190H27Z','#2b2624')+cP('M94 0H154V118H94Z','#3A4450',1.800)+cL([0,1,2,3,4,5,6,7,8,9,10].map(k=>`M94 ${8+k*10}H154`).join(''),'#D9CDB6',3)+`<ellipse cx="88" cy="200" rx="58" ry="7" fill="rgba(0,0,0,.4)"/>`;
  else if(c==='snow')s=w?`<path d="M0 0H340V150H0Z" fill="#2b3f6b"/>`+[[20,20],[60,44],[180,18],[210,50],[250,22],[300,40],[326,14],[150,58]].map(([x,y])=>cC(x,y,2,'#fff',0)).join('')+[[214,1],[300,.8],[322,1.200]].map(([x,q])=>`<g transform="translate(${x} 134) scale(${q})">`+cP('M0-86L18-56H10L26-30H15L32 0H-32L-15-30H-26L-10-56H-18Z','#3F7A4C')+cN('M0-86L9-71Q0-66-9-71ZM-13-45Q0-38 13-45L10-56H-10ZM-20-18Q0-9 20-18L15-30H-15Z','#fff')+`</g>`).join('')+cP('M-4 134Q80 118 170 130Q260 120 344 132V154H-4Z','#fff')+cC(262,120,15,'#fff',2)+cC(262,96,11,'#fff',2)+cP('M252 88H272V74H252ZM246 88H278','#24355F')+cP('M262 97L276 100L262 102Z','#E07B39',1.200)+cC(258,93,1.400,K,0)+cC(266,93,1.400,K,0)+cL('M253 106Q262 111 271 106','#C8312B',4)
-  :cP('M104 4L134 54H122L146 100H130L156 152H52L78 100H62L86 54H74Z','#3F7A4C')+cN('M104 4L120 32Q104 40 88 32ZM80 66Q104 80 128 66L122 54H86ZM68 114Q104 132 140 114L132 100H76Z','#fff')+[[92,46],[114,60],[84,88],[122,94],[98,110],[72,138],[112,140],[138,136]].map(([x,y],k)=>cC(x,y,4,['#C8312B','#F7D774','#5B8FC7'][k%3])).join('')+cStar(104,4,9,'#F7D774')+cP('M96 152H112V190H96Z','#8A5A3B')+cN('M-260 206Q-160 186 -60 198Q30 178 88 190Q130 180 156 194V214H-260Z','#fff')+cL('M-260 206Q-160 186 -60 198Q30 178 88 190Q130 180 156 194','#A9C4D8',1.6);
+  :cP('M104 4L134 54H122L146 100H130L156 152H52L78 100H62L86 54H74Z','#3F7A4C')+cN('M104 4L120 32Q104 40 88 32ZM80 66Q104 80 128 66L122 54H86ZM68 114Q104 132 140 114L132 100H76Z','#fff')+[[92,46],[114,60],[84,88],[122,94],[98,110],[72,138],[112,140],[138,136]].map(([x,y],k)=>cC(x,y,4,['#C8312B','#F7D774','#5B8FC7'][k%3])).join('')+cStar(104,4,9,'#F7D774')+cP('M96 152H112V190H96Z','#8A5A3B')+cN('M-460 204Q-330 188 -200 200Q-60 184 40 192Q90 180 156 194V212Q60 204 -40 216Q-180 206 -300 217Q-400 210 -460 218Z','#fff')+cL('M-460 204Q-330 188 -200 200Q-60 184 40 192Q90 180 156 194','#A9C4D8',1.6);
  else if(w)s=`<path d="M0 0H340V150H0Z" fill="var(--mus)"/>`+cN([...Array(12)].map((_,k)=>{const a=k*30/57.3,b=(k*30+15)/57.3;return `M90 90L${(90+Math.cos(a)*340).toFixed(0)} ${(90+Math.sin(a)*340).toFixed(0)}L${(90+Math.cos(b)*340).toFixed(0)} ${(90+Math.sin(b)*340).toFixed(0)}Z`}).join(''),'rgba(255,255,255,.28)')+cP('M-4 134H344V154H-4Z','var(--teal)');
  return s?`<svg class="hscene ${w?'wide':''}" viewBox="${v}" preserveAspectRatio="${w?'xMidYMax slice':'xMaxYMax meet'}" aria-hidden="true">${s}</svg>`:''}
 /* ================= напарники-звери: за звёзды и один за монеты ================= */
@@ -3844,18 +3858,20 @@ const moneyRow=n=>`<div class="mny">${money(n)}</div>${likeRow(n)}<p class="mut 
 function moneyMarks(root){if(root)root.querySelectorAll('[data-a=buy]').forEach(b=>{if(b.querySelector('.mn'))return;const n=eurN(prodInfo(b.dataset.id).p);if(n)b.insertAdjacentHTML('beforeend',`<small class="mn">${money(n)}</small>`)})}
 const eurN=p=>parseFloat(String(p).replace(/[^\d,]/g,'').replace(',','.'))||0;
 const eur=v=>Math.round(v)+' ⭐';
-function cartItems(){const a=[];if(prevTheme!==null&&!S.themes[prevTheme])a.push({id:'th'+prevTheme,n:t('theme')+' «'+L(THEMES[prevTheme])+'»',p:THEMES[prevTheme].p});
+function cartItems(){const a=[];if(prevTheme!==null&&!S.themes[prevTheme])a.push({id:'th'+prevTheme,n:t('theme')+' «'+L(THEMES[prevTheme])+'»',p:THEMES[prevTheme].p||THEMES[prevTheme].c+' '+CO,c:!THEMES[prevTheme].p});
  if(prevLuxAll&&!S.owned.lux)a.push({id:'lux',n:t('luxAll'),p:LUXALL});
  if(prevLux&&prevDec&&!prevLuxAll&&!luxOwned(prevDec)){const D=DECOR.find(x=>x.id===prevDec);a.push({id:'lux_'+prevDec,n:t('luxP')+' · '+L(D),p:luxP(prevDec)})}
  if(prevPack&&!S.owned[prevPack])a.push({id:prevPack,n:L(PACKS[prevPack]),p:PACKS[prevPack].p});return a}
-const cartTotal=()=>cartItems().reduce((s,x)=>s+eurN(x.p),0);
-function pbar(){let b=$('pbar');const it=cartItems();if(!it.length){if(b)b.remove();return}if(!b){b=document.createElement('div');b.id='pbar';document.body.appendChild(b)}
- b.innerHTML=`<span><small>${prevPack&&it.length===1?t('trying'):t('previewT')}</small><b>${it.map(x=>x.n).join(' + ')}</b></span><button class="btn sm y" data-a="${it.length>1?'buyall':'buy'}" data-id="${it[0].id}">${it.length>1?t('buy')+' · '+eur(cartTotal()):t('buy')+' · '+it[0].p}</button><button class="btn sm w" data-a="tprevx" aria-label="${t('close')}">✕</button>`}
+const starItems=()=>cartItems().filter(x=>!x.c),cartTotal=()=>starItems().reduce((s,x)=>s+eurN(x.p),0);
+function pbar(){let b=$('pbar');const it=cartItems();document.body.classList.toggle('haspb',!!it.length);if(!it.length){if(b)b.remove();return}if(!b){b=document.createElement('div');b.id='pbar';document.body.appendChild(b)}
+ requestAnimationFrame(()=>{const q=$('pbar');if(q)document.body.style.setProperty('--pbh',q.offsetHeight+'px')});
+ const co=it.find(x=>x.c),st=it.filter(x=>!x.c);
+ b.innerHTML=`<span><small>${prevPack&&it.length===1?t('trying'):t('previewT')}</small><b>${it.map(x=>x.n).join(' + ')}</b></span><span class="pbb">${co?`<button class="btn sm y" data-a="thcoin" data-v="${prevTheme}">${co.p}</button>`:''}${st.length?`<button class="btn sm y" data-a="${st.length>1?'buyall':'buy'}" data-id="${st[0].id}">${t('buy')} · ${st.length>1?eur(cartTotal()):st[0].p}</button>`:''}</span><button class="btn sm w" data-a="tprevx" aria-label="${t('close')}">✕</button>`}
 let NAVS=[],NAVBACK=false;
 function go(s,o){if(s!==screen&&!['map','season','intro'].includes(s))MSN=null;if(!NAVBACK&&s!==screen&&screen)NAVS.push({s:screen,o:sub});if(NAVS.length>20)NAVS.shift();NAVBACK=false;if(screen==='game'&&s!=='game'&&G&&G.t0){G.el=elapsed();G.t0=null;if(S.cur)S.cur.el=G.el}if(s!=='profile'&&s!=='shop')prevPack=null;screen=s;sub=o||{};render();window.scrollTo(0,0);if(sub.a)setTimeout(()=>{const e=$(sub.a);if(e)e.scrollIntoView({block:'start'})},30)}
 function toast(msg,ms){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),ms||2000)}
-function modal(html,cls){closeModal();document.querySelectorAll('.toast').forEach(x=>x.remove());const o=document.createElement('div');o.className='ov';o.id='ov';o.innerHTML=`<div class="mo ${cls||''}">${html}</div>`;moneyMarks(o);document.body.appendChild(o)}
-function closeModal(){const o=$('ov');if(o)o.remove()}
+function modal(html,cls){closeModal();document.querySelectorAll('.toast').forEach(x=>x.remove());const o=document.createElement('div');o.className='ov';o.id='ov';o.innerHTML=`<div class="mo ${cls||''}">${html}</div>`;moneyMarks(o);document.body.appendChild(o);document.body.classList.add('hasov')}
+function closeModal(){const o=$('ov');if(o)o.remove();document.body.classList.remove('hasov')}
 
 /* ================= screens ================= */
 const SCR={};
@@ -5016,7 +5032,7 @@ const adWarm=()=>{if(inTG&&gramOk())loadGram();if(inTG&&S.adOk===1)loadAds().the
 // AdsGram, вторая сеть: 67290 — за награду, int-67291 — между делами. Только для тех, кто согласился на обе сети (S.adV=2)
 const GRAM={r:'67290',i:'int-67291'};let gramSdk=null,gramOff=0;const gramCtl={};
 // пока AdsGram не одобрила блоки, она показывает игроку служебное окно «Block is not active». До одобрения сеть включена только по ссылке ?startapp=adsgram
-const GRAM_ON=false;let gramTest=false;try{gramTest=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe||{}).start_param==='adsgram'}catch(e){}
+const GRAM_ON=true;let gramTest=false;try{gramTest=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe||{}).start_param==='adsgram'}catch(e){}
 const gramOk=()=>(GRAM_ON||gramTest)&&S.adV===2&&S.adOk===1;
 const loadGram=()=>gramSdk||(gramSdk=new Promise(res=>{if(window.Adsgram)return res(true);
  const s=document.createElement('script');s.src='https://sad.adsgram.ai/js/sad.min.js';s.onload=()=>res(!!window.Adsgram);s.onerror=()=>{gramSdk=null;res(false)};document.head.appendChild(s)}));
@@ -5259,7 +5275,13 @@ async function pay(items){
 const AUTOADS=!!SHOP_API;
 // один раз спрашиваем про рекламу; после любого ответа игрок идёт туда, куда шёл
 function adAskOnce(cb){askAds();const iv=setInterval(()=>{if($('ov')&&$('ov').classList.contains('must'))return;clearInterval(iv);cb()},150)}
-function maybeAd(cb){if(AUTOADS&&(S.adOk===1?S.adV!==2:S.adOk!==0)&&!S.noAds&&S.wins>=ADFREE)adAskOnce(cb);else if(AUTOADS&&S.adOk===1&&S.adDue&&!S.noAds){S.adDue=false;if(!inTG){S.adPts=0;S.adTs=Date.now()}save();adCb=cb;showAd(false)}else cb()}
+function maybeAd(cb){if(AUTOADS&&(S.adOk===1?S.adV!==2:S.adOk!==0)&&!S.noAds&&S.wins>=ADFREE)adAskOnce(cb);else if(AUTOADS&&S.adOk===1&&S.adDue&&!S.noAds){S.adDue=false;if(!inTG){S.adPts=0;S.adTs=Date.now()}save();adCb=cb;showAd(false)}else if(chDue())chAsk(cb);else cb()}
+const CHAT4=[4,12];let chSeen=false;
+const chDone=()=>Object.keys(S.best).filter(k=>S.best[k]).length;
+const chDue=()=>!!TG_CHANNEL&&!S.chOpen&&!chSeen&&chDone()>=(CHAT4[S.chN|0]||1e9);
+function chAsk(cb){const ru=S.lang==='ru',n=S.chN|0;chSeen=true;S.chN=chDone()>=CHAT4[1]?2:n+1;save();
+ sheet(`<div class="chinv"><span class="chinvp">${petSVG(curPet()||'cat',{cls:'hop'})}</span><p><b>${ru?'У тебя настоящий талант сыщика!':'You have a real gift for this!'}</b><br>${ru?'Мы собрали в канале загадки, новости и новые дела. Он на английском. Заглянешь к нам? Будем очень рады 💛':'Our channel has puzzles, news and new cases. Would you like to drop by? We would love to see you 💛'}</p></div><div class="row2"><button class="btn sm y" data-a="chgo">${ru?'Загляну':'Sure'}</button><button class="btn sm w" data-a="mclose">${ru?'Не сейчас':'Not now'}</button></div>`);
+ const o=$('ov'),iv=setInterval(()=>{if(document.body.contains(o))return;clearInterval(iv);if(!$('ov'))cb()},150)}
 const A={
  go:d=>{if(d.tab)NAVS=[];if(d.s==='profile'&&screen==='profile'&&(d.g||d.t)){const y=window.scrollY;sub={t:d.t,g:d.g};render();window.scrollTo(0,y);return}go(d.s,{t:d.t,g:d.g})},
  back:()=>{if($('ov')){closeModal();return}while(NAVS.length){const p=NAVS.pop();if(p.s===screen||(screen==='game'&&p.s==='intro')||(p.s==='game'&&(!G||!S.cur)))continue;if(p.s==='game'){NAVBACK=true;G.t0=Date.now();go('game');return}NAVBACK=true;go(p.s,p.o);return}if(screen==='ach'||screen==='settings')go('profile');else if(screen==='intro'&&sub.quick)go('quick');else if(screen==='game'&&G.daily)go('dcase');else if(screen==='game'&&G.cfg&&G.cfg.event!==undefined)go('event');else if(screen==='game'&&G.quick)go('quick');else if(screen==='dcase')go('home');else go('home')},
@@ -5300,7 +5322,8 @@ const A={
   if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData){try{Telegram.WebApp.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent(txt));return}catch(e){}}
   try{if(navigator.share){await navigator.share({text:txt,url:link});return}}catch(e){return}
   try{await navigator.clipboard.writeText(txt+' '+link);toast(t('copied'))}catch(e){toast(txt)}},
- channel:()=>{try{TG.openTelegramLink(TG_CHANNEL)}catch(e){window.open(TG_CHANNEL)}},
+ chgo:()=>{closeModal();A.channel()},
+ channel:()=>{S.chOpen=1;save();try{TG.openTelegramLink(TG_CHANNEL)}catch(e){window.open(TG_CHANNEL)}},
  remind:()=>{if(S.rem)return remSet(false);const ru=S.lang==='ru';if(TG.requestWriteAccess&&(!TG.isVersionAtLeast||TG.isVersionAtLeast('6.9')))TG.requestWriteAccess(ok=>ok?remSet(true):toast(ru?'Без разрешения бот не сможет написать':'The bot cannot write without permission',3000));else remSet(true)},
  dplay:()=>{const k=today(),cfg=dailyCfg(k);if(S.cur&&S.cur.daily===k)return startGame({quick:true,cfg},S.cur);startGame({quick:true,cfg})},
  dfreeze:d=>{if(S.dc.fr>=3)return;if(S.coins<200){toast(t('coinsNot'));return}if(!d.ok)return confirmBuy({k:'dfreeze'},`<div class="bigic">${IC.ice}</div>`,t('freeze'),'200 '+CO);closeModal();S.coins-=200;S.dc.fr++;tune([600,900]);render()},
@@ -5331,7 +5354,7 @@ const A={
  <p class="mut" style="margin:10px 0 6px">${ru?'Шапочки к темам':'Theme hats'}</p><div class="pethats">${['noir','yard','cab','snow'].map(c=>petSVG(d.id,{th:c})).join('')}</div>
  ${own?`<button class="btn y" data-a="petset2" data-id="${d.id}">${ru?'Позвать в агентство':'Call to the agency'}</button>`:x.c?`<button class="btn y" data-a="petcoin" data-id="${d.id}">${t('buy')} · ${x.c} ${CO}</button>`:`<button class="btn y" data-a="buy" data-id="pet_${d.id}">${t('buy')} · ${x.p}</button>`}<button class="btn w" data-a="mclose">${t('close')}</button>`)},
  petset2:d=>{closeModal();A.petset(d)},
- petsay:(d,el)=>{const id=curPet();if(!id)return;const h=el.closest('.hero'),o=h.querySelector('.petsay');if(o)o.remove();const b=document.createElement('span');b.className='petsay home';b.textContent=PETS[id].say[PETN++%PETS[id].say.length][S.lang==='ru'?0:1];h.appendChild(b);el.classList.remove('hop1');void el.offsetWidth;el.classList.add('hop1');tune([620+Math.random()*200,880]);setTimeout(()=>b.remove(),3600)},
+ petsay:(d,el)=>{const id=curPet();if(!id)return;const h=el.closest('.hero'),o=h.querySelector('.petsay');if(o)o.remove();const b=document.createElement('span');b.className='petsay home';b.textContent=PETS[id].say[PETN++%PETS[id].say.length][S.lang==='ru'?0:1];const tg=h.querySelector('.tag');h.classList.add('talk');b.style.top=(tg.offsetTop-4)+'px';h.appendChild(b);el.classList.remove('hop1');void el.offsetWidth;el.classList.add('hop1');tune([620+Math.random()*200,880]);setTimeout(()=>{b.remove();if(!h.querySelector('.petsay'))h.classList.remove('talk')},3600)},
  anchor:d=>{const e=$(d.v);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},
  finale:d=>finale(+d.s),
  findone:()=>{closeModal();if(screen==='game')go('home');else render()},
@@ -5379,12 +5402,12 @@ const A={
  tprev:d=>{prevTheme=+d.v;render();if(MUS)musicOn();const th=THEMES[prevTheme],ru=S.lang==='ru';
   modal(`<div class="cfprev wide">${themePreview(prevTheme)}</div><h2>${L(th)}</h2>${th.d?`<p class="mut">${L(th.d)}</p>`:''}${stkRow(th.cls,'big')}<ul class="thf big">${L(th.f||{ru:[],en:[]}).map(x=>`<li>${x}</li>`).join('')}</ul>
   <div class="tdemo"><button class="btn sm w" data-a="tdemo" data-k="place">🔊 ${ru?'Звук «поставить»':'Placing sound'}</button><button class="btn sm w" data-a="tdemo" data-k="music">🎵 ${ru?'Музыка':'Music'}</button><button class="btn sm w" data-a="tdemo" data-k="win">✨ ${ru?'Эффект победы':'Victory effect'}</button></div>
-  <button class="btn y" data-a="mclose">👀 ${ru?'Смотреть тему по всей игре':'See it across the game'}</button><p class="mut" style="font-size:12px;margin:8px 0 0">${ru?'Пока открыт предпросмотр, тема видна на всех экранах — зайди в любое дело. Купить или закрыть — на плашке внизу.':'While previewing, the theme shows on every screen — open any case. Buy or close it from the bar at the bottom.'}</p>`)},
+  <button class="btn y" data-a="mclose">👀 ${ru?'Смотреть тему по всей игре':'See it across the game'}</button>${S.themes[prevTheme]?'':th.p?`<button class="btn w" data-a="buy" data-id="th${prevTheme}">${t('buy')} · ${th.p}</button>`:`<button class="btn w" data-a="thcoin" data-v="${prevTheme}">${t('buy')} · ${th.c} ${CO}</button>`}<p class="mut" style="font-size:12px;margin:8px 0 0">${ru?'Тема будет видна на всех экранах, зайди в любое дело. Закончить просмотр можно крестиком на полосе с ценой.':'The theme will show on every screen, so open any case. To stop, tap the cross on the price bar.'}</p>`)},
  tdemo:d=>{if(d.k==='place'){sfx('place');const b=document.querySelector('.tdemo');if(b){const r=b.getBoundingClientRect(),p=document.createElement('span');p.setAttribute('data-c','demo');p.style.cssText=`position:absolute;left:${r.left+r.width/2+scrollX-20}px;top:${r.top+scrollY-30}px;width:40px;height:40px`;document.body.appendChild(p);burst('demo');setTimeout(()=>p.remove(),1200)}}
   else if(d.k==='music'){S.set.music=true;S.set.sound=true;musicOn()}else{sfx('stamp');setTimeout(()=>sfx('win'),150);const c=thCls(),np=document.createElement('div');winFxDemo(c)}},
  tprevx:()=>{prevTheme=null;prevLux=false;prevLuxAll=false;prevDec=null;prevPack=null;render()},
- buyall:()=>modal(`<h2>${payLive()?t('cfT'):t('buyT')}</h2><p>${cartItems().map(x=>x.n+' — '+x.p).join('<br>')}</p><p><b>${t('total')}: ${eur(cartTotal())}</b></p>${moneyRow(cartTotal())}<p class="mut">${payNote()}</p>${waiveBox()}<button class="btn y" data-a="buyallok">${t('buy')}</button><button class="btn w" data-a="mclose">${t('cancel')}</button>`),
- buyallok:()=>{if(payLive())return waiveOk()&&pay(cartItems().map(x=>x.id));cartItems().forEach(x=>BUY[x.id]());prevTheme=null;prevLux=false;prevLuxAll=false;prevDec=null;prevPack=null;closeModal();tune([600,900]);toast(t('bought'));render()},
+ buyall:()=>modal(`<h2>${payLive()?t('cfT'):t('buyT')}</h2><p>${starItems().map(x=>x.n+' — '+x.p).join('<br>')}</p><p><b>${t('total')}: ${eur(cartTotal())}</b></p>${moneyRow(cartTotal())}<p class="mut">${payNote()}</p>${waiveBox()}<button class="btn y" data-a="buyallok">${t('buy')}</button><button class="btn w" data-a="mclose">${t('cancel')}</button>`),
+ buyallok:()=>{if(payLive())return waiveOk()&&pay(starItems().map(x=>x.id));starItems().forEach(x=>BUY[x.id]());prevTheme=null;prevLux=false;prevLuxAll=false;prevDec=null;prevPack=null;closeModal();tune([600,900]);toast(t('bought'));render()},
  tscr:(d,el)=>{const sc=$('tray');sc.scrollBy({left:+d.d*200,behavior:'smooth'})},
  scrl:(d,el)=>{const sc=el.parentElement.querySelector('.sc');sc.scrollBy({left:+d.d*180,behavior:'smooth'})},
  avset:d=>{const k=d.k,v=NUMK.includes(k)?+d.v:d.v;pushAv();
@@ -5456,7 +5479,7 @@ if(inTG){
  function chatWatch(){if(u.allows_write_to_pm)return;const t0=Date.now();const iv=setInterval(()=>{
   if(S.chatOk||(S.chatN|0)>=2)return clearInterval(iv);
   // первый раз — на главной после обучения, второй — когда раскрыто ещё хотя бы одно дело
-  if(screen!=='home'||$('ov')||TOUR||document.hidden||Date.now()-t0<6000||!(S.tour&&S.tour.home)||(S.chatN&&(S.wins|0)<=(S.chatW|0)))return;chatAsk()},1500)}
+  if(screen!=='home'||chSeen||$('ov')||TOUR||document.hidden||Date.now()-t0<6000||!(S.tour&&S.tour.home)||(S.chatN&&(S.wins|0)<=(S.chatW|0)))return;chatAsk()},1500)}
  A.chatadd=()=>{closeModal();const ru=S.lang==='ru';
   const open=()=>{try{TG.openTelegramLink(BOT+'?start=chat')}catch(e){}};
   const done=()=>shopApi('/hello',{}).then(d=>{if(!d||!d.ok)throw 0;S.chatOk=1;save();if(screen==='settings')render();toast(ru?'Готово! Игра теперь в списке чатов':'Done! The game is in your chat list',3500)}).catch(open);
