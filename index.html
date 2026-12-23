@@ -1029,6 +1029,9 @@ body.calm .chp{bottom:8px;opacity:.9}body.calm .chp:nth-of-type(n+4){display:non
 .j-cool{animation:jco 1.6s ease-in-out infinite}@keyframes jco{0%,60%,100%{transform:none}30%{transform:translateY(3px) scaleY(.94)}}
 
 body.adsoff #sh-noads,body.adsoff #sh-noads+.prod,body.adsoff .shopnav [data-v=sh-noads],body.adsoff .set:has([data-anchor=sh-noads]),body.adsoff [data-a=ad],body.adsoff .prod.adh,body.adsoff .card.nextc:has([data-a=adcoup]){display:none!important}
+body.ingame:not(.hasov) .toast{top:calc(70px + var(--sat))!important;bottom:auto}
+.toast{width:max-content;max-width:min(92vw,440px);box-sizing:border-box}
+.cheer{height:132px}.chfig{height:124px;width:88px}
 body.hasov #pbar{display:none}
 body.haspb:not(.ingame) main{padding-bottom:calc(176px + var(--sab))}body.haspb.ingame main{padding-top:calc(var(--pbh,70px) + 18px)}
 body.haspb:not(.hasov):not(.ingame) .toast{bottom:calc(164px + var(--sab))}
@@ -2829,7 +2832,7 @@ const TRO={
  burnt:`<path d="M7 7 H33 V26 L28 33 L22 29 L16 34 L7 28Z" fill="#5a524c" stroke="${K}" stroke-width="2"/><path d="M14 14 q6 -4 10 2" stroke="#E07B39" stroke-width="2" fill="none"/><path d="M18 12 l2 -2" stroke="#F5ECD7" stroke-width="1.6"/>`
 };
 const TROPHY=['key','note','music','book','photo','ring','button','note','note','crate','chip','note','note','brooch','ticket','note','card','photo','book','letter','map','quote','note','badge','frame','stars','suspect','note','prints','cipher','note','book','bar','burnt','quote','badge'];
-const troSVG=i=>`<svg viewBox="0 0 40 40">${TRO[TROPHY[i]]||TRO.note}</svg>`;
+const troSVG=i=>{const x=troSVG0(i);return S.lang==='ru'?x:x.replace('>Д.<','>D.<').replace('13=Д','13=D')},troSVG0=i=>`<svg viewBox="0 0 40 40">${TRO[TROPHY[i]]||TRO.note}</svg>`;
 
 const PLI={
  door:`<rect x="12" y="6" width="16" height="28" rx="1" fill="#7B2C2C" stroke="${K}" stroke-width="2"/><circle cx="24" cy="21" r="1.6" fill="#E3A83B"/><text x="20" y="16" text-anchor="middle" font-size="7" font-weight="800" fill="#E3A83B">13</text>`,
@@ -3228,12 +3231,12 @@ Object.assign(TX.ru,{mEr:'Ластик',redo2:'Вперёд',detT:'Детект�
  detD:(w,m)=>w?`Не на своих местах: <b>${w} из ${m}</b>. Кто именно — детектор не скажет.`:`Все ${m} расставленных стоят верно. Продолжай!`,
  detNone:'Сначала поставь хотя бы одного персонажа',detLeft:'Осталось проверок в этом деле',detOut:'Проверки в этом деле закончились',
  rsQ:'Начать дело заново?',rsD:'Все расставленные персонажи, крестики и заметки пропадут. Время, подсказки и ошибки сохранятся.',rsYes:'Да, начать заново',
- allIn:'Все на местах — можно раскрывать дело!',erEmpty:'Здесь нечего стирать'});
+ allIn:'Все на местах — можно раскрывать дело!',allBad:'Двое стоят в одном ряду или колонке. Проверь, прежде чем раскрывать',erEmpty:'Здесь нечего стирать'});
 Object.assign(TX.en,{mEr:'Eraser',redo2:'Redo',detT:'Error detector',det:'Check',helpS:'Rules',
  detD:(w,m)=>w?`Not in their places: <b>${w} of ${m}</b>. The detector won't say who.`:`All ${m} placed people are right. Keep going!`,
  detNone:'Place at least one person first',detLeft:'Checks left in this case',detOut:'No checks left in this case',
  rsQ:'Restart this case?',rsD:'All placed people, crosses and notes will be cleared. Time, hints and mistakes stay.',rsYes:'Yes, restart',
- allIn:'Everyone is placed — you can solve the case!',erEmpty:'Nothing to erase here'});
+ allIn:'Everyone is placed — you can solve the case!',allBad:'Two people share a row or a column. Check before you solve',erEmpty:'Nothing to erase here'});
 Object.assign(TX.ru,{sMusic:'Музыка',sSfx:'Звуковые эффекты',sVib:'Вибрация',sDark:'Тёмная тема',sGame:'Игра',sLook:'Оформление',sSound:'Звук и вибрация',sBuy:'Покупки',sAcc:'Аккаунт',sHelp:'Поддержка и правила',
  autoXD:'Когда ставишь персонажа, игра сама ставит светлые крестики в его ряду и колонке: там больше никого быть не может. Твои собственные крестики (инструмент «Крестик») — красные.',
  hlCon:'Подсвечивать конфликты',hlConD:'Двое в одном ряду или колонке подсвечиваются красным.',hlBad:'Подсвечивать противоречия',hlBadD:'Улика, которую нарушает твоя расстановка, выделяется красным.',hlVar:'Подсветка вариантов',hlVarD:'Для выбранного персонажа светятся клетки, подходящие под его улики. Сильно упрощает игру.',
@@ -3882,7 +3885,7 @@ SCR.home=()=>{migAv();
  return `<section class="hero ${curPet()?'haspet':''} ${isLux()&&activeDecor()?'lux-'+activeDecor().p:''}">${heroScene(thCls())}${petHome()}<button class="herofig" data-a="go" data-s="profile" aria-label="${t('profile')}">${fullBody(curAv())}</button><div class="logo">Clocked</div><div style="font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin:-6px 0 6px">${S.lang==='ru'?'Детективное агентство':'Detective Agency'}</div><div class="tag">${t('tag')}</div>
  <div class="suspects">${pz.sol.map((_,p)=>p===pz.victim?'':pav(pz,p)).join('')}</div>
  ${allDone?`<button class="btn y casebtn" data-a="go" data-s="dcase"><span>${ru?'Все сезоны раскрыты!':'All seasons solved!'}<small>${ru?'Сыграть дело дня':'Play the case of the day'}</small></span></button>`:`<button class="btn y casebtn" data-a="open" data-l="${lv}"><span>${t('case')} №${lv} · «${L({ru:pz.story.t[0],en:pz.story.t[1]})}»<small>${ru?'Сезон':'Season'} ${sea+1} · ${L(ACTS[ch])}</small></span></button>`}
- ${S.cur&&!S.cur.quick&&S.cur.l===lv&&S.cur.place.some(c=>c>=0)?`<div class="hcont"><button class="btn sm y" data-a="homecont">▶ ${t('contCase')} · </button><button class="btn sm w" data-a="homenew">↺ ${t('newCase')}</button></div>`:''}
+ ${S.cur&&!S.cur.quick&&S.cur.l===lv&&S.cur.place.some(c=>c>=0)?`<div class="hcont"><button class="btn sm y" data-a="homecont">▶ ${t('contCase')}</button><button class="btn sm w" data-a="homenew">↺ ${t('newCase')}</button></div>`:''}
  ${allDone?'':`<div class="hb">${dbadge(pz.diff)}</div>`}</section>
 ${finW>=0?`<button class="fincard" data-a="finale" data-s="${finW}"><span class="fina">${avatar(whoAv(SEASONS[finW].who,finW))}</span><span><b>${ru?'Финал сезона':'Season finale'} ${finW+1}</b><small>${ru?'Развязка, итоги и награда ждут тебя':'The ending, your results and a reward are waiting'}</small></span><span class="chev">›</span></button>`:''}
 ${S.cur&&S.cur.quick&&S.cur.place.some(c=>c>=0)?`<div class="card unf"><span><b>${t('unfin')}</b><span class="mut">${S.cur.daily?t('dcase'):t('quickCase')} · ${dname(S.cur.cfg.diff)} · ${S.cur.place.filter(c=>c>=0).length}/${S.cur.place.length} ${t('placed')}</span></span><div class="row2"><button class="btn sm y" data-a="homecont">▶ ${t('contCase')}</button><button class="btn sm w" data-a="homedrop">${t('newCase')}</button></div></div>`:''}
@@ -4072,7 +4075,7 @@ const pzSig=pz=>{let h=7;for(const ch of JSON.stringify([pz.sol,pz.furn,pz.clues
 function saveCur(){S.cur={sig:pzSig(G.pz),el:elapsed(),daily:G.daily,quick:G.quick,cfg:G.cfg,l:G.l,place:G.place,xs:G.xs,pen:G.pen,hints:G.hints,wrongs:G.wrongs,struck:G.struck,det:G.det||0,hs:G.hs||{}};save()}
 function refreshCluesQuiet(){const c=$('clues');if(c){c.innerHTML=cluesHTML();requestAnimationFrame(drawStrings)}}
 function clueBroken(cl){if(!G||cl.ts)return false;const pz=G.pz;if(cl.q===undefined){const c=G.place[cl.p];if(c<0||cl.t==='alone')return false;return !Engine.clueOk(pz,cl,c)}const a=G.place[cl.p],b=G.place[cl.q];if(a<0||b<0)return false;return !Engine.binaryOk(pz,cl,a,b)}
-function refreshGame(){if(G.hint&&((G.hint.p>=0&&(G.sel!==G.hint.p||G.place[G.hint.p]!==G.hint.at))||(G.hint.x!==undefined&&!G.xs.includes(G.hint.x))))hintClear();drawBoard();$('tray').innerHTML=tray();const tl=$('tools');if(tl)tl.innerHTML=toolsHTML();const ct=$('ctl');if(ct)ct.innerHTML=ctlHTML();const pz=G.pz,all=G.place.every(c=>c>=0),b=document.querySelector('.reveal');b.disabled=!all;b.classList.toggle('ready',all);b.textContent=all?t('reveal'):t('placeAll')+' · '+G.place.filter(c=>c>=0).length+'/'+pz.n;if(all&&!G.allT){G.allT=1;toast(t('allIn'),2200)}if(!all)G.allT=0;if(S.set.hlBad)refreshCluesQuiet();saveCur()}
+function refreshGame(){if(G.hint&&((G.hint.p>=0&&(G.sel!==G.hint.p||G.place[G.hint.p]!==G.hint.at))||(G.hint.x!==undefined&&!G.xs.includes(G.hint.x))))hintClear();drawBoard();$('tray').innerHTML=tray();const tl=$('tools');if(tl)tl.innerHTML=toolsHTML();const ct=$('ctl');if(ct)ct.innerHTML=ctlHTML();const pz=G.pz,all=G.place.every(c=>c>=0),b=document.querySelector('.reveal');b.disabled=!all;b.classList.toggle('ready',all);b.textContent=all?t('reveal'):t('placeAll')+' · '+G.place.filter(c=>c>=0).length+'/'+pz.n;const nn=pz.n,two=all&&(new Set(G.place.map(c=>Math.floor(c/nn))).size<nn||new Set(G.place.map(c=>c%nn)).size<nn),st=two?2:1;if(all&&G.allT!==st){G.allT=st;toast(t(two?'allBad':'allIn'),two?3500:2200)}if(!all)G.allT=0;if(S.set.hlBad)refreshCluesQuiet();saveCur()}
 function refreshClues(){$('clues').innerHTML=cluesHTML();requestAnimationFrame(drawStrings);saveCur()}
 
 SCR.agency=()=>{
@@ -4080,9 +4083,9 @@ SCR.agency=()=>{
  return `<h1>${t('agencyT')}</h1><p class="mut" style="margin:4px 0 12px">${t('agencyD')}</p>
  <div class="card namecard">${S.tasks.sign!==undefined?`<span><span class="mut">${t('signName')}</span><b>${esc(nm)}</b></span><button class="btn sm w" data-a="rename">${IC.edit}</button>`:`<span class="mut">${t('signHint')}</span>`}</div>
  <div class="sec" style="margin:0 0 6px">${S.lang==='ru'?'Комнаты агентства':'Agency rooms'} <small class="mut">${S.lang==='ru'?'листай →':'swipe →'}</small></div>${roomsStrip(nm)}
- ${staffHTML()}
  ${nt?`<div class="card nextc"><span><small class="mut">${t('nextItem')}</small><b>${L(nt)}</b></span><button class="btn sm ${S.stars>=nt.c?'y':'w'}" data-a="task" data-id="${nt.id}">${nt.c} ${IC.coup.replace('<svg','<svg width="18" height="18"')}</button></div>`:''}
  ${nt?adCoupCard():''}
+ ${staffHTML()}
  <div class="sec" style="margin-top:4px">${t('styleAll')}</div><div class="chips" style="margin-bottom:12px">${STYLES.map((s,i)=>`<button class="chip stc" data-a="styleall" data-v="${i}">${swatch(s)}${L(s)}</button>`).join('')}</div>
  <div class="task"><span class="tx">${t('walls')}</span><button class="btn sm w" data-a="stylepick" data-id="room">${swatch(STYLES[S.tasks.room|0])} ${L({ru:MODELS.wall[S.tvar.wall|0][0],en:MODELS.wall[S.tvar.wall|0][1]})}</button></div>
  ${itemsOf(curRoom()).map(x=>{const dn=S.tasks[x.id]!==undefined;return `<div class="task ${dn?'dn':''}"><span class="tx">${dn?'✓ ':''}${L(x)}</span>${dn?`<button class="btn sm w" data-a="stylepick" data-id="${x.id}">${swatch(STYLES[S.tasks[x.id]|0])} ${modelName(curRoom(),x.id,S.tvar[x.id])}</button>`:`<button class="btn sm ${S.stars>=x.c&&nt&&x.id===nt.id?'y':'w'}" data-a="task" data-id="${x.id}" ${nt&&x.id===nt.id?'':'disabled'}>${x.c} ${IC.coup.replace('<svg','<svg width="18" height="18"')}</button>`}</div>`}).join('')}
@@ -4240,7 +4243,7 @@ function randomAv(gg){
  return a;
 }
 const srow=(inner,cls)=>`<div class="srow ${cls||''}"><button class="sar" data-a="scrl" data-d="-1" aria-label="‹">‹</button><div class="sc">${inner}</div><button class="sar" data-a="scrl" data-d="1" aria-label="›">›</button></div>`;
-const OWNB=`<span class="ownb" title="куплено">${IC.coin}</span>`;
+const OWNB=`<span class="ownb" title="✓">${IC.coin}</span>`;
 function optFace(tab,o,prev){
  if(tab==='top')return `<span class="sw" style="background:${TOPS[o.v]}"></span>`;
  if(tab==='botc')return `<span class="sw" style="background:${BOTC[o.v]}"></span>`;
@@ -4909,7 +4912,7 @@ function win(){
  const ru=S.lang==='ru';
  const fm=pfem(pz,m),cul=L(CRIME[pz.crime].cul),caught=ru?(fm?'ПОЙМАНА':'ПОЙМАН'):'CAUGHT',dd=new Date(),MN=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
  const caseLbl=G.daily?t('dcase'):G.cfg&&G.cfg.event!==undefined?L(EV)+' · '+(ru?'папка':'file')+' №'+(G.cfg.event+1):q?t('quickCase'):t('case')+' №'+l;
- const ag=S.agencyName?(ru?`Агентство «${S.agencyName}»`:`${S.agencyName} agency`):(ru?'Агентство Clocked':'Clocked Agency');
+ const ag=S.agencyName&&!['Агентство','Agency',t('agencyDefault')].includes(S.agencyName)?(ru?`Агентство «${S.agencyName}»`:`${S.agencyName} agency`):(ru?'Агентство Clocked':'Clocked Agency');
  modal(`<div class="flash"></div><div class="np">
  <div class="npm"><span>${ru?'Экстренный выпуск':'Extra edition'}</span><b>${ru?'Вечерний Clocked':'The Clocked Evening'}</b><span>${ru?`${dd.getDate()} ${MN[dd.getMonth()]} · цена 3 коп.`:`${dd.toLocaleDateString('en-GB',{day:'numeric',month:'long'})} · price 2d`}</span></div>
  <div class="nph"><span>${cul}</span><span>${caught}!</span></div>
@@ -4922,11 +4925,11 @@ function win(){
  ${G.cmbN>=2?`<div class="combo">🔥 ${ru?`Серия без ошибок: ${G.cmbN} подряд · монеты ×${G.mult}`:`Clean streak: ${G.cmbN} in a row · coins ×${G.mult}`}</div>`:G.cmbN===1?`<div class="combo soft">🔥 ${ru?'Следующее дело без ошибок — монеты ×1,25':'Next case without mistakes — coins ×1.25'}</div>`:''}
  <div class="rew"><span class="pill">${IC.coin}+${coins}</span>${!q&&cpn>0?`<span class="pill">${IC.coup}+${cpn}</span>`:''}</div>
  ${coins>1&&rwLeft('dbl')?`<button class="btn t" data-a="addbl">▶ ${ru?'Удвоить монеты':'Double the coins'}: ${coins} → ${coins*2}</button>`:''}
+ ${G.daily?`<button class="btn" data-a="mgo" data-s="dcase">${t('dcase')}</button>`:G.cfg&&G.cfg.event!==undefined?`<button class="btn" data-a="mgo" data-s="event">${L(EV)}</button>`:q?`<button class="btn" data-a="qagain">${t('again')}</button>`:l%PER===0?`<button class="btn y" data-a="finale" data-s="${seaOf(l)}">${ru?'Смотреть финал сезона':'Watch the season finale'}</button>`:l<LEVELS?`<button class="btn" data-a="nextcase" data-l="${l+1}">${t('next')}</button>`:''}
  ${rkUp?`<div class="rankup">${rankBadge(rkA.i)}<span><small>${ru?'Новое звание!':'New rank!'}</small><b>${rkA.name}</b></span></div>`:`<div class="wrank">${rankHTML()}</div>`}
  ${G.evR?`<div class="wach evwin">${SEAL}<b>+${G.evR.g} ${ru?(G.evR.g>1?'печати':'печать'):(G.evR.g>1?'seals':'seal')}</b>${G.evR.msg?`<small>🎁 ${G.evR.msg}</small>`:''}</div>`:''}
  ${achN.length?`<div class="wach">${achN.map(a=>`<span>🏅 ${L(a)}</span>`).join('')}<small>${ru?'Забери награду в профиле':'Claim the reward in your profile'}</small></div>`:''}
  <details class="wstory" ${sty&&sty.x?'open':''}><summary>${ru?'Читать статью целиком':'Read the full story'}</summary><p>${txt}</p></details>
- ${G.daily?`<button class="btn" data-a="mgo" data-s="dcase">${t('dcase')}</button>`:G.cfg&&G.cfg.event!==undefined?`<button class="btn" data-a="mgo" data-s="event">${L(EV)}</button>`:q?`<button class="btn" data-a="qagain">${t('again')}</button>`:l%PER===0?`<button class="btn y" data-a="finale" data-s="${seaOf(l)}">${ru?'Смотреть финал сезона':'Watch the season finale'}</button>`:l<LEVELS?`<button class="btn" data-a="nextcase" data-l="${l+1}">${t('next')}</button>`:''}
  <div class="wbtns"><button class="btn w" data-a="replay">${IC.redo} ${ru?'Играть снова':'Play again'}</button><button class="btn w" data-a="share">${IC.share||'↗'} ${ru?'Поделиться':'Share'}</button></div>
  <button class="btn k" data-a="explain">${IC.bulb} ${t('expl')}</button>
  <div class="wbtns">${q?'':`<button class="btn w" data-a="mgo" data-s="season">${t('season')}</button>`}
@@ -5536,7 +5539,7 @@ const TOURS={
   ['#hud .pill:nth-of-type(1)',{ru:'Жизни. Одна сгорает, только если раскрыть дело с ошибкой. Восстанавливаются сами.',en:'Lives. You only lose one when you solve a case with a mistake. They refill on their own.'}],
   ['#hud .pill:nth-of-type(2)',{ru:'Монеты — за раскрытые дела. На них можно купить подсказки и вещи для детектива.',en:'Coins — for solved cases. Spend them on hints and items for your detective.'}],
   ['#hud .pill:nth-of-type(3)',{ru:'Купоны дают за сюжетные дела: за 3 звезды — два, иначе один. На них ты обставляешь своё агентство.',en:'Story cases give coupons: two for 3 stars, otherwise one. You use them to furnish your agency.'}],
-  ['.fold.f-day',{ru:'В этой папке всё на сегодня: дело дня, задания и награда за вход. Нажми, чтобы открыть.',en:'This folder holds everything for today: the case of the day, tasks and a login reward. Tap to open.'}],
+  ['.fold.f-day',{ru:'В этой папке всё на сегодня: дело дня, задания и награда за вход. Открывается по нажатию.',en:'This folder holds everything for today: the case of the day, tasks and a login reward. It opens with a tap.'}],
   ['.fold.f-side',{ru:'А здесь дела вне сюжета: быстрая игра и праздничные события. Можно играть, когда хочется.',en:'And here are cases outside the story: quick play and holiday events. Play them whenever you like.'}],
   ['#nav [data-s=agency]',{ru:'Агентство: трать купоны на мебель и обставляй офис.',en:'Agency: spend coupons on furniture and decorate your office.'}],
   ['#nav [data-s=profile]',{ru:'Профиль: здесь твой детектив — одевай его и меняй внешность.',en:'Profile: your detective — dress them up and change their look.'}]
@@ -5574,6 +5577,7 @@ function tourStep(){
  const b=document.createElement('div');b.className='tourbub';
  b.innerHTML=`<span class="tarrow"></span><div class="tin"><p>${L(txt)}</p><div class="trow"><small>${TOUR.i+1} / ${steps.length}</small><button class="btn sm w" data-a="tourskip">${S.lang==='ru'?'Пропустить':'Skip'}</button><button class="btn sm y" data-a="tournext">${TOUR.i+1<steps.length?(S.lang==='ru'?'Далее':'Next'):(S.lang==='ru'?'Понятно!':'Got it!')}</button></div></div>`;
  document.body.append(ov,hl,b);
+ ov.onclick=e=>{const q=hl.getBoundingClientRect();if(!TOUR||e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom)return;if(sel.includes('casebtn')||sel.includes('data-a=open')){TOUR.done=null;tourEnd();const c=document.querySelector('.casebtn');if(c)c.click()}else A.tournext()};
  const my=TOUR;
  const place=()=>{
   if(TOUR!==my||!el.isConnected)return;
