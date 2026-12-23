@@ -4712,7 +4712,9 @@ function adPreload(n=0){
 const adWarm=()=>{if(inTG&&gramOk())loadGram();if(inTG&&S.adOk===1)loadAds().then(ok=>ok&&adPreload())};
 // AdsGram, вторая сеть: 67290 — за награду, int-67291 — между делами. Только для тех, кто согласился на обе сети (S.adV=2)
 const GRAM={r:'67290',i:'int-67291'};let gramSdk=null,gramOff=0;const gramCtl={};
-const gramOk=()=>S.adV===2&&S.adOk===1;
+// пока AdsGram не одобрила блоки, она показывает игроку служебное окно «Block is not active». До одобрения сеть включена только по ссылке ?startapp=adsgram
+const GRAM_ON=false;let gramTest=false;try{gramTest=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe||{}).start_param==='adsgram'}catch(e){}
+const gramOk=()=>(GRAM_ON||gramTest)&&S.adV===2&&S.adOk===1;
 const loadGram=()=>gramSdk||(gramSdk=new Promise(res=>{if(window.Adsgram)return res(true);
  const s=document.createElement('script');s.src='https://sad.adsgram.ai/js/sad.min.js';s.onload=()=>res(!!window.Adsgram);s.onerror=()=>{gramSdk=null;res(false)};document.head.appendChild(s)}));
 const gramGet=reward=>{const id=reward?GRAM.r:GRAM.i;if(!gramCtl[id]){const c=window.Adsgram.init({blockId:id}),o=gramCtl[id]={c,on:0,none:0};
