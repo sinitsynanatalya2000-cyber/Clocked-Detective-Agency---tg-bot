@@ -5067,7 +5067,8 @@ function realAd(reward){
   const sec=(Date.now()-t0)/1e3;return x?x.reward_event_type==='valued'&&(x.event_type==='click'||sec>=ADSEC):sec>=15};
  const mon=async()=>{if(!reward&&!adReady)throw 0;for(let i=0;;i++)try{return await once()}catch(e){if(!reward||i>=2)throw e;await wait(1500*(i+1))}};
  let net='mon';const use=async(n,f)=>{adBusy=Date.now();net=n;return f()},gram=()=>gramShow(!!reward);
- const run=async()=>{const first=gOn&&S.adNet!=='gram';if(gOn)S.adNet=first?'gram':'mon';
+ const run=async()=>{if(gramTest){try{return await use('gram',gram)}catch(e){toast('AdsGram: '+(ru?'ролика нет':'no ad')+' ('+(e&&e.message||'?')+')',6000);throw e}}
+  const first=gOn&&S.adNet!=='gram';if(gOn)S.adNet=first?'gram':'mon';
   if(first)try{return await use('gram',gram)}catch(e){return use('mon',mon)}
   try{return await use('mon',mon)}catch(e){if(!gramOk()||(!reward&&!gOn))throw e;return use('gram',gram)}};
  run().then(full=>{adBusy=0;tk(full?'c:ad_ok':'c:ad_early');tk('c:ad_'+net);if(!reward){S.adPts=0;S.adTs=Date.now();save()}
@@ -5276,12 +5277,21 @@ const AUTOADS=!!SHOP_API;
 // один раз спрашиваем про рекламу; после любого ответа игрок идёт туда, куда шёл
 function adAskOnce(cb){askAds();const iv=setInterval(()=>{if($('ov')&&$('ov').classList.contains('must'))return;clearInterval(iv);cb()},150)}
 function maybeAd(cb){if(AUTOADS&&(S.adOk===1?S.adV!==2:S.adOk!==0)&&!S.noAds&&S.wins>=ADFREE)adAskOnce(cb);else if(AUTOADS&&S.adOk===1&&S.adDue&&!S.noAds){S.adDue=false;if(!inTG){S.adPts=0;S.adTs=Date.now()}save();adCb=cb;showAd(false)}else if(chDue())chAsk(cb);else cb()}
-const CHAT4=[4,12];let chSeen=false;
+const CHAT4=[4,12];let chSeen=false,chWait=false;
 const chDone=()=>Object.keys(S.best).filter(k=>S.best[k]).length;
-const chDue=()=>!!TG_CHANNEL&&!S.chOpen&&!chSeen&&chDone()>=(CHAT4[S.chN|0]||1e9);
-function chAsk(cb){const ru=S.lang==='ru',n=S.chN|0;chSeen=true;S.chN=chDone()>=CHAT4[1]?2:n+1;save();
- sheet(`<div class="chinv"><span class="chinvp">${petSVG(curPet()||'cat',{cls:'hop'})}</span><p><b>${ru?'У тебя настоящий талант сыщика!':'You have a real gift for this!'}</b><br>${ru?'Мы собрали в канале загадки, новости и новые дела. Он на английском. Заглянешь к нам? Будем очень рады 💛':'Our channel has puzzles, news and new cases. Would you like to drop by? We would love to see you 💛'}</p></div><div class="row2"><button class="btn sm y" data-a="chgo">${ru?'Загляну':'Sure'}</button><button class="btn sm w" data-a="mclose">${ru?'Не сейчас':'Not now'}</button></div>`);
+// приглашаем после 4-го и 12-го дела. Канал открыт, но подписки нет — напомним один раз через 2 дела
+const chBack=()=>S.chOpen&&!S.chRe&&chDone()>=(S.chOpenAt??(S.chOpenAt=chDone()))+2;
+const chDue=()=>!!TG_CHANNEL&&!S.chSub&&!chSeen&&(chBack()||chDone()>=(CHAT4[S.chN|0]||1e9));
+// подписан ли игрок: true / false, null — сервер не ответил
+const chCheck=()=>!payLive()?Promise.resolve(null):Promise.race([shopApi('/sub',{}).then(d=>typeof d.sub==='boolean'?d.sub:null).catch(()=>null),new Promise(z=>setTimeout(()=>z(null),1800))]).then(x=>{if(x===true&&!S.chSub){S.chSub=1;save()}return x});
+function chAsk(cb){if(chWait)return;chWait=true;chCheck().then(sub=>{chWait=false;
+ // подписан — не беспокоим; сервер молчит, а канал уже открывали — тоже
+ if(sub||(sub===null&&S.chOpen)||$("ov")){chSeen=true;return cb()}chShow(cb)})}
+function chShow(cb){const ru=S.lang==='ru',n=S.chN|0,back=chBack();chSeen=true;if(back)S.chRe=1;if(chDone()>=(CHAT4[n]||1e9))S.chN=chDone()>=CHAT4[1]?2:n+1;save();
+ sheet(`<div class="chinv"><span class="chinvp">${petSVG(curPet()||'cat',{cls:'hop'})}</span><p><b>${back?(ru?'Канал всё ещё ждёт тебя':'The channel still awaits you'):(ru?'У тебя настоящий талант сыщика!':'You have a real gift for this!')}</b><br>${back?(ru?'Похоже, он закрылся раньше, чем удалось подписаться. Там загадки и новые дела на английском. Заглянешь ещё раз? 💛':'It looks like it closed before you could join. Puzzles and new cases are waiting. Would you like another look? 💛'):(ru?'Мы собрали в канале загадки, новости и новые дела. Он на английском. Подпишешься? Будем очень рады 💛':'Our channel has puzzles, news and new cases. Would you like to join? We would love to see you 💛')}</p></div><div class="row2"><button class="btn sm y" data-a="chgo">${ru?'Загляну':'Sure'}</button><button class="btn sm w" data-a="mclose">${ru?'Не сейчас':'Not now'}</button></div>`);
  const o=$('ov'),iv=setInterval(()=>{if(document.body.contains(o))return;clearInterval(iv);if(!$('ov'))cb()},150)}
+// вернулся из канала: если подписка есть, благодарим
+let chWent=0;document.addEventListener('visibilitychange',()=>{if(document.hidden||!chWent||S.chSub)return;chWent=0;setTimeout(()=>chCheck().then(x=>{if(x)toast(S.lang==='ru'?'Спасибо, что ты с нами в канале 💛':'Thank you for joining our channel 💛',3500)}),700)});
 const A={
  go:d=>{if(d.tab)NAVS=[];if(d.s==='profile'&&screen==='profile'&&(d.g||d.t)){const y=window.scrollY;sub={t:d.t,g:d.g};render();window.scrollTo(0,y);return}go(d.s,{t:d.t,g:d.g})},
  back:()=>{if($('ov')){closeModal();return}while(NAVS.length){const p=NAVS.pop();if(p.s===screen||(screen==='game'&&p.s==='intro')||(p.s==='game'&&(!G||!S.cur)))continue;if(p.s==='game'){NAVBACK=true;G.t0=Date.now();go('game');return}NAVBACK=true;go(p.s,p.o);return}if(screen==='ach'||screen==='settings')go('profile');else if(screen==='intro'&&sub.quick)go('quick');else if(screen==='game'&&G.daily)go('dcase');else if(screen==='game'&&G.cfg&&G.cfg.event!==undefined)go('event');else if(screen==='game'&&G.quick)go('quick');else if(screen==='dcase')go('home');else go('home')},
@@ -5323,7 +5333,7 @@ const A={
   try{if(navigator.share){await navigator.share({text:txt,url:link});return}}catch(e){return}
   try{await navigator.clipboard.writeText(txt+' '+link);toast(t('copied'))}catch(e){toast(txt)}},
  chgo:()=>{closeModal();A.channel()},
- channel:()=>{S.chOpen=1;save();try{TG.openTelegramLink(TG_CHANNEL)}catch(e){window.open(TG_CHANNEL)}},
+ channel:()=>{S.chOpen=1;S.chOpenAt=chDone();chWent=1;save();try{TG.openTelegramLink(TG_CHANNEL)}catch(e){window.open(TG_CHANNEL)}},
  remind:()=>{if(S.rem)return remSet(false);const ru=S.lang==='ru';if(TG.requestWriteAccess&&(!TG.isVersionAtLeast||TG.isVersionAtLeast('6.9')))TG.requestWriteAccess(ok=>ok?remSet(true):toast(ru?'Без разрешения бот не сможет написать':'The bot cannot write without permission',3000));else remSet(true)},
  dplay:()=>{const k=today(),cfg=dailyCfg(k);if(S.cur&&S.cur.daily===k)return startGame({quick:true,cfg},S.cur);startGame({quick:true,cfg})},
  dfreeze:d=>{if(S.dc.fr>=3)return;if(S.coins<200){toast(t('coinsNot'));return}if(!d.ok)return confirmBuy({k:'dfreeze'},`<div class="bigic">${IC.ice}</div>`,t('freeze'),'200 '+CO);closeModal();S.coins-=200;S.dc.fr++;tune([600,900]);render()},
