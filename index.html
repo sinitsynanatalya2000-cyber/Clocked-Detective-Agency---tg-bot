@@ -600,6 +600,9 @@ body.calm .flash,body.calm .pt,body.calm .fall,body.calm .curt,body.calm .thfx{d
 .cfname{margin:4px 0 2px;font-size:17px}
 .cfprice{display:inline-block;background:var(--ink);color:#F5ECD7;border-radius:999px;padding:6px 16px;font-weight:800;margin:4px 0 10px;font-size:17px}
 .cfprice svg{width:18px;height:18px;vertical-align:-3px}
+[data-a=buy]{flex-wrap:wrap;row-gap:0}.mn{flex-basis:100%;font-size:11.5px;font-weight:600;line-height:1.15;opacity:.8;white-space:nowrap}.hcard .mn{flex-basis:auto;margin-top:-3px}
+.mny{font-weight:800;font-size:19px;margin:-4px 0 6px}.like{display:inline-block;background:var(--cr2);color:var(--ink);border-radius:12px;padding:7px 14px;font-size:15px;margin:2px 0 4px}.mnyn{font-size:12px;margin:2px 0 8px}
+body.dark .like{background:#3a332b;color:#F5ECD7}
 .decwhere{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
 .dwrow{display:flex;align-items:center;gap:10px;font-size:14px}
 .dwi{flex:none;width:64px;height:28px;display:grid;place-items:center;background:var(--cr2,#f1e6cf);border-radius:8px;font-size:14px;overflow:hidden}
@@ -3542,9 +3545,18 @@ function render(){
  m.innerHTML=(SCR[screen]||SCR.home)();
  if(screen==='game'){drawBoard();requestAnimationFrame(drawStrings)}
  if(screen==='season')requestAnimationFrame(drawSeasonStrings);
- syncRows();stickers();if(screen==='agency'){stripCur();setTimeout(roomAuto,350)}
+ moneyMarks(m);syncRows();stickers();if(screen==='agency'){stripCur();setTimeout(roomAuto,350)}
  save();
 }
+// примерная цена звёзд в деньгах: евро для стран с евро и Чехии, доллары для остальных. Страну берём по часовому поясу телефона
+const EUTZ=new Set('Europe/Prague Europe/Vienna Europe/Brussels Europe/Zagreb Europe/Tallinn Europe/Helsinki Europe/Mariehamn Europe/Paris Europe/Berlin Europe/Busingen Europe/Athens Europe/Dublin Europe/Rome Europe/Riga Europe/Vilnius Europe/Luxembourg Europe/Malta Europe/Amsterdam Europe/Lisbon Europe/Bratislava Europe/Ljubljana Europe/Madrid Europe/Sofia Europe/Andorra Europe/Monaco Europe/San_Marino Europe/Vatican Europe/Podgorica Atlantic/Madeira Atlantic/Azores Atlantic/Canary Africa/Ceuta Asia/Nicosia Asia/Famagusta'.split(' '));
+const inEur=()=>{try{return EUTZ.has(Intl.DateTimeFormat().resolvedOptions().timeZone)}catch(e){return false}};
+function money(n){const e=inEur(),v=Math.ceil(n*(e?.22:.2)-1e-6)/10,s=v%1?v.toFixed(2):String(v),x=S.lang==='ru'?s.replace('.',','):s;return '≈ '+(e?(S.lang==='ru'?x+' €':'€'+x):(S.lang==='ru'?x+' $':'$'+x))}
+const LIKE=[[25,'🍭','леденец','a lollipop'],[50,'🍪','печенье','a cookie'],[75,'🍫','шоколадка','a chocolate bar'],[100,'🥐','круассан','a croissant'],[125,'🍦','мороженое','an ice cream'],[150,'☕','чашка кофе','a cup of coffee'],[200,'🍰','кусочек торта','a slice of cake'],[500,'🎟️','билет в кино','a cinema ticket'],[750,'🍕','пицца на двоих','a pizza for two']];
+const likeRow=n=>{let b=null;LIKE.forEach(x=>{if(n>=x[0]&&n<=x[0]*1.45)b=x});return b?`<div class="like">${b[1]} ${S.lang==='ru'?'Примерно как '+b[2]:'About the price of '+b[3]}</div>`:''};
+const moneyRow=n=>`<div class="mny">${money(n)}</div>${likeRow(n)}<p class="mut mnyn">${S.lang==='ru'?'Сумма примерная. Точную цену покажет Telegram.':'This is an estimate. Telegram shows the exact price.'}</p>`;
+// под каждой ценой в звёздах — сумма в деньгах
+function moneyMarks(root){if(root)root.querySelectorAll('[data-a=buy]').forEach(b=>{if(b.querySelector('.mn'))return;const n=eurN(prodInfo(b.dataset.id).p);if(n)b.insertAdjacentHTML('beforeend',`<small class="mn">${money(n)}</small>`)})}
 const eurN=p=>parseFloat(String(p).replace(/[^\d,]/g,'').replace(',','.'))||0;
 const eur=v=>Math.round(v)+' ⭐';
 function cartItems(){const a=[];if(prevTheme!==null&&!S.themes[prevTheme])a.push({id:'th'+prevTheme,n:t('theme')+' «'+L(THEMES[prevTheme])+'»',p:THEMES[prevTheme].p});
@@ -3557,7 +3569,7 @@ function pbar(){let b=$('pbar');const it=cartItems();if(!it.length){if(b)b.remov
 let NAVS=[],NAVBACK=false;
 function go(s,o){if(s!==screen&&!['map','season','intro'].includes(s))MSN=null;if(!NAVBACK&&s!==screen&&screen)NAVS.push({s:screen,o:sub});if(NAVS.length>20)NAVS.shift();NAVBACK=false;if(screen==='game'&&s!=='game'&&G&&G.t0){G.el=elapsed();G.t0=null;if(S.cur)S.cur.el=G.el}if(s!=='profile'&&s!=='shop')prevPack=null;screen=s;sub=o||{};render();window.scrollTo(0,0);if(sub.a)setTimeout(()=>{const e=$(sub.a);if(e)e.scrollIntoView({block:'start'})},30)}
 function toast(msg,ms){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),ms||2000)}
-function modal(html,cls){closeModal();document.querySelectorAll('.toast').forEach(x=>x.remove());const o=document.createElement('div');o.className='ov';o.id='ov';o.innerHTML=`<div class="mo ${cls||''}">${html}</div>`;document.body.appendChild(o)}
+function modal(html,cls){closeModal();document.querySelectorAll('.toast').forEach(x=>x.remove());const o=document.createElement('div');o.className='ov';o.id='ov';o.innerHTML=`<div class="mo ${cls||''}">${html}</div>`;moneyMarks(o);document.body.appendChild(o)}
 function closeModal(){const o=$('ov');if(o)o.remove()}
 
 /* ================= screens ================= */
@@ -3842,7 +3854,7 @@ const SI={
  c2:`<svg viewBox="0 0 32 32">${[24,18,12].map(y=>`<path d="M6 ${y} v4 a10 4 0 0 0 20 0 v-4" fill="#c98f2a" stroke="#1d1a17" stroke-width="1.6"/><ellipse cx="16" cy="${y}" rx="10" ry="4" fill="#E3A83B" stroke="#1d1a17" stroke-width="1.6"/>`).join('')}</svg>`,
  c3:`<svg viewBox="0 0 32 32"><path d="M11 7 Q16 2 21 7 L19 10 Q26 14 27 22 Q27 29 16 29 Q5 29 5 22 Q6 14 13 10Z" fill="#C9935E" stroke="#1d1a17" stroke-width="1.8"/><path d="M12 10 H20" stroke="#1d1a17" stroke-width="2"/><circle cx="16" cy="20" r="5" fill="#E3A83B" stroke="#1d1a17" stroke-width="1.4"/><path d="M16 17v6" stroke="#1d1a17" stroke-width="1.6"/></svg>`
 };
-const BUY={evpass:()=>{evSt().pass=1},starter:()=>{S.owned.starter=1;S.hintInv=(S.hintInv|0)+20;S.coins+=1000;S.owned.noir=1},h5:()=>{S.hintInv=(S.hintInv|0)+5},h15:()=>{S.hintInv=(S.hintInv|0)+15},h30:()=>{S.hintInv=(S.hintInv|0)+30},inf:()=>{S.infL=1},h40:()=>{S.hintInv=(S.hintInv|0)+40},h100:()=>{S.hintInv=(S.hintInv|0)+100},lux:()=>{S.owned.lux=1;prevLux=false;prevDec=null;S.set.lux=true},l5:()=>{S.lives=Math.max(S.lives,0)+5},i1:()=>pass(1),i3:()=>pass(3),i24:()=>pass(24),i168:()=>pass(168),noads:()=>{S.noAds=true},c200:()=>{S.coins+=500},c600:()=>{S.coins+=1500},c1500:()=>{S.coins+=4000}};
+const BUY={evpass:()=>{evSt().pass=1},starter:()=>{S.owned.starter=1;S.hintInv=(S.hintInv|0)+20;S.coins+=1000;S.owned.noir=1},h5:()=>{S.hintInv=(S.hintInv|0)+5},h15:()=>{S.hintInv=(S.hintInv|0)+15},h30:()=>{S.hintInv=(S.hintInv|0)+30},inf:()=>{S.infL=1},h40:()=>{S.hintInv=(S.hintInv|0)+40},h100:()=>{S.hintInv=(S.hintInv|0)+100},lux:()=>{S.owned.lux=1;prevLux=false;prevLuxAll=false;prevDec=null;S.set.lux=true;if(S.set.decor==='off')S.set.decor='auto'},l5:()=>{S.lives=Math.max(S.lives,0)+5},i1:()=>pass(1),i3:()=>pass(3),i24:()=>pass(24),i168:()=>pass(168),noads:()=>{S.noAds=true},c200:()=>{S.coins+=500},c600:()=>{S.coins+=1500},c1500:()=>{S.coins+=4000}};
 Object.keys(PACKS).forEach(id=>BUY[id]=()=>{S.owned[id]=1;S.av=withPack(S.av,id);prevPack=null});
 DECOR.forEach(D=>BUY['lux_'+D.id]=()=>{S.owned['lux_'+D.id]=1;S.set.decor=D.id;prevLux=false;prevDec=null;S.set.lux=true});
 THEMES.forEach((_,i)=>BUY['th'+i]=()=>{S.themes[i]=1;S.theme=i;prevTheme=null});
@@ -4890,7 +4902,7 @@ function paySync(){
   for(const p of d.back||[])if((await shopApi('/revoke',{id:p.id})).ok){p.items.forEach(revokeItem);gone.push(...p.items)}
   if(gone.length)setTimeout(()=>toast((S.lang==='ru'?'Звёзды возвращены, покупка убрана: ':'Stars refunded, purchase removed: ')+gone.map(id=>prodInfo(id).n).join(', '),5000),900);
   for(const p of d.list){p.items.forEach(restoreOwn);
-   if(!p.claimed&&(await shopApi('/claim',{id:p.id})).ok){p.items.forEach(id=>BUY[id]&&BUY[id]());n++}}
+   if(!p.claimed&&(await shopApi('/claim',{id:p.id})).ok){p.items.forEach(id=>BUY[id]&&BUY[id]());save();n++}}
   save();if(screen!=='game')render();else hud();return n})().finally(()=>{paySyncing=null}))}
 // нажатия и время на экранах для /clicks: на сервер уходят только суммы
 let TK={},tkTouch=Date.now();
@@ -5059,7 +5071,7 @@ const A={
  renameok:()=>{S.agencyName=($('agn').value||'').trim().slice(0,22);closeModal();render()},
  invite:async()=>{try{await navigator.clipboard.writeText(TG_APP_LINK);toast(t('copied'))}catch(e){toast(TG_APP_LINK)}},
  gift:()=>toast(t('sent')),
- buy:d=>{const pi=prodInfo(d.id);modal(`<h2>${t('cfT')}</h2>${pi.pv||''}<p class="cfname"><b>${pi.n}</b></p><div class="cfprice">${pi.p}</div><p class="mut">${payNote()}</p>${waiveBox()}<button class="btn y" data-a="buyok" data-id="${d.id}">${t('buy')} · ${pi.p}</button><button class="btn w" data-a="mclose">${t('cancel')}</button>`)},
+ buy:d=>{const pi=prodInfo(d.id);modal(`<h2>${t('cfT')}</h2>${pi.pv||''}<p class="cfname"><b>${pi.n}</b></p><div class="cfprice">${pi.p}</div>${moneyRow(eurN(pi.p))}<p class="mut">${payNote()}</p>${waiveBox()}<button class="btn y" data-a="buyok" data-id="${d.id}">${t('buy')} · ${pi.p}</button><button class="btn w" data-a="mclose">${t('cancel')}</button>`)},
  buyok:d=>{if(payLive())return waiveOk()&&pay([d.id]);BUY[d.id]();closeModal();tune([600,900]);toast(t('bought'));render()},
  tryon:d=>{prevPack=d.id;go('profile')},
  packx:()=>{prevPack=null;render()},
@@ -5072,7 +5084,7 @@ const A={
  tdemo:d=>{if(d.k==='place'){sfx('place');const b=document.querySelector('.tdemo');if(b){const r=b.getBoundingClientRect(),p=document.createElement('span');p.setAttribute('data-c','demo');p.style.cssText=`position:absolute;left:${r.left+r.width/2+scrollX-20}px;top:${r.top+scrollY-30}px;width:40px;height:40px`;document.body.appendChild(p);burst('demo');setTimeout(()=>p.remove(),1200)}}
   else if(d.k==='music'){S.set.music=true;S.set.sound=true;musicOn()}else{sfx('stamp');setTimeout(()=>sfx('win'),150);const c=thCls(),np=document.createElement('div');winFxDemo(c)}},
  tprevx:()=>{prevTheme=null;prevLux=false;prevLuxAll=false;prevDec=null;prevPack=null;render()},
- buyall:()=>modal(`<h2>${payLive()?t('cfT'):t('buyT')}</h2><p>${cartItems().map(x=>x.n+' — '+x.p).join('<br>')}</p><p><b>${t('total')}: ${eur(cartTotal())}</b></p><p class="mut">${payNote()}</p>${waiveBox()}<button class="btn y" data-a="buyallok">${t('buy')}</button><button class="btn w" data-a="mclose">${t('cancel')}</button>`),
+ buyall:()=>modal(`<h2>${payLive()?t('cfT'):t('buyT')}</h2><p>${cartItems().map(x=>x.n+' — '+x.p).join('<br>')}</p><p><b>${t('total')}: ${eur(cartTotal())}</b></p>${moneyRow(cartTotal())}<p class="mut">${payNote()}</p>${waiveBox()}<button class="btn y" data-a="buyallok">${t('buy')}</button><button class="btn w" data-a="mclose">${t('cancel')}</button>`),
  buyallok:()=>{if(payLive())return waiveOk()&&pay(cartItems().map(x=>x.id));cartItems().forEach(x=>BUY[x.id]());prevTheme=null;prevLux=false;prevLuxAll=false;prevDec=null;prevPack=null;closeModal();tune([600,900]);toast(t('bought'));render()},
  tscr:(d,el)=>{const sc=$('tray');sc.scrollBy({left:+d.d*200,behavior:'smooth'})},
  scrl:(d,el)=>{const sc=el.parentElement.querySelector('.sc');sc.scrollBy({left:+d.d*180,behavior:'smooth'})},
