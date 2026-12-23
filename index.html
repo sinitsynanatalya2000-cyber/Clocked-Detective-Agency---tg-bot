@@ -5036,7 +5036,9 @@ const GRAM={r:'67290',i:'int-67291'};let gramSdk=null,gramOff=0;const gramCtl={}
 // ПАУЗА ВСЕЙ РЕКЛАМЫ: true — пока сети не отключили казино и 18+. Вернуть рекламу: поставить false. Ссылка ?startapp=adsgram показывает AdsGram и на паузе
 const ADS_OFF=false;const adsOff=()=>ADS_OFF&&!gramTest;
 const GRAM_ON=true;let gramTest=false;try{gramTest=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe||{}).start_param==='adsgram'}catch(e){}
-const gramOk=()=>(GRAM_ON||gramTest)&&S.adV===3&&S.adOk===1;
+// страны без AdsGram, по часовому поясу телефона: в Чехии там показывалось казино без лицензии. Вернуть: убрать пояс из списка
+const GRAM_NO=['Europe/Prague'];const gramTz=()=>{try{return !GRAM_NO.includes(Intl.DateTimeFormat().resolvedOptions().timeZone)}catch(e){return true}};
+const gramOk=()=>((GRAM_ON&&gramTz())||gramTest)&&S.adV===3&&S.adOk===1;
 const loadGram=()=>gramSdk||(gramSdk=new Promise(res=>{if(window.Adsgram)return res(true);
  const s=document.createElement('script');s.src='https://sad.adsgram.ai/js/sad.min.js';s.onload=()=>res(!!window.Adsgram);s.onerror=()=>{gramSdk=null;res(false)};document.head.appendChild(s)}));
 const gramGet=reward=>{const id=reward?GRAM.r:GRAM.i;if(!gramCtl[id]){const c=window.Adsgram.init({blockId:id}),o=gramCtl[id]={c,on:0,none:0};
