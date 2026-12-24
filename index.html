@@ -1055,6 +1055,10 @@ body.dark .ccard.vic,body.dark .ccard.vic *{color:#1d1a17}
 .crow.done .node{color:#fff}.dd.fut{opacity:1}.dd.fut b{opacity:.8}
 .cbh small{opacity:1}.dc.today .dl{color:#a3241c}
 .cdot,.opt .oart{color:#1d1a17}
+.office.mv{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.office.mv svg{display:block;pointer-events:none}.mvh{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:13px;margin:8px 0 2px}.mvh .chip{padding:6px 12px}.mvh [hidden]{display:none}
+.rprog{margin:9px 0 2px;text-align:center}.rprog b{font-size:14px}.rprog small{display:block;font-size:12.5px;opacity:.75;margin-top:4px}.rpd{display:flex;gap:4px;justify-content:center;margin-top:5px}.rpd i{width:15px;height:8px;border-radius:4px;border:1.500px solid currentColor;box-sizing:border-box}.rpd i.on{background:var(--mu,#E3A83B)}.rprog.full .rpd i{background:#4F8A4B}.rprog.big{margin:12px 0}.rprog.big b{font-size:18px}.rprog.big .rpd i{height:10px}
+.npm .npt,.npm .npt:first-child{background:#1d1a17;color:#F5ECD7;font:800 14px/1.25 Rubik,sans-serif;letter-spacing:.02em;text-transform:none;padding:5px 14px;border-radius:99px;margin-bottom:3px;text-align:center}
+.btn:has(.bsub){flex-wrap:wrap;row-gap:0}.btn .bsub{flex:0 0 100%;display:block;text-align:center;font-size:12px;font-weight:600;opacity:.9;margin-top:2px}html,body{overflow-x:clip}
 body.hasov #pbar{display:none}
 body.haspb:not(.ingame) main{padding-bottom:calc(176px + var(--sab))}body.haspb.ingame main{padding-top:calc(var(--pbh,70px) + 18px)}
 body.haspb:not(.hasov):not(.ingame) .toast{bottom:calc(164px + var(--sab))}
@@ -2687,7 +2691,7 @@ const STYLES=[
  {ru:'Нуар',en:'Noir',m:'#2b2624',d:'#1d1a17',a:'#C8312B',t:'#a9b1ae',s:'#5a524c',wall:'#3a3433',wl:'#46403e',fl:'#1d1a17',fd:'#2e2927'},
  {ru:'Ар-деко',en:'Art deco',m:'#1F4E5A',d:'#163a43',a:'#E3A83B',t:'#E3C56B',s:'#2f6b78',wall:'#E9E1CC',wl:'#d7c89d',fl:'#1d1a17',fd:'#E3C56B'},
  {ru:'Ретро-поп',en:'Retro pop',m:'#E9A6A0',d:'#c97e78',a:'#3E8E87',t:'#F5ECD7',s:'#BFE0DA',wall:'#FBE3D9',wl:'#BFE0DA',fl:'#E9A6A0',fd:'#F5ECD7'},
- {ru:'Модерн 60-х',en:'Sixties',m:'#E07B39',d:'#b85f27',a:'#3E8E87',t:'#F2C14E',s:'#F3D77A',wall:'#F6E6B4',wl:'#E07B39',fl:'#3E8E87',fd:'#2f6b66'},
+ {ru:'Модерн 60‑х',en:'Sixties',m:'#E07B39',d:'#b85f27',a:'#3E8E87',t:'#F2C14E',s:'#F3D77A',wall:'#F6E6B4',wl:'#E07B39',fl:'#3E8E87',fd:'#2f6b66'},
  {ru:'Ривьера',en:'Riviera',m:'#F5F1E8',d:'#cfc7b6',a:'#5B8FC7',t:'#5B8FC7',s:'#BFE0DA',wall:'#EAF4F1',wl:'#BFE0DA',fl:'#F5F1E8',fd:'#5B8FC7'}
 ];
 // furniture models: each item has 5 models; colours come from the chosen style
@@ -2766,7 +2770,7 @@ const ROOMSET=[null,
  plant:{ru:'Апельсиновое деревце',en:'Little orange tree',v:[['С апельсинами','Oranges'],['Цветёт','In bloom']],f:(p,m)=>rP('M322 172 h28 l-4 24 h-20z',p.m)+rL('M322 179 h27',p.t,3)+rL('M336 172 V148','#8A5A3B',5)+rC(336,130,20,GR)+rN(6,i=>{const x=[326,340,348,332,344,328][i],y=[122,118,130,136,142,140][i];return rC(x,y,m?3:4.5,m?PAP:'#E07B39')})},
  gramo:{ru:'Камин',en:'Fireplace',v:[['Огонь','Fire'],['С часами и свечами','Clock and candles']],f:(p,m)=>rR(274,128,48,8,p.d,1)+rR(278,136,40,60,p.s)+rP('M285 196 V158 q13 -14 26 0 V196Z',K)+rP('M289 194 q-3 -14 6 -22 q0 8 4 6 q2 -4 0 -8 q10 10 7 24z','#E07B39')+rP('M294 194 q-1 -9 5 -13 q5 6 3 13z','#F2C14E')+rL('M286 195 h24','#8A5A3B',5)+(m?rC(298,120,7,p.t)+rL('M298 120 v-4 M298 120 h3',K,1.5)+rR(280,118,4,10,PAP)+rR(312,118,4,10,PAP)+rC(282,115,1.500,'#F2C14E')+rC(314,115,1.500,'#F2C14E'):rC(286,122,5,p.a)+rR(302,116,14,12,p.t,1))},
  safe:{ru:'Глобус-бар',en:'Globe bar',v:[['Закрыт','Closed'],['Открыт','Open']],f:(p,m)=>rL('M74 176 L62 198 M74 176 L88 198 M74 170 V186',p.d,4)+(m?rP('M56 158 a18 18 0 0 0 36 0z','#5B8FC7')+rP('M58 148 a18 18 0 0 1 32 -10 l-4 5 a14 14 0 0 0 -22 8z','#4F8A4B')+rP('M66 158 v-14 h3 v-6 h4 v6 h3 v14z','#4F8A4B')+rP('M80 158 v-9 h7 v9z',GLS)+rL('M54 158 h40',p.t,4):rC(74,156,19,'#9fd0e6')+rP('M62 146 q8 -8 14 -2 q0 8 -8 8 q0 8 -4 8 q-6 -6 -2 -14z',GR)+rP('M80 156 q8 -4 10 2 q-3 10 -9 10z',GR)+rL('M54 160 Q74 172 94 160',p.t,4))},
- cat:{ru:'Пудель',en:'Poodle',v:[['Сидит','Sitting'],['Служит','Begging']],f:(p,m)=>{const c=PAP;return m?rR(268,182,9,34,c,4)+rP('M262 214 q-4 -26 11 -30 q14 6 9 30z',c)+rL('M264 194 l-10 -4 M264 200 l-10 -2',c,4)+rC(272,170,9,c)+rC(272,158,8,c)+rC(281,172,6,c)+rC(263,172,4,c)+rC(259,172,2,K)+`<circle cx="269" cy="169" r="1.800" fill="${K}"/>`+rL('M264 181 h15',p.a,4):rL('M280 206 l8 -10',K,3)+rC(290,193,5,c)+rP('M250 218 q-4 -24 14 -26 q20 2 18 26z',c)+rC(254,212,6,c)+rC(276,212,6,c)+rC(258,180,10,c)+rC(258,168,8,c)+rC(269,184,6,c)+rC(247,184,4,c)+rC(243,184,2,K)+`<circle cx="254" cy="180" r="1.800" fill="${K}"/>`+rL('M250 194 h17',p.a,4)}},
+ cat:{ru:'Пудель',en:'Poodle',v:[['Сидит','Sitting'],['Служит','Begging']],f:(p,m)=>{const c=PAP;return m?rL('M283 210 l8 -9',K,3)+rC(293,199,5,c)+rP('M259 217 q-5 -30 12 -34 q17 6 13 34z',c)+rC(264,214,5.500,c)+rC(280,214,5.500,c)+rL('M262 194 l-8 -7 M264 200 l-10 -4',K,7)+rL('M262 194 l-8 -7 M264 200 l-10 -4',c,3.500)+rC(270,172,10,c)+rC(270,160,8,c)+rC(281,176,6,c)+rC(259,176,4,c)+rC(255,176,2,K)+`<circle cx="266" cy="172" r="1.800" fill="${K}"/>`+rL('M263 185 h16',p.a,4):rL('M280 206 l8 -10',K,3)+rC(290,193,5,c)+rP('M250 218 q-4 -24 14 -26 q20 2 18 26z',c)+rC(254,212,6,c)+rC(276,212,6,c)+rC(258,180,10,c)+rC(258,168,8,c)+rC(269,184,6,c)+rC(247,184,4,c)+rC(243,184,2,K)+`<circle cx="254" cy="180" r="1.800" fill="${K}"/>`+rL('M250 194 h17',p.a,4)}},
  neon:{ru:'Хрустальная люстра',en:'Crystal chandelier',v:[['Свечи','Candles'],['Шары','Globes']],f:(p,m)=>rL('M195 0 V20',p.t,3)+rL('M170 24 q0 12 25 12 q25 0 25 -12 M182 24 q2 10 13 10 q11 0 13 -10',p.t,3)+[170,182,195,208,220].map(x=>m?rC(x,20,5.5,'#FFF3C4'):rR(x-2,15,4,9,PAP)+`<ellipse cx="${x}" cy="11" rx="2.500" ry="4" fill="#F2C14E" stroke="${K}" stroke-width="1"/>`).join('')+rN(5,i=>rP(`M${179+i*8} ${37+[0,3,6,3,0][i]} l3 5 -3 6 -3 -6z`,'#BFE0DA'))}},
 {look:{s:2,wall:4,floor:2},
  desk:{ru:'Книжный стеллаж',en:'Long bookcase',v:[['Полный','Full'],['С потайной дверцей','With a secret door']],f:(p,m)=>rR(96,132,156,8,p.d,2)+rR(100,140,148,58,p.m)+rN(2,i=>`<rect x="105" y="${145+i*26}" width="138" height="22" fill="${p.d}" stroke="${K}" stroke-width="1.500"/>`+books(106,146+i*26,136,21,i*4))+(m?rR(196,142,34,56,K)+rL('M203 198 V154 q10 -10 20 0 V198','#F2C14E',2)+rP('M230 142 l14 6 v54 l-14 -4z',p.a):'')},
@@ -2810,24 +2814,31 @@ function roomWall(ri,r,d){
  const sky=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#5B8FC7" stroke="${K}" stroke-width="4"/>`;
  if(ri===1)return '';
  if(ri===2)return `<rect width="360" height="150" fill="#C8312B" opacity=".1"/>`;
- if(ri===4)return `<path d="M230 110 V62 Q270 6 310 62 V110Z" fill="#5B8FC7" stroke="${K}" stroke-width="4"/><path d="M270 34 V110 M230 74 H310" stroke="${K}" stroke-width="3"/>`;
- if(ri===5)return sky(238,34,64,74)+`<path d="M270 34 V108 M238 58 H302 M238 84 H302" stroke="${K}" stroke-width="2.500"/><circle cx="288" cy="46" r="6" fill="${CR}" opacity=".8"/>`;
+ if(ri===4)return `<!--@blinds--><path d="M230 110 V62 Q270 6 310 62 V110Z" fill="#5B8FC7" stroke="${K}" stroke-width="4"/><path d="M270 34 V110 M230 74 H310" stroke="${K}" stroke-width="3"/>`;
+ if(ri===5)return '<!--@blinds-->'+sky(238,34,64,74)+`<path d="M270 34 V108 M238 58 H302 M238 84 H302" stroke="${K}" stroke-width="2.500"/><circle cx="288" cy="46" r="6" fill="${CR}" opacity=".8"/>`;
  if(ri===6)return '';
- if(ri===7)return `<path d="M0 0 H360 V34 L300 0 M0 34 L60 0 M0 0 V34" fill="${r.fd}" opacity=".55"/><path d="M0 40 L70 0 M360 40 L290 0" stroke="${K}" stroke-width="7"/><path d="M0 40 L70 0 M360 40 L290 0" stroke="${r.fd}" stroke-width="4"/><circle cx="276" cy="80" r="34" fill="#26305a" stroke="${K}" stroke-width="4"/><circle cx="288" cy="68" r="8" fill="#F3E9C8"/><circle cx="260" cy="68" r="1.500" fill="${CR}"/><circle cx="268" cy="94" r="1.500" fill="${CR}"/><circle cx="292" cy="92" r="1.500" fill="${CR}"/><path d="M276 46 V114 M242 80 H310" stroke="${K}" stroke-width="3"/>`;
+ if(ri===7)return `<path d="M0 0 H360 V34 L300 0 M0 34 L60 0 M0 0 V34" fill="${r.fd}" opacity=".55"/><path d="M0 40 L70 0 M360 40 L290 0" stroke="${K}" stroke-width="7"/><path d="M0 40 L70 0 M360 40 L290 0" stroke="${r.fd}" stroke-width="4"/><!--@blinds--><circle cx="276" cy="80" r="34" fill="#26305a" stroke="${K}" stroke-width="4"/><circle cx="288" cy="68" r="8" fill="#F3E9C8"/><circle cx="260" cy="68" r="1.500" fill="${CR}"/><circle cx="268" cy="94" r="1.500" fill="${CR}"/><circle cx="292" cy="92" r="1.500" fill="${CR}"/><path d="M276 46 V114 M242 80 H310" stroke="${K}" stroke-width="3"/>`;
  return null;
 }
 const ROOMORD=['board','blinds','neon','coat','safe','desk','lamp','gramo','plant','cat','phone'];
-function roomItems(ri,T,V,lang){const R=ROOMSET[ri];return ROOMORD.filter(k=>T[k]!==undefined&&!(ri===3&&k==='neon')).concat(ri===3&&T.neon!==undefined?['neon']:[]).map(k=>R[k].f(STYLES[T[k]|0]||STYLES[0],(V[k]|0)%R[k].v.length,lang)).join('')}
+function roomItems(ri,T,V,lang){const R=ROOMSET[ri];return ROOMORD.filter(k=>T[k]!==undefined&&!(ri===3&&k==='neon')).concat(ri===3&&T.neon!==undefined?['neon']:[]).map(k=>'<!--@'+k+'-->'+R[k].f(STYLES[T[k]|0]||STYLES[0],(V[k]|0)%R[k].v.length,lang)).join('')}
 const curRoom=()=>(S.rooms||[]).length;
 // названия и виды предметов зависят от комнаты
 const itemsOf=ri=>TASKS.map(x=>{const R=ROOMSET[ri],q=R&&R[x.id];return q?{id:x.id,c:x.c,ru:q.ru,en:q.en}:x});
 const modelsOf=(ri,id)=>{const R=ROOMSET[ri],q=R&&R[id];return q?q.v:MODELS[id]};
 const modelName=(ri,id,v)=>{const M=modelsOf(ri,id),m=M[(v|0)%M.length];return S.lang==='ru'?m[0]:m[1]};
 const roomLook=ri=>{const R=ROOMSET[ri];return R?R.look:{s:0,wall:0,floor:0}};
+// раскладываем рисунок комнаты по вещам и сдвигаем те, что игрок передвинул. Лампа и телефон едут вместе со столом
+const RIDE=['lamp','phone'],LOWK=['desk','blinds','sign'];
+function placeItems(g,pos){pos=pos||{};const q=g.split(/<!--@(\w*)-->/),seg=[],by={};
+ for(let i=1;i<q.length;i+=2){const k=q[i],s=q[i+1];if(!k){if(s)seg.push({k:'',s});continue}if(by[k])by[k].s+=s;else seg.push(by[k]={k,s})}
+ const top=Object.keys(pos).filter(k=>!LOWK.includes(k)&&by[k]);
+ const out=x=>{if(!x.k)return x.s;if(!x.s)return '';let [a,b]=pos[x.k]||[0,0];if(RIDE.includes(x.k)&&pos.desk){a+=pos.desk[0];b+=pos.desk[1]}return `<g data-it="${x.k}"${a||b?` transform="translate(${a} ${b})"`:''}>${x.s}</g>`};
+ return q[0]+seg.filter(x=>!top.includes(x.k)).map(out).join('')+top.map(k=>out(by[k])).join('')}
 function office(T,name,spot,lang,fig,V,lbl,ri){
  ri=ROOMSET[ri|0]?ri|0:0;
  V=V||{};const P=k=>STYLES[T[k]|0]||STYLES[0],d=k=>T[k]!==undefined,v=k=>V[k]|0;
- const SP={sign:[89,31],desk:[172,170],lamp:[120,124],phone:[221,130],board:[185,84],blinds:[270,70],coat:[34,120],plant:[333,166],gramo:[300,160],safe:[72,172],cat:[258,204],neon:[270,124]};
+ const SP={sign:[89,31],desk:[172,170],lamp:[120,124],phone:[221,130],board:[185,84],blinds:[270,70],coat:[34,120],plant:[333,166],gramo:[300,160],safe:[72,172],cat:[258,204],neon:[103,78]};
  const r=P('room');const S2=`stroke="${K}" stroke-width="2.5" stroke-linejoin="round"`;
  let g=`<rect width="360" height="230" fill="${r.wall}"/>`;const wm=v('wall'),fm=v('floor');
  if(wm===0)for(let x=0;x<360;x+=24)g+=`<rect x="${x}" y="0" width="12" height="150" fill="${r.wl}" opacity=".6"/>`;
@@ -2842,7 +2853,8 @@ function office(T,name,spot,lang,fig,V,lbl,ri){
  if(fm===3)for(let y=150;y<230;y+=20)for(let x=0;x<360;x+=20)g+=`<rect x="${x+1}" y="${y+1}" width="18" height="18" fill="${(x/20+y/20)%2?r.fd:r.fl}" opacity=".55"/>`;
  if(fm===4)g+=`<ellipse cx="180" cy="196" rx="150" ry="26" fill="${r.fd}" opacity=".55"/><ellipse cx="180" cy="196" rx="134" ry="20" fill="none" stroke="${r.wl}" stroke-width="3"/>`;
  g+=`<rect y="146" width="360" height="6" fill="${K}"/>`;
- const rw=ri?roomWall(ri,r,d):null;if(rw!==null)g+=rw;else g+=`<rect x="230" y="30" width="80" height="80" fill="#5B8FC7" stroke="${K}" stroke-width="4"/><path d="M270 30v80M230 70h80" stroke="${K}" stroke-width="3"/><circle cx="292" cy="48" r="8" fill="${CR}" opacity=".8"/>`;
+ const rw=ri?roomWall(ri,r,d):null;if(rw!==null)g+=rw;else g+=`<!--@blinds--><rect x="230" y="30" width="80" height="80" fill="#5B8FC7" stroke="${K}" stroke-width="4"/><path d="M270 30v80M230 70h80" stroke="${K}" stroke-width="3"/><circle cx="292" cy="48" r="8" fill="${CR}" opacity=".8"/>`;
+ g+='<!--@blinds-->';
  if(!ri&&d('blinds')){const p=P('blinds'),m=v('blinds');
   if(m===0)for(let y=34;y<106;y+=8)g+=`<rect x="232" y="${y}" width="76" height="5" fill="${p.m}" stroke="${K}" stroke-width="1"/>`;
   if(m===1)g+=`<rect x="222" y="22" width="96" height="6" rx="3" fill="${p.d}" stroke="${K}" stroke-width="1.5"/><path d="M224 28 Q236 70 228 116 L246 116 Q238 70 246 28Z M316 28 Q304 70 312 116 L294 116 Q302 70 294 28Z" fill="${p.m}" ${S2}/>`;
@@ -2850,6 +2862,7 @@ function office(T,name,spot,lang,fig,V,lbl,ri){
   if(m===3)for(let x=232;x<306;x+=9)g+=`<rect x="${x}" y="30" width="6" height="80" fill="${p.m}" stroke="${K}" stroke-width="1"/>`;
   if(m===4)g+=`<path d="M230 70 h80" stroke="${p.d}" stroke-width="3"/><path d="M230 70 Q250 80 248 110 L232 110Z M310 70 Q290 80 292 110 L308 110Z" fill="${p.m}" ${S2}/><path d="M230 70 Q270 80 310 70" fill="none" stroke="${p.t}" stroke-width="2"/>`;
  }
+ g+='<!--@sign-->';
  if(d('sign')){const p=P('sign'),m=v('sign'),tc=p.m==='#F5F1E8'||p.m==='#E9A6A0'?K:CR,fs=name.length>14?13:17;
   if(m===0)g+=`<rect x="14" y="12" width="150" height="38" rx="6" fill="${p.m}" stroke="${K}" stroke-width="3"/><rect x="19" y="17" width="140" height="28" rx="4" fill="none" stroke="${p.t}" stroke-width="1.5"/>`;
   if(m===1)g+=`<ellipse cx="89" cy="31" rx="78" ry="22" fill="${p.m}" stroke="${K}" stroke-width="3"/><ellipse cx="89" cy="31" rx="71" ry="16" fill="none" stroke="${p.t}" stroke-width="1.5"/>`;
@@ -2858,6 +2871,7 @@ function office(T,name,spot,lang,fig,V,lbl,ri){
   if(m===4)g+=`<path d="M40 0 L32 16 M138 0 L146 16" stroke="${p.t}" stroke-width="2.5" stroke-dasharray="3 2"/><rect x="18" y="16" width="142" height="34" rx="4" fill="${p.m}" stroke="${K}" stroke-width="3"/>`;
   g+=`<text x="89" y="${m===2?40:38}" text-anchor="middle" font-family="Lobster,serif" font-size="${fs}" fill="${tc}">${esc(name)}</text>`;
  }
+ g+='<!--@board-->';
  if(!ri&&d('board')){const p=P('board'),m=v('board');
   if(m===4)g+=`<circle cx="185" cy="84" r="32" fill="${p.s}" stroke="${p.m}" stroke-width="5"/><circle cx="185" cy="84" r="32" fill="none" stroke="${K}" stroke-width="2"/><rect x="170" y="68" width="12" height="14" fill="#fff" stroke="${K}"/><rect x="188" y="86" width="12" height="14" fill="#fff" stroke="${K}"/><path d="M176 72 L194 92" stroke="${RD}" stroke-width="1.6"/>`;
   else{const bgc=m===1?'#2f3b33':m===2?'#F3D77A':m===3?'rgba(191,224,218,.7)':p.s;
@@ -2867,13 +2881,15 @@ function office(T,name,spot,lang,fig,V,lbl,ri){
    else g+=`<rect x="157" y="62" width="16" height="20" fill="#fff" stroke="${K}"/><rect x="196" y="64" width="16" height="20" fill="#fff" stroke="${K}"/><rect x="176" y="88" width="16" height="18" fill="${m===3?'#F7E58C':'#fff'}" stroke="${K}"/><path d="M165 66L204 68L184 92Z" fill="none" stroke="${RD}" stroke-width="1.6"/><circle cx="165" cy="66" r="2.5" fill="${RD}"/><circle cx="204" cy="68" r="2.5" fill="${RD}"/><circle cx="184" cy="92" r="2.5" fill="${RD}"/>`;
   }
  }
+ g+='<!--@coat-->';
  if(!ri&&d('coat')){const p=P('coat'),m=v('coat');
-  if(m===0)g+=`<path d="M34 70v105M20 178h28" stroke="${p.d}" stroke-width="4"/><path d="M24 80l10-8 10 8" fill="none" stroke="${p.d}" stroke-width="3"/><path d="M26 84q8 30 0 60h16q-8-30 0-60z" fill="${p.m}" stroke="${K}" stroke-width="2"/><ellipse cx="34" cy="70" rx="16" ry="4" fill="${p.a}" stroke="${K}" stroke-width="2"/><path d="M24 70q1-14 10-13q9-1 10 13z" fill="${p.a}" stroke="${K}" stroke-width="2"/>`;
-  if(m===1)g+=`<rect x="12" y="80" width="46" height="8" rx="2" fill="${p.d}" stroke="${K}" stroke-width="2"/><path d="M20 88 v6 M35 88 v6 M50 88 v6" stroke="${p.t}" stroke-width="3"/><ellipse cx="20" cy="100" rx="12" ry="3" fill="${p.a}" stroke="${K}" stroke-width="1.5"/><path d="M12 100q1-10 8-10q7 0 8 10z" fill="${p.a}" stroke="${K}" stroke-width="1.5"/><path d="M46 94 q4 30 -2 50 h10 q-2 -30 -4 -50z" fill="${p.m}" stroke="${K}" stroke-width="1.5"/>`;
+  if(m===0)g+=`<path d="M34 70v105M20 178h28" stroke="${p.d}" stroke-width="4" stroke-linecap="round"/><path d="M22 80l12-6 12 6" fill="none" stroke="${p.d}" stroke-width="3" stroke-linecap="round"/><path d="M27 84Q18 86 16 96L13 134H20L23 108V146H45V108L48 134H55L52 96Q50 86 41 84L34 92Z" fill="${p.m}" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><path d="M27 84L25 98L34 108L43 98L41 84L34 92Z" fill="${p.d}" stroke="${K}" stroke-width="1.500" stroke-linejoin="round"/><path d="M34 108V146M23 122H45" stroke="${K}" stroke-width="1.500"/><circle cx="37" cy="115" r="1.300" fill="${p.t}"/><circle cx="37" cy="130" r="1.300" fill="${p.t}"/><ellipse cx="34" cy="70" rx="16" ry="4" fill="${p.a}" stroke="${K}" stroke-width="2"/><path d="M24 70q1-14 10-13q9-1 10 13z" fill="${p.a}" stroke="${K}" stroke-width="2"/>`;
+  if(m===1)g+=`<rect x="8" y="80" width="48" height="8" rx="2" fill="${p.d}" stroke="${K}" stroke-width="2"/><path d="M18 88v6M44 88v6" stroke="${p.t}" stroke-width="3" stroke-linecap="round"/><ellipse cx="18" cy="104" rx="12" ry="3.200" fill="${p.a}" stroke="${K}" stroke-width="1.800"/><path d="M10 103q1-11 8-11q7 0 8 11z" fill="${p.a}" stroke="${K}" stroke-width="1.800"/><path d="M39 95Q32 97 31 104L29 132H34L36 114V146H53V114L55 132H60L58 104Q56 97 49 95L44 101Z" fill="${p.m}" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><path d="M44 101V146" stroke="${K}" stroke-width="1.500"/><circle cx="47" cy="112" r="1.200" fill="${p.t}"/><circle cx="47" cy="124" r="1.200" fill="${p.t}"/>`;
   if(m===2)g+=`<path d="M20 150 h30 l-4 44 h-22z" fill="${p.m}" ${S2}/><path d="M28 150 v-50 q0-6 6-6 M40 150 v-60 q0-6 -6-6" fill="none" stroke="${p.d}" stroke-width="3"/><path d="M34 150 v-44" stroke="${p.a}" stroke-width="3"/><path d="M26 108 q8-10 16 0z" fill="${p.a}" stroke="${K}" stroke-width="1.5"/>`;
   if(m===3)g+=`<path d="M34 176 v18 M24 194 h20" stroke="${p.d}" stroke-width="4"/><path d="M20 90 q14-10 28 0 l-2 86 h-24z" fill="${p.m}" ${S2}/><circle cx="34" cy="80" r="9" fill="${p.s}" ${S2}/><path d="M34 92 v84" stroke="${K}" stroke-width="1.5"/><rect x="22" y="124" width="24" height="5" fill="${p.d}"/>`;
-  if(m===4)g+=`<path d="M34 76v100M22 178h24" stroke="${p.d}" stroke-width="4"/><path d="M28 84 q6 6 12 0 l-2 50 h-4 l-2 -30 -2 30 h-4z" fill="${p.a}" stroke="${K}" stroke-width="1.5"/><ellipse cx="34" cy="76" rx="15" ry="4" fill="${p.m}" stroke="${K}" stroke-width="2"/><path d="M25 76 q1-12 9-12 q8 0 9 12z" fill="${p.m}" stroke="${K}" stroke-width="2"/>`;
+  if(m===4)g+=`<path d="M34 76v100M22 178h24" stroke="${p.d}" stroke-width="4" stroke-linecap="round"/><path d="M26 92L22 134H31L33 94Z" fill="${p.a}" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><path d="M36 94L38 122H47L42 92Z" fill="${p.a}" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><path d="M25 104l7 1M24 114l8 1M38 104l6-1M39 112l6-1" stroke="${p.t}" stroke-width="2.500"/><path d="M23 134v5M27 134v5M30 134v5M40 122v5M43 122v5M46 122v5" stroke="${K}" stroke-width="1.500"/><path d="M24 86Q34 80 44 86Q46 94 34 97Q22 94 24 86Z" fill="${p.a}" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><path d="M27 89Q34 93 41 89" fill="none" stroke="${p.t}" stroke-width="2"/><ellipse cx="34" cy="76" rx="15" ry="4" fill="${p.m}" stroke="${K}" stroke-width="2"/><path d="M25 76q1-12 9-12q8 0 9 12z" fill="${p.m}" stroke="${K}" stroke-width="2"/>`;
  }
+ g+='<!--@safe-->';
  if(!ri&&d('safe')){const p=P('safe'),m=v('safe');
   if(m===0)g+=`<rect x="52" y="150" width="40" height="44" rx="4" fill="${p.m}" ${S2}/><circle cx="72" cy="170" r="9" fill="${p.t}" stroke="${K}" stroke-width="2"/><path d="M72 162v8" stroke="${K}" stroke-width="2"/>`;
   if(m===1)g+=`<rect x="54" y="118" width="36" height="78" rx="3" fill="${p.m}" ${S2}/><circle cx="72" cy="140" r="8" fill="${p.t}" stroke="${K}" stroke-width="2"/><path d="M84 160 v16" stroke="${p.t}" stroke-width="3"/>`;
@@ -2881,6 +2897,7 @@ function office(T,name,spot,lang,fig,V,lbl,ri){
   if(m===3)g+=`<path d="M50 170 h44 v24 h-44z" fill="${p.m}" ${S2}/><path d="M50 170 q22 -18 44 0z" fill="${p.d}" ${S2}/><rect x="68" y="168" width="8" height="10" fill="${p.t}" stroke="${K}" stroke-width="1.5"/><path d="M50 182 h44" stroke="${p.t}" stroke-width="2"/>`;
   if(m===4)g+=`<circle cx="72" cy="168" r="26" fill="${p.m}" ${S2}/><circle cx="72" cy="168" r="18" fill="none" stroke="${p.t}" stroke-width="2"/><path d="M72 154 v28 M58 168 h28 M62 158 l20 20 M82 158 l-20 20" stroke="${p.t}" stroke-width="2.5"/><circle cx="72" cy="168" r="5" fill="${p.t}" stroke="${K}"/>`;
  }
+ g+='<!--@desk-->';
  if(!ri&&d('desk')){const p=P('desk'),m=v('desk');
   if(m===0)g+=`<rect x="95" y="140" width="155" height="14" fill="${p.d}" ${S2}/><rect x="100" y="154" width="40" height="46" fill="${p.m}" ${S2}/><rect x="205" y="154" width="40" height="46" fill="${p.m}" ${S2}/><path d="M110 170h20M110 185h20M215 170h20M215 185h20" stroke="${p.t}" stroke-width="2.5"/>`;
   if(m===1)g+=`<rect x="95" y="140" width="155" height="12" fill="${p.d}" ${S2}/><rect x="100" y="152" width="145" height="10" fill="${p.m}" ${S2}/><path d="M104 162 l-4 38 M241 162 l4 38 M140 162 v30 M205 162 v30" stroke="${p.d}" stroke-width="5"/>`;
@@ -2888,6 +2905,7 @@ function office(T,name,spot,lang,fig,V,lbl,ri){
   if(m===3)g+=`<path d="M100 140 Q100 108 172 108 Q245 108 245 140Z" fill="${p.d}" ${S2}/>${[116,124,132].map(y=>`<path d="M${120} ${y} H225" stroke="${p.t}" stroke-width="1.5"/>`).join('')}<rect x="95" y="140" width="155" height="14" fill="${p.d}" ${S2}/><rect x="100" y="154" width="145" height="46" fill="${p.m}" ${S2}/><path d="M172 154 v46 M110 176h50M185 176h50" stroke="${p.t}" stroke-width="2"/>`;
   if(m===4)g+=`<rect x="95" y="138" width="155" height="8" rx="2" fill="rgba(191,224,218,.85)" ${S2}/><path d="M104 146 L98 200 M241 146 L247 200 M104 146 L130 200 M241 146 L215 200" stroke="${p.t}" stroke-width="4"/>`;
  }
+ g+='<!--@lamp-->';
  if(!ri&&d('lamp')){const p=P('lamp'),m=v('lamp');
   if(m===0)g+=`<path d="M120 140v-14" stroke="${K}" stroke-width="3"/><path d="M104 126h32l-5-12h-22z" fill="${p.a}" stroke="${K}" stroke-width="2.5"/><ellipse cx="120" cy="140" rx="10" ry="3" fill="${p.t}" stroke="${K}" stroke-width="2"/>`;
   if(m===1)g+=`<path d="M120 140v-10" stroke="${K}" stroke-width="3"/><circle cx="120" cy="118" r="13" fill="#FFF3C4" stroke="${K}" stroke-width="2.5"/><circle cx="120" cy="118" r="18" fill="#F2C14E" opacity=".25"/><ellipse cx="120" cy="140" rx="10" ry="3" fill="${p.t}" stroke="${K}" stroke-width="2"/>`;
@@ -2895,21 +2913,24 @@ function office(T,name,spot,lang,fig,V,lbl,ri){
   if(m===3)g+=`<path d="M120 140v-12" stroke="${K}" stroke-width="3"/><path d="M100 128 Q120 96 140 128Z" fill="${p.a}" stroke="${K}" stroke-width="2.5"/><path d="M110 126 L114 112 M120 126 V106 M130 126 L126 112" stroke="${p.t}" stroke-width="2"/><ellipse cx="120" cy="140" rx="10" ry="3" fill="${p.t}" stroke="${K}" stroke-width="2"/>`;
   if(m===4)g+=`<path d="M112 140 L104 118 L124 104" fill="none" stroke="${K}" stroke-width="3"/><path d="M118 100 l14 -4 l2 14 z" fill="${p.a}" stroke="${K}" stroke-width="2"/><ellipse cx="112" cy="140" rx="10" ry="3" fill="${p.t}" stroke="${K}" stroke-width="2"/>`;
  }
+ g+='<!--@phone-->';
  if(!ri&&d('phone')){const p=P('phone'),m=v('phone');
-  if(m===0)g+=`<rect x="208" y="128" width="26" height="12" rx="3" fill="${p.m}" stroke="${K}" stroke-width="1.5"/><path d="M206 126q14-10 30 0" stroke="${p.d}" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="221" cy="134" r="4" fill="${p.t}"/>`;
-  if(m===1)g+=`<ellipse cx="221" cy="139" rx="9" ry="3" fill="${p.m}" stroke="${K}" stroke-width="1.5"/><rect x="218" y="112" width="6" height="27" fill="${p.m}" stroke="${K}" stroke-width="1.5"/><circle cx="221" cy="110" r="5" fill="${p.d}" stroke="${K}" stroke-width="1.5"/><path d="M228 120 h6 v12" stroke="${p.d}" stroke-width="3" fill="none"/>`;
-  if(m===2)g+=`<rect x="206" y="128" width="30" height="12" rx="2" fill="${p.m}" stroke="${K}" stroke-width="1.5"/>${[0,1,2].map(i=>`<rect x="${210+i*8}" y="131" width="5" height="3" fill="${p.t}"/>`).join('')}<rect x="206" y="122" width="30" height="6" rx="3" fill="${p.d}" stroke="${K}" stroke-width="1.5"/>`;
-  if(m===3)g+=`<rect x="204" y="118" width="34" height="22" rx="6" fill="${p.m}" stroke="${K}" stroke-width="1.5"/><circle cx="213" cy="129" r="6" fill="${p.s}" stroke="${K}"/><rect x="222" y="124" width="12" height="4" fill="${p.t}"/><circle cx="231" cy="134" r="2.5" fill="${p.t}"/>`;
-  if(m===4)g+=`<rect x="204" y="130" width="34" height="10" fill="${p.m}" stroke="${K}" stroke-width="1.5"/><path d="M212 130 l6 -10 h6" stroke="${p.t}" stroke-width="3" fill="none"/><circle cx="226" cy="120" r="3" fill="${p.d}" stroke="${K}"/>`;
+  if(m===0)g+=`<path d="M205 140L209 127H227L231 140Z" fill="${p.m}" stroke="${K}" stroke-width="1.800" stroke-linejoin="round"/><path d="M212 127v-4M224 127v-4" stroke="${K}" stroke-width="2.500"/><path d="M202 125Q202 117 218 117Q234 117 234 125L228 126Q227 121.500 218 121.500Q209 121.500 208 126Z" fill="${p.d}" stroke="${K}" stroke-width="1.800" stroke-linejoin="round"/><circle cx="218" cy="133.500" r="4.200" fill="${p.t}" stroke="${K}" stroke-width="1.200"/><circle cx="218" cy="133.500" r="1.300" fill="${K}"/>`;
+  if(m===1)g+=`<ellipse cx="216" cy="139" rx="10" ry="3" fill="${p.m}" stroke="${K}" stroke-width="1.500"/><rect x="213.500" y="115" width="5" height="23" fill="${p.m}" stroke="${K}" stroke-width="1.500"/><path d="M211 107h10l-2.500 8h-5z" fill="${p.d}" stroke="${K}" stroke-width="1.500" stroke-linejoin="round"/><path d="M218 122h7" stroke="${K}" stroke-width="2.500"/><path d="M223 116h5l1.500 3v11l2 4h-10l2-4v-11z" fill="${p.d}" stroke="${K}" stroke-width="1.500" stroke-linejoin="round"/>`;
+  if(m===2)g+=`<g transform="translate(-5 0)"><rect x="206" y="128" width="30" height="12" rx="2" fill="${p.m}" stroke="${K}" stroke-width="1.5"/>${[0,1,2].map(i=>`<rect x="${210+i*8}" y="131" width="5" height="3" fill="${p.t}"/>`).join('')}<rect x="206" y="122" width="30" height="6" rx="3" fill="${p.d}" stroke="${K}" stroke-width="1.5"/></g>`;
+  if(m===3)g+=`<g transform="translate(-5 0)"><rect x="204" y="118" width="34" height="22" rx="6" fill="${p.m}" stroke="${K}" stroke-width="1.5"/><circle cx="213" cy="129" r="6" fill="${p.s}" stroke="${K}"/><rect x="222" y="124" width="12" height="4" fill="${p.t}"/><circle cx="231" cy="134" r="2.5" fill="${p.t}"/></g>`;
+  if(m===4)g+=`<g transform="translate(-5 0)"><rect x="204" y="130" width="34" height="10" fill="${p.m}" stroke="${K}" stroke-width="1.5"/><path d="M212 130 l6 -10 h6" stroke="${p.t}" stroke-width="3" fill="none"/><circle cx="226" cy="120" r="3" fill="${p.d}" stroke="${K}"/></g>`;
  }
+ g+='<!--@plant-->';
  if(!ri&&d('plant')){const p=P('plant'),m=v('plant');
   const pot=`<path d="M320 176h28l-4 22h-20z" fill="${p.m}" stroke="${K}" stroke-width="2.5"/>`;
-  if(m===0)g+=pot+`<g fill="${GR}" stroke="${K}" stroke-width="2"><ellipse cx="326" cy="150" rx="8" ry="14" transform="rotate(-25 326 150)"/><ellipse cx="342" cy="148" rx="8" ry="14" transform="rotate(25 342 148)"/><ellipse cx="334" cy="135" rx="8" ry="15"/></g>`;
+  if(m===0)g+=`<path d="M334 178Q331 160 334 142M334 164Q326 156 324 148M334 158Q342 152 345 145" stroke="#8A5A3B" stroke-width="3.500" fill="none" stroke-linecap="round"/>`+pot+`<g fill="${GR}" stroke="${K}" stroke-width="1.800">${[[318,146,-62],[350,143,62],[322,132,-34],[347,130,34],[326,152,-80],[343,153,78],[334,124,0],[334,140,8]].map(([x,y,a])=>`<path d="M${x} ${y+9}Q${x-8} ${y} ${x} ${y-10}Q${x+8} ${y} ${x} ${y+9}Z" transform="rotate(${a} ${x} ${y})"/>`).join('')}</g><g stroke="rgba(255,255,255,.35)" stroke-width="1.200">${[[322,132,-34],[347,130,34],[334,124,0]].map(([x,y,a])=>`<path d="M${x} ${y+5}V${y-6}" transform="rotate(${a} ${x} ${y})"/>`).join('')}</g>`;
   if(m===1)g+=pot+`<path d="M328 176 V140 q0-8 6-8 q6 0 6 8 V176Z" fill="${GR}" stroke="${K}" stroke-width="2"/><path d="M328 156 h-8 v-12 q0-4 4-4 q4 0 4 4" fill="${GR}" stroke="${K}" stroke-width="2"/><circle cx="334" cy="130" r="3" fill="${PK}" stroke="${K}"/>`;
   if(m===2)g+=pot+`<path d="M334 176 Q332 150 336 128" stroke="#8A5A3B" stroke-width="4" fill="none"/><g fill="${GR}" stroke="${K}" stroke-width="1.8"><path d="M336 128 q-20 -6 -26 8 q14 -6 26 -6z"/><path d="M336 128 q20 -6 24 10 q-12 -8 -24 -8z"/><path d="M336 128 q-6 -18 -18 -20 q10 8 16 22z"/><path d="M336 128 q8 -18 20 -18 q-10 8 -18 20z"/></g>`;
   if(m===3)g+=pot+`<g fill="${GR}" stroke="${K}" stroke-width="2"><path d="M334 176 q-24 -10 -16 -34 q12 4 16 34z"/><path d="M334 176 q22 -14 14 -38 q-14 6 -14 38z"/><path d="M334 176 q-4 -28 4 -44 q8 18 -4 44z"/></g><path d="M322 150 l4 4 M344 150 l-4 4" stroke="${r.wall}" stroke-width="2"/>`;
   if(m===4)g+=`<path d="M324 198 h20 l-2 -28 h-16z" fill="rgba(191,224,218,.8)" stroke="${K}" stroke-width="2"/><path d="M334 170 v-20 M334 170 l-8 -16 M334 170 l8 -16" stroke="${GR}" stroke-width="2"/>${[[334,146,RD],[324,152,PK],[344,152,MU],[330,140,PK],[340,140,RD]].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="5" fill="${c}" stroke="${K}" stroke-width="1.4"/>`).join('')}`;
  }
+ g+='<!--@gramo-->';
  if(!ri&&d('gramo')){const p=P('gramo'),m=v('gramo');
   if(m===0)g+=`<rect x="282" y="160" width="36" height="22" fill="${p.m}" stroke="${K}" stroke-width="2.5"/><path d="M300 160v-14" stroke="${p.t}" stroke-width="3"/><path d="M300 146l-16-22q22-10 30 6z" fill="${p.t}" stroke="${K}" stroke-width="2.5"/><path d="M286 182v14M314 182v14" stroke="${K}" stroke-width="3"/>`;
   if(m===1)g+=`<rect x="278" y="150" width="46" height="44" rx="4" fill="${p.m}" ${S2}/><rect x="284" y="156" width="34" height="16" fill="${p.s}" stroke="${K}" stroke-width="1.5"/><path d="M288 164 h26" stroke="${p.t}" stroke-width="2"/><circle cx="290" cy="182" r="4" fill="${p.t}" stroke="${K}"/><circle cx="312" cy="182" r="4" fill="${p.t}" stroke="${K}"/>`;
@@ -2917,20 +2938,33 @@ function office(T,name,spot,lang,fig,V,lbl,ri){
   if(m===3)g+=`<rect x="280" y="176" width="42" height="18" rx="3" fill="${p.m}" ${S2}/><ellipse cx="298" cy="176" rx="14" ry="4" fill="${K}"/><ellipse cx="298" cy="176" rx="3" ry="1" fill="${RD}"/><path d="M316 172 l-8 4" stroke="${p.t}" stroke-width="2.5"/>`;
   if(m===4)g+=`<path d="M282 194 V164 Q301 140 320 164 V194Z" fill="${p.m}" ${S2}/><circle cx="301" cy="170" r="9" fill="${p.s}" stroke="${K}" stroke-width="1.5"/><path d="M296 166 l10 8 M306 166 l-10 8" stroke="${K}" stroke-width=".8"/><rect x="290" y="184" width="22" height="5" fill="${p.t}"/>`;
  }
+ g+='<!--@cat-->';
  if(!ri&&d('cat')){const p=P('cat'),m=v('cat'),c=[K,'#E07B39','#a7a29a','#F5ECD7','#6b4a2f','#1d1a17'][T.cat|0];
-  if(m===0)g+=`<ellipse cx="258" cy="208" rx="18" ry="10" fill="${c}" stroke="${K}" stroke-width="2"/><circle cx="242" cy="196" r="9" fill="${c}" stroke="${K}" stroke-width="2"/><path d="M235 190l2-9 5 6M244 187l5-6 1 9" fill="${c}" stroke="${K}" stroke-width="1.5"/><circle cx="239" cy="196" r="1.6" fill="${MU}"/><circle cx="245" cy="196" r="1.6" fill="${MU}"/><path d="M276 206q12-4 8-16" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M236 203h12" stroke="${p.a}" stroke-width="3"/>`;
-  if(m===1)g+=`<path d="M246 216 Q244 192 258 190 Q272 192 270 216Z" fill="${c}" stroke="${K}" stroke-width="2"/><circle cx="258" cy="184" r="10" fill="${c}" stroke="${K}" stroke-width="2"/><path d="M250 178l1-10 6 6M260 174l6-6 1 10" fill="${c}" stroke="${K}" stroke-width="1.5"/><circle cx="254" cy="184" r="1.8" fill="${MU}"/><circle cx="262" cy="184" r="1.8" fill="${MU}"/><path d="M270 214 q12 0 10 -14" stroke="${c}" stroke-width="4" fill="none"/><path d="M250 194 h16" stroke="${p.a}" stroke-width="3"/>`;
-  if(m===2)g+=`<ellipse cx="262" cy="208" rx="22" ry="10" fill="#C9935E" stroke="${K}" stroke-width="2"/><ellipse cx="238" cy="198" rx="11" ry="9" fill="#C9935E" stroke="${K}" stroke-width="2"/><path d="M232 194 q-6 10 -2 18 q6 -6 6 -16z M244 194 q6 10 2 18 q-6 -6 -6 -16z" fill="#6b4a2f" stroke="${K}" stroke-width="1.5"/><circle cx="234" cy="198" r="1.5" fill="${K}"/><circle cx="241" cy="198" r="1.5" fill="${K}"/><ellipse cx="237" cy="204" rx="3" ry="2" fill="${K}"/><path d="M226 202 h12" stroke="${p.a}" stroke-width="3"/>`;
+  if(m===0)g+=`<ellipse cx="258" cy="208" rx="18" ry="10" fill="${c}" stroke="${K}" stroke-width="2"/><circle cx="242" cy="196" r="9" fill="${c}" stroke="${K}" stroke-width="2"/><path d="M235 190l2-9 5 6M244 187l5-6 1 9" fill="${c}" stroke="${K}" stroke-width="1.5"/><circle cx="239" cy="196" r="1.6" fill="${MU}"/><circle cx="245" cy="196" r="1.6" fill="${MU}"/><path d="M276 206q12-4 8-16" stroke="${K}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M276 206q12-4 8-16" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M236 203h12" stroke="${p.a}" stroke-width="3"/>`;
+  if(m===1)g+=`<path d="M246 216 Q244 192 258 190 Q272 192 270 216Z" fill="${c}" stroke="${K}" stroke-width="2"/><circle cx="258" cy="184" r="10" fill="${c}" stroke="${K}" stroke-width="2"/><path d="M250 178l1-10 6 6M260 174l6-6 1 10" fill="${c}" stroke="${K}" stroke-width="1.5"/><circle cx="254" cy="184" r="1.8" fill="${MU}"/><circle cx="262" cy="184" r="1.8" fill="${MU}"/><path d="M271 213q11 0 9-13" stroke="${K}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M269 213q13 0 11-13" stroke="${c}" stroke-width="3.500" fill="none" stroke-linecap="round"/><path d="M250 194 h16" stroke="${p.a}" stroke-width="3"/>`;
+  if(m===2)g+=`<g stroke="${K}" stroke-width="2" stroke-linejoin="round">
+   <path d="M279 210Q291 206 288 193" fill="none" stroke="${K}" stroke-width="6" stroke-linecap="round"/><path d="M279 210Q291 206 288 193" fill="none" stroke="#C9935E" stroke-width="3" stroke-linecap="round"/>
+   <path d="M243 217Q241 192 258 189Q277 191 280 217Z" fill="#C9935E"/><path d="M251 217Q249 201 258 198Q266 201 265 217Z" fill="#F5ECD7" stroke="none"/>
+   <path d="M243 218q0-6 6-6t6 6zM262 218q0-6 6-6t6 6z" fill="#F5ECD7"/>
+   <path d="M243 180Q242 163 258 162Q274 163 273 180Q273 194 258 195Q243 194 243 180Z" fill="#C9935E"/>
+   <path d="M255.500 164h5Q261 176 265 181Q269 192 258 193Q247 192 251 181Q255 176 255.500 164Z" fill="#F5ECD7" stroke="none"/>
+   <path d="M246 167Q236 168 234 184Q233 196 239 197Q246 196 247 182ZM270 167Q280 168 282 184Q283 196 277 197Q270 196 269 182Z" fill="#6b4a2f"/>
+   <ellipse cx="258" cy="182" rx="4" ry="2.800" fill="${K}"/><path d="M258 185v3M253 188q2.500 2.500 5 0q2.500 2.500 5 0" fill="none" stroke-width="1.500" stroke-linecap="round"/></g>
+   <circle cx="251" cy="175" r="2" fill="${K}"/><circle cx="265" cy="175" r="2" fill="${K}"/><circle cx="251.700" cy="174.300" r=".7" fill="#fff"/><circle cx="265.700" cy="174.300" r=".7" fill="#fff"/><path d="M247 171l5-1.500M269 171l-5-1.500" stroke="#6b4a2f" stroke-width="1.500" stroke-linecap="round"/>
+   <path d="M247 195Q258 201 269 195" fill="none" stroke="${p.a}" stroke-width="3.500" stroke-linecap="round"/><circle cx="258" cy="200" r="2.300" fill="${MU}" stroke="${K}" stroke-width="1"/>`;
   if(m===3)g+=`<path d="M250 216 v-30 M266 216 v-30 M246 186 h24" stroke="${p.d}" stroke-width="3"/><ellipse cx="258" cy="172" rx="8" ry="12" fill="#4F8A4B" stroke="${K}" stroke-width="2"/><circle cx="258" cy="160" r="6" fill="#C8312B" stroke="${K}" stroke-width="2"/><path d="M262 160 l5 2 -5 3z" fill="${MU}" stroke="${K}"/><path d="M258 184 l-3 8 6 0z" fill="#5B8FC7" stroke="${K}"/>`;
   if(m===4)g+=`<path d="M236 200 h44 l-6 18 h-32z" fill="${p.m}" ${S2}/><path d="M240 206 h36 M242 212 h32" stroke="${p.d}" stroke-width="1.5"/><path d="M240 200 Q258 184 276 200Z" fill="${c}" stroke="${K}" stroke-width="2"/><path d="M246 192l1-8 5 5M266 189l5-5 1 8" fill="${c}" stroke="${K}" stroke-width="1.5"/><path d="M252 195 q3 2 6 0 M262 195 q3 2 6 0" stroke="${MU}" stroke-width="1.5" fill="none"/>`;
  }
- if(ri)g+=roomItems(ri,T,V,lang);
+ g+='<!--@-->';if(ri)g+=roomItems(ri,T,V,lang);
+ g+='<!--@neon-->';
  if(!ri&&d('neon')){const m=v('neon'),c=['#ff6fa1','#ff4d4d','#F2C14E','#7fe0d6','#ffa14d','#7fb8ff'][T.neon|0],sh=`style="filter:drop-shadow(0 0 3px ${c})"`;
   const W=[[lang==='ru'?'Открыто':'Open'],[lang==='ru'?'Детектив':'Detective'],['24/7']][m];
-  if(W)g+=`<text x="270" y="130" text-anchor="middle" font-family="Lobster,serif" font-size="18" fill="${c}" ${sh}>${W[0]}</text>`;
-  if(m===3)g+=`<g fill="none" stroke="${c}" stroke-width="3" ${sh}><circle cx="264" cy="120" r="9"/><path d="M271 127 l9 9"/></g>`;
-  if(m===4)g+=`<text x="270" y="136" text-anchor="middle" font-family="Lobster,serif" font-size="30" fill="${c}" ${sh}>?</text>`;
+  const pl=(x,y,w,h)=>`<path d="M${x+9} ${y}L${x+w/2} ${y-7}L${x+w-9} ${y}" fill="none" stroke="${K}" stroke-width="1.500"/><circle cx="${x+w/2}" cy="${y-7}" r="2" fill="${MU}" stroke="${K}" stroke-width="1"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#231d2b" stroke="${K}" stroke-width="2.500"/><rect x="${x+3.500}" y="${y+3.500}" width="${w-7}" height="${h-7}" rx="3.500" fill="none" stroke="${c}" stroke-width="1.300" opacity=".75"/>`;
+  if(W)g+=pl(65,64,76,29)+`<text x="103" y="84" text-anchor="middle" font-family="Lobster,serif" font-size="${m===2?19:m===1?15.500:18}" fill="${c}" ${sh}>${W[0]}</text>`;
+  if(m===3)g+=pl(83,63,40,31)+`<g fill="none" stroke="${c}" stroke-width="2.500" stroke-linecap="round" ${sh}><circle cx="100.500" cy="76" r="6.500"/><path d="M105.500 81l6 6"/></g>`;
+  if(m===4)g+=pl(85,63,36,31)+`<text x="103" y="87" text-anchor="middle" font-family="Lobster,serif" font-size="24" fill="${c}" ${sh}>?</text>`;
  }
+ g=placeItems(g,V.pos);
  if(fig)g+=fig;
  if(spot&&SP[spot]){const [x,y]=SP[spot],w=Math.max(60,(lbl||'').length*6.4+18),tx=Math.min(Math.max(x,w/2+4),356-w/2);
   g+=`<g class="spot"><circle cx="${x}" cy="${y}" r="14" fill="rgba(242,193,78,.35)" stroke="${MU}" stroke-width="2.5" stroke-dasharray="4 3"/><text x="${x}" y="${y+5}" text-anchor="middle" font-weight="800" font-size="15" fill="${K}">+</text></g>`;
@@ -2960,7 +2994,7 @@ function fullBody(a,o){
  if(!o.bare&&back.includes(PO.L))g+=bentArm(PO.L,1,tp,hc2,ak);
  // ноги, обувь, потом низ: штанины и подолы ложатся поверх обуви
  const shoe=(SHO[sh]||SHO.oxford)(shc,sk),bare=o.bare;
- let low=`<path d="M34.500 144L35 181H43.500L44.500 144Z" fill="${sk}" ${W}/><path d="M65.500 144L65 181H56.500L55.500 144Z" fill="${sk}" ${W}/>`+`<g transform="translate(39.500 0)">${shoe}</g><g transform="translate(60.500 0) scale(-1 1)">${shoe}</g>`;
+ const LT=o.bare?110:144;let low=`<path d="M34.500 ${LT}L35 181H43.500L44.500 ${LT}Z" fill="${sk}" ${W}/><path d="M65.500 ${LT}L65 181H56.500L55.500 ${LT}Z" fill="${sk}" ${W}/>`+`<g transform="translate(39.500 0)">${shoe}</g><g transform="translate(60.500 0) scale(-1 1)">${shoe}</g>`;
  if(!bare&&!dress&&of!=='skate'&&!(coat&&WIDEB.includes(bt)))low+=(BOTT[bt]||BOTT.pants)(bc);
  g+=m?`<g transform="translate(-5.500 0) scale(1.110 1)">${low}</g>`:low;
  if(bare)return `<svg class="fig" viewBox="${o.vb||'18 143 64 50'}">${g}</svg>`;
@@ -3372,7 +3406,7 @@ const TX={
   buyT:'Тестовая покупка',buyD:'Цены в Telegram Stars ⭐. Сейчас тест: звёзды не списываются.',buy:'Купить',cancel:'Отмена',apply:'Применить',applied:'Применена',wear:'Надеть',worn:'Надето',tryOn:'Примерить',now:'Сейчас',withPack:'С набором',toShop:'В магазин',
   name:'Имя детектива',random:'Случайный',solved:'дел',perfect:'на 3★',starsT:'звёзд',hints:'подсказок',
   gBase:'Основа',gFace:'Лицо',gHair:'Волосы',gAcc:'Аксессуары',gCloth:'Одежда',gBg:'Фон',gPacks:'Наборы',
-  gender:'Пол',female:'Женский',male:'Мужской',skin:'Кожа',eyes:'Глаза',lash:'Ресницы',brows:'Брови',mouth:'Рот',lipc:'Цвет губ',face:'Детали',hair:'Причёска',hcol:'Цвет волос',beard:'Борода',mus:'Усы',hat:'Головной убор',glasses:'Очки',jewel:'Украшения',outfit:'Фасон',top:'Цвет одежды',bg:'Фон',premium:'набор',
+  otop:'Верх',ofull:'Платья и пальто',gender:'Пол',female:'Женский',male:'Мужской',skin:'Кожа',eyes:'Глаза',lash:'Ресницы',brows:'Брови',mouth:'Рот',lipc:'Цвет губ',face:'Детали',hair:'Причёска',hcol:'Цвет волос',beard:'Борода',mus:'Усы',hat:'Головной убор',glasses:'Очки',jewel:'Украшения',outfit:'Фасон',top:'Цвет одежды',bg:'Фон',premium:'набор',
   settings:'Настройки',lang:'Язык',sound:'Звук',autoX:'Авто-крестики',theme:'Тема',howto:'Как играть',reset:'Сбросить прогресс',resetQ:'Удалить весь прогресс?',yes:'Да, сбросить',version:'Тестовая версия 0.6',claim:'Забрать',ok:'Понятно',
   locked:'Закрыто',lifeAd:'+1 жизнь',north:'Север',south:'Юг',west:'Запад',east:'Восток',
   chs:['Особняк Блэквуд','Отель «Ривьера»','Ночной экспресс'],chTag:['туманная Англия, 1952','Лазурный берег, 1958','через Альпы, 1961'],unlockAfter:'Откроется после дела №',
@@ -3397,7 +3431,7 @@ const TX={
   buyT:'Test purchase',buyD:'Prices are in Telegram Stars ⭐. This is a test: no Stars are charged.',buy:'Buy',cancel:'Cancel',apply:'Apply',applied:'Applied',wear:'Wear',worn:'Wearing',tryOn:'Try on',now:'Now',withPack:'With pack',toShop:'To the shop',
   name:'Detective name',random:'Random',solved:'cases',perfect:'3★',starsT:'stars',hints:'hints',
   gBase:'Basics',gFace:'Face',gHair:'Hair',gAcc:'Accessories',gCloth:'Clothes',gBg:'Backdrop',gPacks:'Packs',
-  gender:'Gender',female:'Female',male:'Male',skin:'Skin',eyes:'Eyes',lash:'Lashes',brows:'Brows',mouth:'Mouth',lipc:'Lip colour',face:'Details',hair:'Hairstyle',hcol:'Hair colour',beard:'Beard',mus:'Moustache',hat:'Headwear',glasses:'Glasses',jewel:'Jewellery',outfit:'Cut',top:'Outfit colour',bg:'Backdrop',premium:'pack',
+  otop:'Tops',ofull:'Dresses & coats',gender:'Gender',female:'Female',male:'Male',skin:'Skin',eyes:'Eyes',lash:'Lashes',brows:'Brows',mouth:'Mouth',lipc:'Lip colour',face:'Details',hair:'Hairstyle',hcol:'Hair colour',beard:'Beard',mus:'Moustache',hat:'Headwear',glasses:'Glasses',jewel:'Jewellery',outfit:'Cut',top:'Outfit colour',bg:'Backdrop',premium:'pack',
   settings:'Settings',lang:'Language',sound:'Sound',autoX:'Auto crosses',theme:'Theme',howto:'How to play',reset:'Reset progress',resetQ:'Delete all progress?',yes:'Yes, reset',version:'Test build 0.6',claim:'Claim',ok:'Got it',
   locked:'Locked',lifeAd:'+1 life',north:'North',south:'South',west:'West',east:'East',
   chs:['Blackwood Manor','Hotel Riviera','The Night Express'],chTag:['foggy England, 1952','French Riviera, 1958','across the Alps, 1961'],unlockAfter:'Unlocks after case #',
@@ -3431,12 +3465,12 @@ Object.assign(TX.en,{sMusic:'Music',sSfx:'Sound effects',sVib:'Vibration',sDark:
  support:'Support',soon:'soon',legal:'Legal information',legalSub:'Terms, privacy, purchases',
  euWaive:'Digital purchase: you agree it is delivered immediately and understand that you then lose the 14-day right of withdrawal.'});
 Object.assign(TX.ru,{hintsT:'Подсказки',hintInv:'в запасе',adHint:'Смотреть рекламу',adHintD:'Получи +2 подсказки',adHintLeft:'осталось сегодня',hintN:n=>n+' '+(n%10===1&&n%100!==11?'подсказка':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'подсказки':'подсказок'),
- hPop:'Популярно',hBest:'Выгодно',noHintsT:'Подсказки закончились',noHintsD:'Три бесплатные подсказки на сегодня уже использованы, и запаса нет. Завтра будут новые.',hintCoin:'Подсказка за 150 монет',toShopH:'Купить подсказки',
+ hPop:'Популярно',hBest:'Выгодно',noHintsT:'Подсказки закончились',noHintsD:'Каждый день у тебя 3 бесплатные подсказки. Сегодня они уже использованы, завтра будут новые.',hintCoin:'Подсказка за 150 монет',toShopH:'Купить подсказки',
  starterT:'Набор детектива',starterD:'20 подсказок, 1000 монет и образ «Нуар». Только один раз — для новых детективов.',starterOld:'350 ⭐',
  refT:'Позови друга — подарки получите оба',refD:'Друг сразу получит 3 подсказки и 100 монет. Ты получишь 10 подсказок, когда друг раскроет 10 дел.',refSoon:'Награда пригласившему начнёт работать, когда подключим бота.',
  refGiftT:'Подарок от друга!',refGiftD:'Тебя пригласили в Clocked — держи 3 подсказки и 100 монет.'});
 Object.assign(TX.en,{hintsT:'Hints',hintInv:'in stock',adHint:'Watch an ad',adHintD:'Get +2 hints',adHintLeft:'left today',hintN:n=>n+' hint'+(n===1?'':'s'),
- hPop:'Popular',hBest:'Best value',noHintsT:'Out of hints',noHintsD:'You have used today’s three free hints and have none in stock. New ones come tomorrow.',hintCoin:'Hint for 150 coins',toShopH:'Buy hints',
+ hPop:'Popular',hBest:'Best value',noHintsT:'Out of hints',noHintsD:'You get 3 free hints every day. Today’s are used up, new ones come tomorrow.',hintCoin:'Hint for 150 coins',toShopH:'Buy hints',
  starterT:'Detective kit',starterD:'20 hints, 1000 coins and the Noir look. One time only — for new detectives.',starterOld:'350 ⭐',
  refT:'Invite a friend — you both get rewards',refD:'Your friend gets 3 hints and 100 coins right away. You get 10 hints once they solve 10 cases.',refSoon:'The inviter reward starts working once the bot is connected.',
  refGiftT:'A gift from a friend!',refGiftD:'You were invited to Clocked — here are 3 hints and 100 coins.'});
@@ -3649,13 +3683,13 @@ const TASKS=[
  {id:'lamp',c:1,ru:'Настольная лампа',en:'Desk lamp'},
  {id:'phone',c:1,ru:'Телефон',en:'Telephone'},
  {id:'board',c:2,ru:'Доска улик',en:'Clue board'},
- {id:'blinds',c:2,ru:'Жалюзи',en:'Blinds'},
+ {id:'blinds',c:2,ru:'Шторы и жалюзи',en:'Curtains and blinds'},
  {id:'coat',c:2,ru:'Вешалка со шляпой',en:'Coat rack'},
- {id:'plant',c:2,ru:'Фикус в кадке',en:'Potted fig tree'},
+ {id:'plant',c:2,ru:'Растение',en:'Plant'},
  {id:'gramo',c:3,ru:'Граммофон',en:'Gramophone'},
  {id:'safe',c:3,ru:'Сейф для улик',en:'Evidence safe'},
- {id:'cat',c:3,ru:'Кот-напарник',en:'Cat partner'},
- {id:'neon',c:3,ru:'Неон «Открыто»',en:'"Open" neon'}
+ {id:'cat',c:3,ru:'Зверь-напарник',en:'Animal partner'},
+ {id:'neon',c:3,ru:'Неоновая вывеска',en:'Neon sign'}
 ];
 const ROOMN=[['Кабинет','Office'],['Архив','Archive'],['Фотолаборатория','Darkroom'],['Комната улик','Evidence room'],['Гостиная для клиентов','Client lounge'],['Библиотека','Library'],['Лаборатория','Lab'],['Мансарда','Attic']];
 const roomName=i=>{const r=ROOMN[i%ROOMN.length];return t('roomN')+' '+(i+1)+' · '+(S.lang==='ru'?r[0]:r[1])};
@@ -3664,7 +3698,7 @@ const tasksDone=()=>TASKS.filter(x=>S.tasks[x.id]!==undefined).length;
 const roomFull=()=>tasksDone()>=TASKS.length&&(S.rooms||[]).length+1<ROOMN.length;
 function openRoom(){if(!roomFull())return;S.rooms=S.rooms||[];const i=S.rooms.length,ru=S.lang==='ru',old={tasks:JSON.parse(JSON.stringify(S.tasks)),tvar:JSON.parse(JSON.stringify(S.tvar))};
  S.rooms.push(old);S.tasks={room:roomLook(i+1).s,sign:S.tasks.sign};S.tvar={wall:roomLook(i+1).wall,floor:roomLook(i+1).floor,sign:old.tvar.sign|0};S.roomv=2;save();render();tune([523,659,784,1046]);
- modal(`<h2>${ru?`«${ROOMN[i][0]}» готов!`.replace(/«(Фотолаборатория|Комната улик|Гостиная для клиентов|Библиотека|Лаборатория|Мансарда)» готов!/,'«$1» готова!'):`${ROOMN[i][1]} is ready!`}</h2><div class="office small">${office(old.tasks,S.agencyName||t('agencyDefault'),null,S.lang,null,old.tvar,'',i)}</div><p>${ru?`Открылась новая комната: <b>«${ROOMN[i+1][0]}»</b>. Там всё новое: ${itemsOf(i+1).filter(x=>['coat','desk','cat'].includes(x.id)).map(x=>x.ru.toLowerCase()).join(', ')} и другое.`:`A new room is open: <b>${ROOMN[i+1][1]}</b>. Everything in it is new: ${itemsOf(i+1).filter(x=>['coat','desk','cat'].includes(x.id)).map(x=>x.en.toLowerCase()).join(', ')} and more.`}</p><p class="mut">${ru?'Готовая комната остаётся в агентстве. Нажми на неё, чтобы посмотреть или поменять стиль.':'The finished room stays in the agency. Tap it to look around or change its style.'}</p><button class="btn y" data-a="mclose">${ru?'Смотреть новую комнату':'See the new room'}</button>`)}
+ modal(`<h2>${ru?`«${ROOMN[i][0]}» готов!`.replace(/«(Фотолаборатория|Комната улик|Гостиная для клиентов|Библиотека|Лаборатория|Мансарда)» готов!/,'«$1» готова!'):`${ROOMN[i][1]} is ready!`}</h2><div class="office small">${office(old.tasks,S.agencyName||t('agencyDefault'),null,S.lang,null,old.tvar,'',i)}</div>${roomProg(old.tasks,1)}<p>${ru?`Все 12 вещей собраны, поэтому открылась новая комната: <b>«${ROOMN[i+1][0]}»</b>. Там нужны другие вещи: ${itemsOf(i+1).filter(x=>['coat','desk','cat'].includes(x.id)).map(x=>x.ru.toLowerCase()).join(', ')} и другое.`:`You have collected all 12 items, so a new room is open: <b>${ROOMN[i+1][1]}</b>. It needs different items: ${itemsOf(i+1).filter(x=>['coat','desk','cat'].includes(x.id)).map(x=>x.en.toLowerCase()).join(', ')} and more.`}</p><p class="mut">${ru?'Готовая комната остаётся в агентстве. Нажми на неё, чтобы посмотреть или поменять стиль.':'The finished room stays in the agency. Tap it to look around or change its style.'}</p><button class="btn y" data-a="mclose">${ru?'Смотреть новую комнату':'See the new room'}</button>`)}
 const roomAuto=()=>{if(screen==='agency'&&!$('ov')&&roomFull())openRoom()};
 // показать в ленте ту комнату, которую обставляем сейчас
 const stripCur=()=>{const s=document.querySelector('.rstrip'),c=s&&s.querySelector('.rcard.cur');if(c)s.scrollLeft=c.offsetLeft-s.firstElementChild.offsetLeft};
@@ -4035,6 +4069,8 @@ const NEWO={
  ball:{b:'dress',sl:'puff',td:m=>`M${m?11:19} 96L${m?26:31} 122Q2 138 0 180Q50 192 100 180Q98 138 ${m?74:69} 122L${m?89:81} 96Z`,i:q=>cN('M0 58H100V84Q50 100 0 84Z',q.sk)+cL('M16 86Q50 102 84 86',K,1.900)+cL('M31 122Q50 130 69 122','#fff',3)+cL('M38 128Q22 150 18 184M50 128V188M62 128Q78 150 82 184','rgba(29,26,23,.22)',1.700)+cL('M4 160Q14 170 24 162Q36 174 50 165Q64 174 76 162Q86 170 96 160','#fff',3.200)+[[24,163],[50,166],[76,163]].map(([x,y])=>cP(`M${x} ${y}l-7-4v8zM${x} ${y}l7-4v8z`,RD,1.300)+cC(x,y,1.700,RD)).join('')}
 };
 const nBase=of=>NEWO[of]||null;
+// вещь во весь рост: платье, пальто, комбинезон
+const isFull=(v,m)=>v==='overall'||['dress','coat','skate'].includes(outBase(v,m));
 function nArt(a,clip,redraw){const N=NEWO[a.outfit];if(!N)return '';const q={m:a.g==='m',tp:topCol(a),sk:skinCol(a)},id='k'+(++CID);
  return `<defs><clipPath id="${id}"><path d="${clip}"/></clipPath></defs>${N.i?`<g clip-path="url(#${id})">${N.i(q)}</g>`:''}<path d="${redraw}" fill="none" stroke="${K}" stroke-width="2.5" stroke-linejoin="round"/>${N.o?N.o(q):''}`}
 /* ---- низ ---- */
@@ -4455,7 +4491,7 @@ SCR.quick=()=>{
 };
 SCR.game=()=>{
  const pz=G.pz,n=pz.n,all=G.place.every(c=>c>=0),C=CRIME[pz.crime];
- return `<div class="gtop"><h2>${G.daily?t('dcase'):G.cfg&&G.cfg.event!==undefined?(S.lang==='ru'?'Папка №':'File #')+(G.cfg.event+1):G.quick?t('quickCase'):t('case')+' №'+G.l}</h2>${S.combo&&S.combo.n>=1&&Date.now()-S.combo.ts<45*60e3?`<span class="gcombo" title="combo">🔥${S.combo.n}</span>`:''}<span class="gtime" aria-label="timer">⏱ <b id="gtime">${fmtT(elapsed())}</b></span>${dbadge(pz.diff)}<button class="qhelp" data-a="howto" aria-label="${t('howto')}">?</button></div>
+ return `<div class="gtop"><h2>${G.daily?t('dcase'):G.cfg&&G.cfg.event!==undefined?(S.lang==='ru'?'Папка №':'File #')+(G.cfg.event+1):G.quick?t('quickCase'):(S.lang==='ru'?'Дело №':'Case #')+G.l}</h2>${S.combo&&S.combo.n>=1&&Date.now()-S.combo.ts<45*60e3?`<span class="gcombo" title="combo">🔥${S.combo.n}</span>`:''}<span class="gtime" aria-label="timer">⏱ <b id="gtime">${fmtT(elapsed())}</b></span>${dbadge(pz.diff)}<button class="qhelp" data-a="howto" aria-label="${t('howto')}">?</button></div>
  <div class="ruleline">${cbadge(pz.crime)} ${t('r1')} <b>${L(C.rule)}</b></div>${pz.liar?`<button class="liarln" data-a="liarinfo"><b>💬 ${t('liarT')}.</b> ${t('liarRule')} <u>${S.lang==='ru'?'Как это?':'How it works'}</u></button>`:''}
  <div class="bwrap">${boardTop()}<span class="ctape" aria-hidden="true">${S.lang==='ru'?'НЕ ПЕРЕСЕКАТЬ · ПОЛИЦИЯ · НЕ ПЕРЕСЕКАТЬ':'POLICE LINE · DO NOT CROSS · POLICE LINE'}</span><span class="cmp n">${t('north')}</span><span class="cmp s">${t('south')}</span><span class="cmp w">${t('west')}</span><span class="cmp e">${t('east')}</span>
  <div class="bframe"><span></span><div class="cn" style="grid-template-columns:repeat(${n},1fr)">${[...Array(n)].map((_,i)=>`<i>${i+1}</i>`).join('')}</div><div class="rn" style="grid-template-rows:repeat(${n},1fr)">${[...Array(n)].map((_,i)=>`<i>${i+1}</i>`).join('')}</div><div class="board" id="board" style="grid-template-columns:repeat(${n},1fr)"></div></div></div>
@@ -4571,11 +4607,24 @@ const swatch=s=>`<span class="swt"><i style="background:${s.m}"></i><i style="ba
 function stylePicker(id,ri){
  const past=ri!==undefined&&ri!=='',W=past?S.rooms[+ri]:S,RI=past?` data-ri="${ri}"`:'';
  const RR=past?+ri:curRoom(),x=itemsOf(RR).find(y=>y.id===id),M=modelsOf(RR,id);
- modal(`<h2>${x?L(x):t('walls')}</h2><div class="office small">${office(W.tasks,S.agencyName||t('agencyDefault'),null,S.lang,null,W.tvar,'',RR)}</div>
+ modal(`<h2>${x?L(x):t('walls')}</h2><div class="office small ${x?'mv':''}" ${x?`data-mv="${id}"${RI}`:''}>${office(W.tasks,S.agencyName||t('agencyDefault'),null,S.lang,null,W.tvar,'',RR)}</div>
+ ${x&&!past&&RR+1<ROOMN.length?roomProg(W.tasks):''}
+ ${x?`<div class="mvh"><span>${S.lang==='ru'?'Перетащи вещь пальцем, куда хочешь':'Drag the item wherever you like'}</span><button class="chip" data-a="mvback" data-id="${id}"${RI} ${(W.tvar.pos||{})[id]?'':'hidden'}>↺ ${S.lang==='ru'?'На место':'Put back'}</button></div>`:''}
  ${(id==='room'?[['wall','wallM'],['floor','floorM']]:M?[[id,'chooseModel']]:[]).map(([mk,lab])=>`<p class="mut" style="margin:8px 0 6px">${t(lab)}</p><div class="chips" style="justify-content:center">${modelsOf(RR,mk).map((m,i,Z)=>`<button class="chip ${(W.tvar[mk]|0)%Z.length===i?'on':''}" data-a="modelsel" data-id="${mk}" data-r="${id}" data-v="${i}"${RI}>${S.lang==='ru'?m[0]:m[1]}</button>`).join('')}</div>`).join('')}
  <p class="mut" style="margin:8px 0">${t('chooseStyle')}</p><div class="stgrid">${STYLES.map((s,i)=>`<button class="stopt ${(W.tasks[id]|0)===i?'on':''}" data-a="stylesel" data-id="${id}" data-v="${i}"${RI}>${swatch(s)}<b>${L(s)}</b></button>`).join('')}</div>
- <button class="btn" ${past?`data-a="roomview" data-i="${ri}"`:'data-a="mclose"'}>${t('done')}</button>`);
+ <button class="btn" ${past?`data-a="roomview" data-i="${ri}"`:'data-a="mclose"'}>${t('done')}</button>`);mvMark();
 }
+// сколько вещей уже стоит в комнате
+const roomProg=(T,big)=>{const n=TASKS.filter(x=>T[x.id]!==undefined).length,N=TASKS.length,ru=S.lang==='ru';return `<div class="rprog ${big?'big':''} ${n>=N?'full':''}"><b>${n>=N?'✓ ':''}${ru?`${n} из ${N} вещей на месте`:`${n} of ${N} items in place`}</b><span class="rpd">${TASKS.map((_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>${big?'':`<small>${n>=N?(ru?'Комната готова! Закрой окно, и откроется следующая.':'The room is ready! Close this window to open the next one.'):(ru?'Собери все, и откроется новая комната':'Collect them all to open a new room')}</small>`}</div>`};
+// рамка вокруг вещи, которую можно двигать
+function mvMark(){const w=document.querySelector('#ov .mv'),e=w&&w.querySelector(`[data-it="${w.dataset.mv}"]`);if(!e)return;try{const b=e.getBBox(),R=document.createElementNS('http://www.w3.org/2000/svg','rect');e._bb=[b.x,b.y,b.width,b.height];Object.entries({class:'mvr',x:b.x-3,y:b.y-3,width:b.width+6,height:b.height+6,rx:6,fill:'none',stroke:'#C8312B','stroke-width':2,'stroke-dasharray':'5 4'}).forEach(([k,v])=>R.setAttribute(k,v));e.appendChild(R)}catch(x){}}
+let MV=null;
+document.addEventListener('pointerdown',ev=>{const w=ev.target.closest&&ev.target.closest('#ov .mv');if(!w)return;const id=w.dataset.mv,e=w.querySelector(`[data-it="${id}"]`),v=w.querySelector('svg');if(!e||!e._bb)return;const W=w.dataset.ri?S.rooms[+w.dataset.ri]:S,p=(W.tvar.pos||{})[id]||[0,0];MV={id,e,w,W,x:ev.clientX,y:ev.clientY,p0:p.slice(),p:p.slice(),k:360/v.getBoundingClientRect().width,go:0};try{w.setPointerCapture(ev.pointerId)}catch(x){}});
+document.addEventListener('pointermove',ev=>{if(!MV)return;const m=MV,[bx,by,bw,bh]=m.e._bb,cl=(v,a,b)=>Math.round(Math.min(Math.max(v,Math.min(0,a)),Math.max(0,b))),dx=(ev.clientX-m.x)*m.k,dy=(ev.clientY-m.y)*m.k;if(!m.go&&Math.hypot(dx,dy)<4)return;if(!m.go){m.go=1;if(!LOWK.includes(m.id))m.e.parentNode.appendChild(m.e)}
+ m.p=[cl(m.p0[0]+dx,2-bx,358-bx-bw),cl(m.p0[1]+dy,2-by,228-by-bh)];const dk=RIDE.includes(m.id)&&(m.W.tvar.pos||{}).desk||[0,0];m.e.setAttribute('transform',`translate(${m.p[0]+dk[0]} ${m.p[1]+dk[1]})`);
+ if(m.id==='desk')RIDE.forEach(k=>{const q=m.w.querySelector(`[data-it="${k}"]`),z=(m.W.tvar.pos||{})[k]||[0,0];if(q)q.setAttribute('transform',`translate(${z[0]+m.p[0]} ${z[1]+m.p[1]})`)})});
+const mvEnd=()=>{const m=MV;MV=null;if(!m||!m.go)return;const P=m.W.tvar.pos=m.W.tvar.pos||{};delete P[m.id];if(m.p[0]||m.p[1])P[m.id]=m.p;sfx('tick');save();render();const b=document.querySelector('#ov [data-a=mvback]');if(b)b.hidden=!P[m.id]};
+document.addEventListener('pointerup',mvEnd);document.addEventListener('pointercancel',mvEnd);
 function renameModal(){
  modal(`<h2>${t('signName')}</h2><input class="inp" id="agn" maxlength="22" value="${esc(S.agencyName)}" placeholder="${t('agencyDefault')}"><button class="btn" data-a="renameok">${t('save')}</button><button class="btn w" data-a="mclose">${t('cancel')}</button>`);
  setTimeout(()=>{const e=$('agn');if(e)e.focus()},50);
@@ -4688,8 +4737,8 @@ addO('pat','pin diag:60 bigdots:60 zig:100 hearts:100 starsp:100 bolts:100 camo:
 // порядок на полке: сначала бесплатное, потом по цене, вещи из наборов в конце
 Object.keys(AVO).forEach(k=>{if(['g','skin','bg','face'].includes(k))return;const w=o=>o.pk||o.th!==undefined?1e6:o.p||0;AVO[k]=AVO[k].map((o,i)=>[o,i]).sort((a,b)=>w(a[0])-w(b[0])||a[1]-b[1]).map(x=>x[0])});
 const NUMK=['skin','hc','top','bg','lipc','ecol','bcol','botc','shoec'],TOGGLE=['face'];
-const GROUPS=[['base','gBase',['skin']],['face','gFace',['eyes','ecol','lash','brows','bcol','mouth','lipc','face']],['hair','gHair',['hair','hc','beard','mus']],['acc','gAcc',['hat','glasses','jhead','earr','neck','pierce','hand']],['cloth','gCloth',['outfit','pat','top','bottom','botc','shoes','shoec']],['bgg','gBg',['bg']],['packs','gPacks',['packs']]];
-const TABL={g:'gender',skin:'skin',eyes:'eyes',ecol:'ecol',lash:'lash',brows:'brows',bcol:'bcol',mouth:'mouth',lipc:'lipc',face:'face',hair:'hair',hc:'hcol',beard:'beard',mus:'mus',hat:'hat',glasses:'glasses',jhead:'jhead',earr:'earr',neck:'neck',pierce:'pierce',hand:'hand',outfit:'outfit',pat:'pat',top:'top',bottom:'bottom',botc:'botc',shoes:'shoes',shoec:'shoec',bg:'bg',packs:'packs'};
+const GROUPS=[['base','gBase',['skin']],['face','gFace',['eyes','ecol','lash','brows','bcol','mouth','lipc','face']],['hair','gHair',['hair','hc','beard','mus']],['acc','gAcc',['hat','glasses','jhead','earr','neck','pierce','hand']],['cloth','gCloth',['outfit','bottom','full','shoes','pat']],['bgg','gBg',['bg']],['packs','gPacks',['packs']]];
+const TABL={g:'gender',skin:'skin',eyes:'eyes',ecol:'ecol',lash:'lash',brows:'brows',bcol:'bcol',mouth:'mouth',lipc:'lipc',face:'face',hair:'hair',hc:'hcol',beard:'beard',mus:'mus',hat:'hat',glasses:'glasses',jhead:'jhead',earr:'earr',neck:'neck',pierce:'pierce',hand:'hand',outfit:'otop',full:'ofull',pat:'pat',top:'top',bottom:'bottom',botc:'botc',shoes:'shoes',shoec:'shoec',bg:'bg',packs:'packs'};
 const bought=(o,k)=>o.p&&S.owned['i_'+o.v+k];
 const locked=(o,k)=>(o.p&&!S.owned['i_'+o.v+k])||(o.pk&&!S.owned[o.pk])||(o.th!==undefined&&!S.themes[o.th]);
 const visible=(o)=>(!o.old||S.av.hair===o.v)&&(!o.pk||S.owned[o.pk])&&(o.th===undefined||S.themes[o.th]);
@@ -4739,7 +4788,7 @@ function optFace(tab,o,prev){
  const P0=(x)=>Object.assign(prev(tab,o.v),{hand:'',neck:'',hat:'',jhead:''},x||{});
  if(tab==='bottom')return fullBody(P0({outfit:'v',pat:''}),{vb:'6 107 88 88'});
  if(tab==='shoes')return fullBody(P0({g:'f'}),{bare:1,vb:o.v==='over'||o.v==='boots'||o.v==='wellies'||o.v==='cowb'?'21 140 58 58':'25 147 50 50'});
- if(tab==='outfit')return fullBody(P0({pat:'',bottom:S.av.bottom}),{vb:nBase(o.v)&&NEWO[o.v].b==='dress'||['dress','coat'].includes(outBase(o.v,S.av.g==='m'))?'-13 66 126 126':'9 68 82 82'});
+ if(tab==='outfit')return fullBody(P0({pat:'',bottom:S.av.bottom}),{vb:isFull(o.v,S.av.g==='m')?'-13 66 126 126':'9 68 82 82'});
  if(tab==='pat')return fullBody(P0(),{vb:'18 69 64 64'});
  if(tab==='earr')return avatar(P0({hair:LONGH.includes(S.av.hair)||S.av.hair==='wave'||S.av.hair==='afro'?'bun':S.av.hair,glasses:''}),{vb:'2 38 46 46'});
  if(tab==='neck')return avatar(prev(tab,o.v),{vb:'29 58 42 42'});
@@ -4763,7 +4812,7 @@ function packVisible(id){const p=PACKS[id];if(S.owned[id])return true;if(p.ev)re
 function packsStrip(){const all=Object.keys(PACKS).filter(packVisible),f=S.pf||'all',ids=all.filter(id=>f==='all'||(f==='own'?S.owned[id]:!S.owned[id])),cnt=all.filter(id=>S.owned[id]).length;
  return `<div class="pfil">${[['all',(S.lang==='ru'?'Все':'All')+' · '+all.length],['own',(S.lang==='ru'?'Куплено':'Owned')+' · '+cnt],['buy',(S.lang==='ru'?'Не куплено':'Not owned')+' · '+(all.length-cnt)]].map(([k,l])=>`<button class="chip ${f===k?'on':''}" data-a="pfil" data-v="${k}">${l}</button>`).join('')}</div>`+(ids.length?`<div class="pstrip">${ids.map(id=>{const pk=PACKS[id],own=S.owned[id],worn=own&&packWorn(id);return `<div class="pcard ${prevPack===id||worn?'on':''} ${worn?'worn':''}">${figCard(withPack(S.av,id))}<b>${L(pk)}</b>${own?(worn?`<span class="wornb">✓ ${t('worn')}</span>`:`<button class="btn sm y" data-a="wear" data-id="${id}">${t('wear')}</button>`):`<button class="btn sm w" data-a="tryon" data-id="${id}">${prevPack===id?t('trying'):t('tryOn')}</button>${pk.lim?`<span class="limb">⏳ ${evLeftTxt()}</span>`:''}<button class="btn sm y" data-a="buy" data-id="${id}">${t('buy')} · ${pk.p}</button>`}</div>`}).join('')}</div>`:`<p class="mut" style="margin:4px 0 12px">${S.lang==='ru'?'Пока ни одного купленного набора — загляни во «Все».':'No packs yet — check “All”.'}</p>`)}
 // палитра: свой цвет одежды, обуви и любой надетой вещи, всегда бесплатно
-const PALK=['skin','top','botc','shoec'],ROWK={outfit:'top',bottom:'botc',shoes:'shoec'},palCur=(k,a)=>k==='skin'?skinCol(a):k==='top'?topCol(a):colOf(k==='botc'?BOTC:SHOEC,a[k]),SWK=['skin','hc','lipc','ecol','bcol','top','botc','shoec'],ACSW=['#C8312B','#E07AA0','#F07A2B','#F2C14E','#4F8A4B','#3E8E87','#5B8FC7','#2A3F8F','#7B4E8E','#6b4a2f','#2b2624','#ffffff'];
+const PALK=['skin','top','botc','shoec'],ROWK={outfit:'top',bottom:'botc',shoes:'shoec'},palCur=(k,a)=>k==='skin'?skinCol(a):k==='top'?topCol(a):colOf(k==='botc'?BOTC:SHOEC,a[k]),SWK=['skin','hc','lipc','ecol','bcol','top','botc','shoec'],ACSW=['#C8312B','#E07AA0','#F07A2B','#F2C14E','#4F8A4B','#3E8E87','#5B8FC7','#2A3F8F','#7B4E8E','#6b4a2f','#2b2624','#ffffff'],CLSW=[...ACSW,'#F5ECD7'];
 const PBR=`<svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2a10 10 0 1 0 0 20c2 0 2-1.500 1.500-2.800-.6-1.600.5-2.700 2-2.700H18a4 4 0 0 0 4-4.300C21.600 6 17.300 2 12 2z" fill="#fff" stroke="#1d1a17" stroke-width="2"/><circle cx="7.500" cy="11" r="1.800" fill="#C8312B"/><circle cx="11" cy="6.800" r="1.800" fill="#F2C14E"/><circle cx="16" cy="8.500" r="1.800" fill="#3E8E87"/></svg>`;
 let PAL=null;
 const h2x=(h,s,l)=>{s/=100;l/=100;const f=n=>{const k=(n+h/30)%12,a=s*Math.min(l,1-l);return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,'0')};return '#'+f(0)+f(8)+f(4)},x2h=x=>{const n=parseInt(x.slice(1),16),r=(n>>16)/255,g=((n>>8)&255)/255,b=(n&255)/255,M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m,l=(M+m)/2;let h=0;if(d)h=M===r?((g-b)/d+6)%6:M===g?(b-r)/d+2:(r-g)/d+4;return [Math.round(h*60),Math.round(d?d/(1-Math.abs(2*l-1))*100:0),Math.round(l*100)]};
@@ -4778,20 +4827,20 @@ SCR.profile=()=>{migAv();
  const m=S.av.g==='m';
  const gid=sub.g||'base',grp=GROUPS.find(x=>x[0]===gid)||GROUPS[0];
  const tabs=grp[2].filter(k=>m||!['beard','mus'].includes(k));
- const tab=tabs.includes(sub.t)?sub.t:tabs[0];
+ const vt=tabs.includes(sub.t)?sub.t:tabs[0],tab=vt==='full'?'outfit':vt;
  const isOn=(k,v)=>TOGGLE.includes(k)?togOn(S.av,v):(S.av[k]??(NUMK.includes(k)?0:''))===v;
  const prev=avTry;
  const ru=S.lang==='ru',colT=PALK.includes(tab);
  const optBtn=o=>{const lk=locked(o,tab),own=bought(o,tab),on=isOn(tab,o.v),tag=lk&&o.p?`<span class="ost">${o.p+' '+CO}</span>`:own?`<span class="ost own">✓ ${ru?'твоё':'yours'}</span>`:o.th!==undefined?`<span class="ost pk">${L(THEMES[o.th])}</span>`:o.pk?`<span class="ost pk">${L(PACKS[o.pk])}</span>`:'';return `<button class="opt ${on?'on':''}" data-a="avset" data-k="${tab}" data-v="${o.v}"><span class="oart">${optFace(tab,o,prev)}${on&&canCol(tab,o.v)?`<i class="pbr">${PBR}</i>`:''}</span>${tag}</button>`};
  const cur=S.av[tab],own1=isHex(cur),rk=colT?tab:tab==='bottom'&&['dress','coat','skate'].includes(outBase(S.av.outfit,m))?null:ROWK[tab],palBtn=0?`<button class="opt ${own1?'on':''}" data-a="pal" data-k="${tab}"><span class="oart"><span class="sw rain">${own1?`<i style="background:${cur}"></i>`:PBR}</span></span></button>`:'';
  const ck=!colT&&cur&&canCol(tab,cur)&&!locked(AVO[tab].find(o=>o.v===cur)||{},tab)?(S.av.ac||{})[acKey(tab,cur)]||'':null;
- const rc=rk?String(palCur(rk,S.av)).toLowerCase():'',rin=ACSW.some(c=>c.toLowerCase()===rc);
- const colRow=rk?`<div class="acrow"><b>${ru?(colT?'Любой цвет, бесплатно':'Цвет этой вещи'):(colT?'Any colour, free':'Colour of this item')}</b><div>${ACSW.map(c=>`<button class="cdot ${c.toLowerCase()===rc?'on':''}" data-a="acol" data-k="${rk}" data-v="${c}" aria-label="${c}" style="background:${c}"></button>`).join('')}<button class="cdot rain ${!rin&&isHex(S.av[rk])?'on':''}" data-a="pal" data-k="${rk}" aria-label="${ru?'палитра':'palette'}">${PBR}</button></div></div>`:ck===null?'':`<div class="acrow"><b>${ru?'Цвет этой вещи':'Colour of this item'}</b><div>${`<button class="cdot ${ck?'':'on'}" data-a="acol" data-k="${tab}" data-v="" aria-label="${ru?'как было':'original'}" style="background:${acMain(tab,cur)||'#8a857c'}">↺</button>`+ACSW.map(c=>`<button class="cdot ${ck===c?'on':''}" data-a="acol" data-k="${tab}" data-v="${c}" aria-label="${c}" style="background:${c}"></button>`).join('')}<button class="cdot rain ${ck&&!ACSW.includes(ck)?'on':''}" data-a="pal" data-k="${tab}" aria-label="${ru?'палитра':'palette'}">${PBR}</button></div></div>`;
+ const rc=rk?String(palCur(rk,S.av)).toLowerCase():'',rin=CLSW.some(c=>c.toLowerCase()===rc);
+ const colRow=rk?`<div class="acrow"><b>${ru?(colT?'Любой цвет, бесплатно':tab==='outfit'?'Цвет одежды':tab==='bottom'?'Цвет низа':'Цвет обуви'):(colT?'Any colour, free':tab==='outfit'?'Clothes colour':tab==='bottom'?'Bottoms colour':'Shoe colour')}</b><div>${CLSW.map(c=>`<button class="cdot ${c.toLowerCase()===rc?'on':''}" data-a="acol" data-k="${rk}" data-v="${c}" aria-label="${c}" style="background:${c}"></button>`).join('')}<button class="cdot rain ${!rin&&isHex(S.av[rk])?'on':''}" data-a="pal" data-k="${rk}" aria-label="${ru?'палитра':'palette'}">${PBR}</button></div></div>`:ck===null?'':`<div class="acrow"><b>${tab==='pat'?(ru?'Цвет узора':'Pattern colour'):ru?'Цвет этой вещи':'Colour of this item'}</b><div>${`<button class="cdot ${ck?'':'on'}" data-a="acol" data-k="${tab}" data-v="" aria-label="${ru?'как было':'original'}" style="background:${acMain(tab,cur)||'#8a857c'}">↺</button>`+ACSW.map(c=>`<button class="cdot ${ck===c?'on':''}" data-a="acol" data-k="${tab}" data-v="${c}" aria-label="${c}" style="background:${c}"></button>`).join('')}<button class="cdot rain ${ck&&!ACSW.includes(ck)?'on':''}" data-a="pal" data-k="${tab}" aria-label="${ru?'палитра':'palette'}">${PBR}</button></div></div>`;
  let opts;
  if(tab==='g')opts=`<div class="opts">${AVO.g.map(o=>`<button class="opt wide ${isOn('g',o.v)?'on':''}" data-a="avset" data-k="g" data-v="${o.v}">${avatar(genderize(S.av,o.v))}<b>${t(o.v==='f'?'female':'male')}</b></button>`).join('')}</div>`;
  else if(tab==='packs')opts=packsStrip();
  else if(tab==='hair')opts=HAIRCAT.map(([c,list])=>`<div class="hsub">${t('h_'+c)}</div><div class="opts n">${AVO.hair.filter(o=>list.includes(o.v)&&visible(o)).map(optBtn).join('')}</div>`).join('');
- else opts=`<div class="opts n ${SWK.includes(tab)?'c':''}">${AVO[tab].filter(visible).map(optBtn).join('')}${palBtn}</div>`;
+ else opts=`<div class="opts n ${SWK.includes(tab)?'c':''}">${AVO[tab].filter(visible).filter(o=>tab!=='outfit'||isFull(o.v,m)===(vt==='full')).map(optBtn).join('')}${palBtn}</div>`;
  return `<div id="avbar" aria-hidden="true">${avZ(curAv(),tab)}${avFig(curAv())}<div class="avb3"><button class="btn sm w" data-a="avundo" ${avHist.length?'':'disabled'}>${IC.undo} ${t('undo')}</button><button class="btn sm w" data-a="lsave" ${prevPack&&!S.owned[prevPack]?'disabled':''}>${t('saveLook')}</button></div></div><div class="card" style="text-align:center"><div class="figcard"><div class="figbg">${bgOnly(curAv().bg).replace('viewBox','preserveAspectRatio="xMidYMid slice" viewBox')}</div>${fullBody(curAv())}</div>
   <div class="gsel">${['f','m'].map(g=>`<button class="${S.av.g===g?'on':''}" data-a="avset" data-k="g" data-v="${g}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">${g==='f'?'<circle cx="12" cy="9" r="5.5"/><path d="M12 14.5V22M8.5 18.5h7"/>':'<circle cx="10" cy="14" r="5.5"/><path d="M14 10l6-6M15 4h5v5"/>'}</svg><span>${g==='f'?t('female'):t('male')}</span></button>`).join('')}</div>
   <div class="avbtns"><button class="btn sm w" data-a="avundo" ${avHist.length?'':'disabled'}>${IC.undo} ${t('undo')}</button><button class="btn sm y" data-a="rand">${IC.dice} ${t('random')}</button><button class="btn sm w" data-a="lsave" ${prevPack&&!S.owned[prevPack]?'disabled':''}>${t('saveLook')}</button></div>
@@ -4801,7 +4850,7 @@ SCR.profile=()=>{migAv();
  <div class="sec" style="margin-top:4px">${t('packs')}</div><p class="mut" style="margin:-4px 0 8px;font-size:13px">⭐ ${t('packsLeg')} ${CO}</p>${packsStrip()}
  <div class="sec">${t('look')}</div>
  <div class="gwrap">${GROUPS.filter(x=>x[0]!=='packs').map(([id,l])=>`<button class="gb ${gid===id?'on':''}" data-a="go" data-s="profile" data-g="${id}">${t(l)}</button>`).join('')}</div>
- ${tabs.length>1?`<div class="twrap">${tabs.map(k=>`<button class="tb ${tab===k?'on':''}" data-a="go" data-s="profile" data-g="${gid}" data-t="${k}">${t(TABL[k])}</button>`).join('')}</div>`:''}
+ ${tabs.length>1?`<div class="twrap">${tabs.map(k=>`<button class="tb ${vt===k?'on':''}" data-a="go" data-s="profile" data-g="${gid}" data-t="${k}">${t(TABL[k])}</button>`).join('')}</div>`:''}
  <div class="card">${colRow}${opts}${canCol(tab,'x')||Object.keys(AM[tab]||{}).length||tab==='pat'?`<p class="mut" style="font-size:12.5px;margin:10px 0 0">${ru?'Цвет надетой вещи меняется бесплатно: выбери его сверху или нажми на вещь ещё раз.':'Recolouring what you wear is free: pick a colour above or tap the item again.'}</p>`:''}</div>
  <div class="row"><button class="btn y" data-a="go" data-s="ach">${t('ach')}${achReady()?` <span class="badge">${achReady()}</span>`:''}</button><button class="btn w" data-a="go" data-s="settings">${t('settings')}</button></div>`;
 };
@@ -5277,7 +5326,7 @@ function ctlHTML(){const dl=detMax()-(G.det||0);
  <button class="cb" data-a="howto" aria-label="${t('helpS')}">${IC.qmark}<small>${t('helpS')}</small></button>`}
 function hintBtn(){const left=freeLeft(),inv=S.hintInv|0;const who=G&&G.sel>=0&&G.place[G.sel]<0?' '+Math.min(3,(((G.hs||{})[G.sel]||{}).lv||0)+1)+(S.lang==='ru'?' из 3 · ':' of 3 · ')+pname(G.pz,G.sel):'';return `${IC.bulb}<span>${t('hint')}${who}</span><small>${left?t('hintLeft')+' · '+left:inv?t('hintInv')+' · '+inv:'150 '+CO}</small>`}
 function noHints(){const al=adHintsLeft();modal(`<div class="bigic">${IC.bulb.replace('width=\"18\" height=\"18\"','width=\"44\" height=\"44\"')}</div><h2>${t('noHintsT')}</h2><p>${t('noHintsD')}</p>
- ${al?`<button class="btn t" data-a="adhint">▶ ${t('adHint')} · +2</button>`:''}<button class="btn y" data-a="mgo" data-s="shop" data-anchor="sh-hints">${t('toShopH')}</button><button class="btn w" data-a="hintcoin" ${S.coins<150?'disabled':''}>${t('hintCoin')}</button><button class="btn w" data-a="mclose">${t('cancel')}</button>`)}
+ ${al?`<button class="btn t" data-a="adhint"><span>▶ ${S.lang==='ru'?'+2 подсказки за рекламу':'+2 hints for an ad'}</span><small class="bsub">${t('adHintLeft')}: ${al} ${S.lang==='ru'?'из':'of'} 3</small></button>`:`<button class="btn t" disabled><span>▶ ${S.lang==='ru'?'+2 подсказки за рекламу':'+2 hints for an ad'}</span><small class="bsub">${S.lang==='ru'?'сегодня уже 3 из 3, завтра будет снова':'3 of 3 used today, back tomorrow'}</small></button>`}<button class="btn y" data-a="mgo" data-s="shop" data-anchor="sh-hints">${t('toShopH')}</button><button class="btn w" data-a="hintcoin" ${S.coins<150?'disabled':''}>${t('hintCoin')}</button><button class="btn w" data-a="mclose">${t('cancel')}</button>`)}
 const freeLeft=()=>{const k=today();if(!S.frH||S.frH.k!==k)S.frH={k,n:0};return Math.max(0,3-S.frH.n)};
 const adHintsLeft=()=>{if(adsOff())return 0;const k=today();if(!S.adH||S.adH.k!==k)S.adH={k,n:0};return Math.max(0,3-S.adH.n)};
 // подсказка: 1 — где может стоять герой, 2 — меньше клеток и почему, 3 — точное место. Повтор уже открытого бесплатный.
@@ -5429,12 +5478,12 @@ function win(){
  const nt=nextTask();
  const ru=S.lang==='ru';
  const fm=pfem(pz,m),cul=L(CRIME[pz.crime].cul),caught=ru?(fm?'ПОЙМАНА':'ПОЙМАН'):'CAUGHT',dd=new Date(),MN=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
- const caseLbl=G.daily?t('dcase'):G.cfg&&G.cfg.event!==undefined?L(EV)+' · '+(ru?'папка':'file')+' №'+(G.cfg.event+1):q?t('quickCase'):t('case')+' №'+l;
+ const caseLbl=G.daily?t('dcase'):G.cfg&&G.cfg.event!==undefined?L(EV)+' · '+(ru?'папка №':'file #')+(G.cfg.event+1):q?t('quickCase'):t('case')+' №'+l;
  const ag=S.agencyName&&!['Агентство','Agency',t('agencyDefault')].includes(S.agencyName)?(ru?`Агентство «${S.agencyName}»`:`${S.agencyName} agency`):(ru?'Агентство Clocked':'Clocked Agency');
  modal(`<div class="flash"></div><div class="np">
- <div class="npm"><span>${ru?'Экстренный выпуск':'Extra edition'}</span><b>${ru?'Вечерний Clocked':'The Clocked Evening'}</b><span>${ru?`${dd.getDate()} ${MN[dd.getMonth()]} · цена 3 коп.`:`${dd.toLocaleDateString('en-GB',{day:'numeric',month:'long'})} · price 2d`}</span></div>
+ <div class="npm"><span class="npt">${!q&&!G.daily&&!(G.cfg&&G.cfg.event!==undefined)?(ru?'Сюжет · дело №':'Story · case #')+l:caseLbl}</span><b>${ru?'Вечерний Clocked':'The Clocked Evening'}</b><span>${ru?`${dd.getDate()} ${MN[dd.getMonth()]} · цена 3 коп.`:`${dd.toLocaleDateString('en-GB',{day:'numeric',month:'long'})} · price 2d`}</span></div>
  <div class="nph"><span>${cul}</span><span>${caught}!</span></div>
- <div class="npb"><div class="mug">${stk(4)}<div class="mugh">${[...Array(6)].map((_,k)=>`<i style="top:${8+k*16}%"><small>${190-k*10}</small></i>`).join('')}</div>${pav(pz,m)}<div class="mugp"><b>${pname(pz,m)}</b><small>${caseLbl}</small></div></div>
+ <div class="npb"><div class="mug">${stk(4)}<div class="mugh">${[...Array(6)].map((_,k)=>`<i style="top:${8+k*16}%"><small>${190-k*10}</small></i>`).join('')}</div>${pav(pz,m)}<div class="mugp"><b>${pname(pz,m)}</b></div></div>
  <div class="npc"><p class="npk">${ru?`${ag} раскрывает дело${pz.story?' «'+L({ru:pz.story.t[0],en:pz.story.t[1]})+'»':''} за ${fmtT(sec)}`:`${ag} cracks the case${pz.story?' “'+L({ru:pz.story.t[0],en:pz.story.t[1]})+'”':''} in ${fmtT(sec)}`}</p>
  <ul class="npst"><li class="${newRec&&prevT?'hot':''}">⏱ <b>${fmtT(sec)}</b> <small>${recTxt}</small></li><li>${IC.bulb} <b>${G.hints|0}</b> <small>${ru?'подсказок':'hints'}</small></li><li>✕ <b>${G.wrongs|0}</b> <small>${ru?'ошибок':'mistakes'}</small></li><li>${IC.magn} <b>${G.det|0}</b> <small>${ru?'проверок':'checks'}</small></li></ul></div></div>
  <div class="npfoot">${q?'':`<div class="stars npstars">${[1,2,3].map(k=>IC.star.replace('<svg',`<svg class="${k<=st?'':'off'}"`)).join('')}</div>`}
@@ -5939,6 +5988,7 @@ const A={
  luxallprev:()=>{prevLux=true;prevLuxAll=true;prevDec=activeDecor()?null:'newyear';S.set.lux=true;const y=window.scrollY;render();window.scrollTo(0,y)},
  luxx:()=>{prevLux=false;prevDec=null;render()},
  stylesel:d=>{(d.ri?S.rooms[+d.ri]:S).tasks[d.id]=+d.v;save();render();stylePicker(d.id,d.ri)},
+ mvback:d=>{const W=d.ri?S.rooms[+d.ri]:S;if(W.tvar.pos)delete W.tvar.pos[d.id];save();render();stylePicker(d.id,d.ri)},
  modelsel:d=>{(d.ri?S.rooms[+d.ri]:S).tvar[d.id]=+d.v;save();render();stylePicker(d.r||d.id,d.ri)},
  styleall:d=>{Object.keys(S.tasks).forEach(k=>S.tasks[k]=+d.v);tune([500,700]);render()},
  rename:renameModal,
