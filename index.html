@@ -1060,6 +1060,7 @@ body.dark .ccard.vic,body.dark .ccard.vic *{color:#1d1a17}
 .npm .npt,.npm .npt:first-child{background:#1d1a17;color:#F5ECD7;font:800 14px/1.25 Rubik,sans-serif;letter-spacing:.02em;text-transform:none;padding:5px 14px;border-radius:99px;margin-bottom:3px;text-align:center}
 .btn:has(.bsub){flex-wrap:wrap;row-gap:0}.btn .bsub{flex:0 0 100%;display:block;text-align:center;font-size:12px;font-weight:600;opacity:.9;margin-top:2px}html,body{overflow-x:clip}
 .tear{animation:tear 2.200s ease-in infinite}@keyframes tear{0%{transform:translateY(0);opacity:0}15%{opacity:1}75%{opacity:1}100%{transform:translateY(20px);opacity:0}}body.calm .tear{animation:none}body.calm .tear:nth-of-type(n){opacity:1}
+.tohome svg{width:20px;height:20px;vertical-align:-4px;margin-right:4px}
 body.hasov #pbar{display:none}
 body.haspb:not(.ingame) main{padding-bottom:calc(176px + var(--sab))}body.haspb.ingame main{padding-top:calc(var(--pbh,70px) + 18px)}
 body.haspb:not(.hasov):not(.ingame) .toast{bottom:calc(164px + var(--sab))}
@@ -5498,6 +5499,7 @@ function win(){
  <div class="rew"><span class="pill">${IC.coin}+${coins}</span>${!q&&cpn>0?`<span class="pill">${IC.coup}+${cpn}</span>`:''}</div>
  ${coins>1&&rwLeft('dbl')?`<button class="btn t" data-a="addbl">▶ ${ru?'Удвоить монеты':'Double the coins'}: ${coins} → ${coins*2}</button>`:''}
  ${G.daily?`<button class="btn" data-a="mgo" data-s="dcase">${t('dcase')}</button>`:G.cfg&&G.cfg.event!==undefined?`<button class="btn" data-a="mgo" data-s="event">${L(EV)}</button>`:q?`<button class="btn" data-a="qagain">${t('again')}</button>`:l%PER===0?`<button class="btn y" data-a="finale" data-s="${seaOf(l)}">${ru?'Смотреть финал сезона':'Watch the season finale'}</button>`:l<LEVELS?`<button class="btn" data-a="nextcase" data-l="${l+1}">${t('next')}</button>`:''}
+ <button class="btn w tohome" data-a="mgo" data-s="home">${IC.home||''} ${ru?'На главную':'Home'}</button>
  ${rkUp?`<div class="rankup">${rankBadge(rkA.i)}<span><small>${ru?'Новое звание!':'New rank!'}</small><b>${rkA.name}</b></span></div>`:`<div class="wrank">${rankHTML()}</div>`}
  ${G.evR?`<div class="wach evwin">${SEAL}<b>+${G.evR.g} ${ru?(G.evR.g>1?'печати':'печать'):(G.evR.g>1?'seals':'seal')}</b>${G.evR.msg?`<small>🎁 ${G.evR.msg}</small>`:''}</div>`:''}
  ${achN.length?`<div class="wach">${achN.map(a=>`<span>🏅 ${L(a)}</span>`).join('')}<small>${ru?'Забери награду в профиле':'Claim the reward in your profile'}</small></div>`:''}
