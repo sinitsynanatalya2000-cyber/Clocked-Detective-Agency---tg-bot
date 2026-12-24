@@ -5781,13 +5781,18 @@ const CHAT4=[6,12];let chSeen=false,chWait=false;
 const chDone=()=>Object.keys(S.best).filter(k=>S.best[k]).length;
 // приглашаем после 6-го и 12-го дела. Канал открыт, но подписки нет — напомним один раз через 2 дела
 const chBack=()=>S.chOpen&&!S.chRe&&chDone()>=(S.chOpenAt??(S.chOpenAt=chDone()))+2;
-const chDue=()=>!!TG_CHANNEL&&!S.chSub&&!chSeen&&(chBack()||chDone()>=(CHAT4[S.chN|0]||1e9));
+// сколько раз уже звали. Раньше тем, кто сразу прошёл 12 дел, приглашение могло показаться один раз или ни разу
+const chCnt=()=>S.chV??(S.chV=S.chRe?2:(S.chN|0)?1:0);
+const chDue=()=>!!TG_CHANNEL&&!S.chSub&&!chSeen&&(chBack()||chDone()>=(chCnt()<2?Math.max(CHAT4[chCnt()],chCnt()&&S.chAt?S.chAt+3:0):1e9));
+// зовём и на главной: игрок мог уйти из дела другой кнопкой или быть уже далеко
+let chTick=0;const chHome=()=>screen==='home'&&!$('ov')&&!$('langm')&&!TOUR&&!adBusy&&!document.hidden&&!document.querySelector('.toast');
+setInterval(()=>{if(!chHome()||chWait||!chDue()){chTick=0;return}if(++chTick<3)return;chTick=0;chAsk(()=>{},chHome)},700);
 // подписан ли игрок: true / false, null — сервер не ответил
 const chCheck=()=>!payLive()?Promise.resolve(null):Promise.race([shopApi('/sub',{}).then(d=>typeof d.sub==='boolean'?d.sub:null).catch(()=>null),new Promise(z=>setTimeout(()=>z(null),1800))]).then(x=>{if(x===true&&!S.chSub){S.chSub=1;save()}return x});
-function chAsk(cb){if(chWait)return;chWait=true;chCheck().then(sub=>{chWait=false;
+function chAsk(cb,ok){if(chWait)return;chWait=true;chCheck().then(sub=>{chWait=false;if($('ov')||(ok&&!ok()))return cb(); // занято другим окном: позовём позже
  // подписан — не беспокоим; сервер молчит, а канал уже открывали — тоже
- if(sub||(sub===null&&S.chOpen)||$("ov")){chSeen=true;return cb()}chShow(cb)})}
-function chShow(cb){const ru=S.lang==='ru',n=S.chN|0,back=chBack();chSeen=true;if(back)S.chRe=1;if(chDone()>=(CHAT4[n]||1e9))S.chN=chDone()>=CHAT4[1]?2:n+1;save();
+ if(sub||(sub===null&&S.chOpen)){chSeen=true;return cb()}chShow(cb)})}
+function chShow(cb){const ru=S.lang==='ru',back=chBack();chSeen=true;if(back)S.chRe=1;if(!back||chCnt()<2&&chDone()>=CHAT4[chCnt()])S.chV=chCnt()+1;S.chAt=chDone();save();
  sheet(`<div class="chinv"><span class="chinvp">${petSVG(curPet()||'cat',{cls:'hop'})}</span><p><b>${back?(ru?'Канал всё ещё ждёт тебя':'The channel still awaits you'):(ru?'У тебя настоящий талант сыщика!':'You have a real gift for this!')}</b><br>${back?(ru?'Похоже, он закрылся раньше, чем удалось подписаться. Там загадки и новые дела на английском. Заглянешь ещё раз? 💛':'It looks like it closed before you could join. Puzzles and new cases are waiting. Would you like another look? 💛'):(ru?'Мы собрали в канале загадки, новости и новые дела. Он на английском. Подпишешься? Будем очень рады 💛':'Our channel has puzzles, news and new cases. Would you like to join? We would love to see you 💛')}</p></div><div class="row2"><button class="btn sm y" data-a="chgo">${ru?'Загляну':'Sure'}</button><button class="btn sm w" data-a="mclose">${ru?'Не сейчас':'Not now'}</button></div>`);
  const o=$('ov'),iv=setInterval(()=>{if(document.body.contains(o))return;clearInterval(iv);if(!$('ov'))cb()},150)}
 // вернулся из канала: если подписка есть, благодарим
