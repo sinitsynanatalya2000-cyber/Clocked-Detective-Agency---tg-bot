@@ -2425,6 +2425,28 @@ const HAIR={
 const HAIRCAT=[['short',['crew','short','side','pixie','pomp','spiky','bald','buzz','tousle','quiff','curltop','undercut','mullet','mohawk']],['medium',['bob','flip','curly','afro','bun','beehive','wave','asym','fwave','puffs','space','victory']],['long',['long','longwave','pony','braids','twintails','sidebraid','hime','hpony','bubble','crownb','glam','bigcurls','dreads']]];
 /* o.victim + o.crime: murder (X eyes, grey), theft (worried, tear), kidnap (blindfold), poison (green face) */
 // узор ткани: на портрете и на одежде в полный рост
+// контур глаза по форме: полуширина, полувысота, центр по вертикали
+const LGEO={dot:[3.6,4.6],big:[4.9,5.9],wink:[3.6,4.6],happy:[4.6,4.6,52.6],sleepy:[5.4,1.2,50],open:[7,6.4],almond:[7.8,4.6,49.4],cateye:[7.8,4.6,49.4],vamp:[8,4.9,49.2],demon:[8,4.9,49.2],dragon:[8,4.9,49.2],snake:[6.4,6.8],ghost:[6.2,6.8],starry:[6.3,7.1],hearty:[7,5.6,49],spiral:[7,7],robo:[7,6.8],cosmos:[6.6,7.2]};
+// [угол от внутреннего края к внешнему, длина, изгиб, ширина у корня]
+const LSET={short:[[172,2.3,.2,1.7],[152,2.4,.2,1.7],[132,2.2,.2,1.7]],
+ long:[[176,4.6,0,1.5],[156,5,0,1.5],[136,4.2,0,1.5],[114,3,0,1.4]],
+ curl:[[172,5.2,2.6,2.3],[146,4.8,2.4,2.3]],
+ bottom:[[190,2.6,-.3,1.5],[214,2.9,-.3,1.5],[238,2.8,-.3,1.5]],
+ full:[[174,3.8,.9,2],[156,4,.9,2],[138,3.6,.8,2],[118,2.8,.6,1.8],[196,2.3,-.4,1.5],[220,2.3,-.4,1.5]],
+ wing:[[161,6.4,1.1,4.6]],
+ gems:[[186,3.8,.2,1.4],[166,4.4,.5,1.4],[146,4,.5,1.4]]};
+function lashes(k,ey){const S0=LSET[k];if(!S0)return '';const [rx,ry,cy=50]=LGEO[ey]||LGEO.dot,flat=ey==='sleepy'||ey==='happy';let d='',lid='',dots='';
+ [[40,1],[60,-1]].forEach(([cx,s])=>{if(ey==='wink'&&s<0)return;
+  const at=an=>{const t=an*Math.PI/180;return [Math.cos(t),-Math.sin(t)]};
+  S0.forEach(([an,len,cv,w])=>{const low=an>180&&an<330,[c,n]=at(an),px=rx*c,py=low&&ey==='sleepy'?-4.6*0+4.4*n:ry*n;
+   let ux=c,uy=n;if(flat&&!low&&uy>-.35)uy=-.35;const m=Math.hypot(ux,uy);ux/=m;uy/=m;
+   // корень уходит чуть под глаз, кончик загибается вверх
+   const bx=px-ux*1.6,by=py-uy*1.6,tx=px+ux*len,ty=Math.max(py+uy*len-cv,low?-99:42.4-cy),qx=px+ux*len*.62,qy=py+uy*len*.62+cv*.35,h=w/2,nx=-uy*h,ny=ux*h,X=v=>(cx+s*v).toFixed(2),Y=v=>(cy+v).toFixed(2);
+   d+=`M${X(bx+nx)} ${Y(by+ny)}Q${X(qx+nx*.8)} ${Y(qy+ny*.8)} ${X(tx)} ${Y(ty)}Q${X(qx-nx*.8)} ${Y(qy-ny*.8)} ${X(bx-nx)} ${Y(by-ny)}Z`;
+   if(k==='gems')dots+=`<circle cx="${X(tx)}" cy="${Y(ty)}" r="1.25" fill="#F7D774" stroke="${K}" stroke-width=".6"/>`});
+  // подводка: у стрелки и пышных толстая линия верхнего века
+  const lw={wing:2.6,full:1.4,curl:1}[k];if(lw){const a0=at(176),a1=at(['hearty','almond','cateye','vamp','demon','dragon'].includes(ey)?128:k==='wing'?40:70);lid+=`<path d="M${(cx+s*rx*a0[0]).toFixed(2)} ${(cy+ry*a0[1]).toFixed(2)}A${rx} ${ry} 0 0 ${s>0?1:0} ${(cx+s*rx*a1[0]).toFixed(2)} ${(cy+ry*a1[1]).toFixed(2)}" fill="none" stroke="${K}" stroke-width="${lw}" stroke-linecap="round"/>`}});
+ return `<path d="${d}" fill="${K}" stroke="${K}" stroke-width=".55" stroke-linejoin="round"/>`+lid+dots}
 function avatar(a,o){
  o=o||{};const m=a.g==='m',hc=HAIRC[a.hc|0]||HAIRC[0],tp=topCol(a),h=HAIR[a.hair]||HAIR.short,vic=o.victim,cr=vic?(o.crime||'murder'):'';
  let sk=SKIN[a.skin|0]||SKIN[0];if(cr==='poison')sk='#BFD9A0';
@@ -2480,6 +2502,8 @@ function avatar(a,o){
  if(bd==='full')g+=`<path d="M23 48 Q24 79 50 81 Q76 79 77 48 Q72 62 62 62 Q56 57 50 58 Q44 57 38 62 Q28 62 23 48Z" fill="${hc}" ${W}/>`;
  if(bd==='goatee')g+=`<path d="M43 66 Q50 78 57 66 Q50 70 43 66Z" fill="${hc}" stroke="${K}" stroke-width="1.8"/>`;
  const ey=a.eyes||'dot';
+ // ресницы рисуем ДО глаза: глаз их закрывает, поэтому внутрь они не попадают ни у одной формы
+ if(a.lash&&(!cr||cr==='theft'))g+=lashes(a.lash,ey);
  const eyeO=(cx,rx,ry)=>ec?((ec)=>`<ellipse cx="${cx}" cy="50" rx="${rx}" ry="${ry}" fill="${ec}" stroke="${K}" stroke-width="1.2"/><ellipse cx="${cx}" cy="50.6" rx="${rx*.52}" ry="${ry*.55}" fill="${K}"/><circle cx="${cx+rx*.35}" cy="${50-ry*.4}" r="${rx*.36}" fill="#fff"/>`)(ecs[cx<50?0:1]):`<ellipse cx="${cx}" cy="50" rx="${rx}" ry="${ry}" fill="${K}"/><circle cx="${cx+rx*.38}" cy="${50-ry*.39}" r="${rx*.36}" fill="#fff"/>`;
  if(cr==='murder')g+=`<path d="M36 46l7 7M43 46l-7 7M57 46l7 7M64 46l-7 7" stroke="${K}" stroke-width="2.6" stroke-linecap="round"/>`;
  else if(cr==='poison')g+=`<g fill="none" stroke="${K}" stroke-width="1.8"><path d="M40 50m-4 0a4 4 0 1 0 4-4a2.5 2.5 0 1 0 2 2"/><path d="M60 50m-4 0a4 4 0 1 0 4-4a2.5 2.5 0 1 0 2 2"/></g>`;
@@ -2490,18 +2514,6 @@ function avatar(a,o){
  else if(ey==='big')g+=eyeO(40,4.9,5.9)+eyeO(60,4.9,5.9);
  else g+=eyeO(40,3.6,4.6)+eyeO(60,3.6,4.6);
  if(cr==='theft')g+=`<path d="M63 55 q-2 4 0 6 q2 -2 0 -6Z" fill="#7fc3e8" stroke="${K}" stroke-width="1"/>`;
- const la=a.lash,openEye=!cr||cr==='theft';
- if(la&&openEye&&ey!=='happy'){
-  // lashes sit on the outer upper lid of each eye and follow its size
-  const big=ey==='big',nw=!!NEY[ey],rx=nw?6.4:big?4.9:3.6,ry=nw?5.8:big?5.9:4.6,sl=ey==='sleepy';
-  const lash=(cx,side,ang,len,curl)=>{const a=ang*Math.PI/180,c=Math.cos(a)*side,s=Math.sin(a);
-   const x=cx+rx*c,y=(sl?50:50-ry*s),nx=c/rx,ny=-(sl?.35:s)/ry,nl=Math.hypot(nx,ny),ux=nx/nl,uy=ny/nl,x2=x+ux*len,y2=y+uy*len;
-   return curl?`M${x.toFixed(2)} ${y.toFixed(2)}Q${(x+ux*len*.6).toFixed(2)} ${(y+uy*len*.6-1.2).toFixed(2)} ${(x2+Math.sign(c)*.6).toFixed(2)} ${(y2-.9).toFixed(2)}`:`M${x.toFixed(2)} ${y.toFixed(2)}L${x2.toFixed(2)} ${y2.toFixed(2)}`};
-  const set={short:[[168,2.4],[140,2.2]],long:[[168,3.4],[145,3.2],[122,2.8]],curl:[[165,3.2,1],[140,3,1]],bottom:[[168,2.4],[140,2.2]],full:[[168,3.4],[145,3.2],[122,2.8]]}[la];
-  if(set){let d='';[[40,1],[60,-1]].forEach(([cx,side])=>{if(ey==='wink'&&cx===60)return;set.forEach(([an,ln,cu])=>{d+=lash(cx,side,sl?178:an,sl?ln*.8:ln,cu)})});
-   if((la==='bottom'||la==='full')&&!sl)[[40,1],[60,-1]].forEach(([cx,side])=>{if(ey==='wink'&&cx===60)return;const a=200*Math.PI/180,cc=Math.cos(a)*side,x=cx+rx*cc,y=50-ry*Math.sin(a);d+=`M${x.toFixed(2)} ${y.toFixed(2)}l${(Math.sign(cc)*1.8).toFixed(2)} 1.4`});
-   g+=`<path d="${d}" stroke="${K}" stroke-width="1.5" stroke-linecap="round" fill="none"/>`}
- }
  const br=cr==='theft'?'worry':a.brows;
  const BR={thin:['M35 41 Q40 38 45 41M55 41 Q60 38 65 41',2.2],thick:['M35 41 Q40 37.5 45 40.5M55 40.5 Q60 37.5 65 41',4.2],arch:['M34 42 Q39 34.5 45 39.5M55 39.5 Q61 34.5 66 42',2.6],angry:['M35 38.5 L45 42.5M55 42.5 L65 38.5',3.4],worry:['M35 42 L45 38.5M55 38.5 L65 42',2.8],straight:['M35 40.5 H45M55 40.5 H65',3]}[br];
  if(BR)g+=`<path d="${BR[0]}" fill="none" stroke="${bc}" stroke-width="${BR[1]}" stroke-linecap="round"/>`;
@@ -2517,7 +2529,9 @@ function avatar(a,o){
  else if(mo==='flat')g+=st('M45 62h10');
  else if(mo==='o')g+=`<ellipse cx="50" cy="63" rx="3" ry="3.6" fill="${K}" stroke="${lc||K}" stroke-width="${lc?2:0}"/>`;
  else if(mo==='fangs')g+=`<path d="M42 60H58Q57 69 50 69Q43 69 42 60Z" fill="#7a1f2b" stroke="${lc||K}" stroke-width="2.4" stroke-linejoin="round"/><path d="M44 61h3.600l-1.800 5.500zM52.400 61h3.600l-1.800 5.500z" fill="#fff"/>`;
- else if(mo==='tongue')g+=st('M43 60.500 Q50 65.500 57 60.500')+`<path d="M50 63.300Q50 70.500 53.500 70.500Q57 70 56 62.200Z" fill="#E86F7F" stroke="${K}" stroke-width="1.500"/>`;
+ else if(mo==='tongue'){const w=lc?2:0,D='M42.500 59.800Q50 62 57.500 59.800Q56.500 66.500 50 66.500Q43.500 66.500 42.500 59.800Z';
+  // рот открыт: внутри темно, язык выходит изнутри и ложится на нижнюю губу, верхняя губа поверх него
+  g+=(w?`<path d="${D}" fill="${K}" stroke="${K}" stroke-width="4.400" stroke-linejoin="round"/>`:'')+`<path d="${D}" fill="#5a1a1f" stroke="${lc||K}" stroke-width="2.400" stroke-linejoin="round"/><path d="M46.600 63.200Q50 61.600 53.400 63.200L53.700 67.200Q53.500 71 50 71Q46.500 71 46.300 67.200Z" fill="#E86F7F" stroke="${K}" stroke-width="1.300" stroke-linejoin="round"/><path d="M50 64.200V67.800" stroke="#B9475A" stroke-width="1.100" stroke-linecap="round"/><path d="M42.500 59.800Q50 62 57.500 59.800" fill="none" stroke="${lc||K}" stroke-width="2.400" stroke-linecap="round"/>`}
  else if(mo==='catm')g+=st('M43.500 60.500Q46.500 65.500 50 61.500Q53.500 65.500 56.500 60.500');
  else if(mo==='lips')g+=`<path d="M43 61 Q47 58 50 60 Q53 58 57 61 Q53 66.5 50 66.5 Q47 66.5 43 61Z" fill="${lc||RD}" stroke="${K}" stroke-width="1.6"/>`;
  else g+=st('M44 61 Q50 66 56 61');
@@ -4213,7 +4227,7 @@ function cheerHTML(){const ru=S.lang==='ru',id=joyOf(),j=JOY[id]||['✨',ru?'Д�
 function thProp(){const x=THH[thCls()],h=S.av.hand||'';if(h&&HTH[h]===undefined)return;if(x&&S.themes[HTH[x]]&&prevTheme===null)S.av.hand=x;else if(h)S.av.hand=''}
 // раньше купленный и надетый образ переодеваем в новый наряд
 const OLDOUT={noir:'coat',riv:'dress',sher:'coat',spy:'tux',stew:'uniform',capt:'sailor',cowboy:'vest',cop:'uniform',pirate:'vest',queen:'dress',witch:'dress',twist:'dress',astro:'uniform',sci:'coat',poirot:'vest',marple:'cardigan',ski:'turtle',wsleuth:'coat',winsp:'coat',icecount:'dress',santadet:'coat',skater:'turtle'};
-function migAv(){if(!S.av51){S.av51=1;if(S.owned.i_6hc){delete S.owned.i_6hc;S.coins+=250}}if(S.av40)return;S.av40=1;const fix=a=>{if(!a||a.hand)return;const id=Object.keys(OLDOUT).find(id=>S.owned[id]&&a.outfit===OLDOUT[id]&&Object.keys(PACKS[id].set).every(k=>['shoes','shoec','bottom','botc','earr','outfit','hand','botc','shoes','shoec'].includes(k)||String(a[k]??'')===String(PACKS[id].set[k]??'')));if(id){a.outfit='x_'+id;a.hand=PACKS[id].set.hand;a.pat=''}};fix(S.av);(S.looks||[]).forEach(fix)}
+function migAv(){if(!S.av57){S.av57=1;if(S.owned.i_fulllash){delete S.owned.i_fulllash;S.coins+=60}}if(!S.av51){S.av51=1;if(S.owned.i_6hc){delete S.owned.i_6hc;S.coins+=250}}if(S.av40)return;S.av40=1;const fix=a=>{if(!a||a.hand)return;const id=Object.keys(OLDOUT).find(id=>S.owned[id]&&a.outfit===OLDOUT[id]&&Object.keys(PACKS[id].set).every(k=>['shoes','shoec','bottom','botc','earr','outfit','hand','botc','shoes','shoec'].includes(k)||String(a[k]??'')===String(PACKS[id].set[k]??'')));if(id){a.outfit='x_'+id;a.hand=PACKS[id].set.hand;a.pat=''}};fix(S.av);(S.looks||[]).forEach(fix)}
 const figCard=(a,cls)=>`<div class="pfig ${cls||''}"><div class="figbg">${bgOnly(a.bg).replace('viewBox','preserveAspectRatio="xMidYMid slice" viewBox')}</div>${fullBody(a,{vb:'-10 -10 122 206'})}</div>`;
 const furnRow=c=>TFA[c]?`<div class="frow">${['armchair','rug','lamp','piano','bed'].map(k=>`<svg viewBox="0 0 40 40">${furnTh(k,c)}</svg>`).join('')}</div>`:'';
 function petShop(){const ru=S.lang==='ru';return `<div class="sec" id="sh-pets">${ru?'Напарники':'Partners'}</div><p class="mut" style="margin:-4px 0 8px">${ru?'Живут на главной, болтают по нажатию и радуются победе.':'They live on the home screen, chat when tapped and cheer when you win.'}</p>
@@ -4602,7 +4616,7 @@ const AVO={
  skin:[4,0,1,2,3,5].map(v=>({v})),
  eyes:['dot','big','happy','sleepy','wink'].map(v=>({v})),
  ecol:[0,1,2,3,4,5,6].map(v=>({v,p:v>=5?30:0})),
- lash:[{v:''},{v:'short'},{v:'long'},{v:'curl'},{v:'bottom'},{v:'full',p:20}],
+ lash:[{v:''},{v:'short'},{v:'long'},{v:'curl'},{v:'bottom'},{v:'full'},{v:'wing'},{v:'gems'}],
  brows:['','thin','thick','arch','straight','angry'].map(v=>({v})),
  bcol:[0,1,2,3,4,5,6].map(v=>({v,p:v===6?30:0})),
  mouth:['smile','grin','smirk','flat','o','lips'].map(v=>({v})),
@@ -4710,6 +4724,7 @@ function optFace(tab,o,prev){
  if(tab==='neck')return avatar(prev(tab,o.v),{vb:'29 58 42 42'});
  if(tab==='glasses')return avatar(prev(tab,o.v),{vb:'22 22 56 56'});
  if(tab==='eyes')return avatar(prev(tab,o.v),{vb:'28 28 44 44'});
+ if(tab==='lash')return avatar(Object.assign(prev(tab,o.v),{glasses:''}),{vb:'22 34 30 30'});
  if(tab==='mouth')return avatar(prev(tab,o.v),{vb:'35 47 30 30'});
  if(tab==='hat'||tab==='hair'||tab==='jhead')return avatar(prev(tab,o.v),{vb:isTall(prev(tab,o.v))?'-6 -18 112 112':'-2 -4 104 104'});
  if(tab==='bg')return bgOnly(o.v);
@@ -4717,7 +4732,7 @@ function optFace(tab,o,prev){
  if(tab==='hc')return `<span class="sw" style="background:${HAIRC[o.v]}"></span>`;
  if(tab==='skin')return `<span class="sw" style="background:${SKIN[o.v]}"></span>`;
  if(tab==='ecol')return o.v?`<span class="sw lipsw"><svg viewBox="0 0 40 40" width="40" height="40"><ellipse cx="20" cy="20" rx="11" ry="13" fill="${[].concat(EYEC[o.v])[0]}" stroke="${K}" stroke-width="2"/>${Array.isArray(EYEC[o.v])?`<path d="M20 7a11 13 0 0 1 0 26z" fill="${EYEC[o.v][1]}"/>`:''}<ellipse cx="20" cy="21" rx="6" ry="7" fill="${K}"/><circle cx="24" cy="15" r="3.5" fill="#fff"/></svg></span>`:`<span class="sw lipsw"><svg viewBox="0 0 40 40" width="40" height="40"><ellipse cx="20" cy="20" rx="11" ry="13" fill="${K}"/><circle cx="24" cy="15" r="3.5" fill="#fff"/></svg></span>`;
- if(tab==='bcol')return o.v?`<span class="sw lipsw"><svg viewBox="0 0 40 40" width="40" height="40"><path d="M6 24 Q20 8 34 22" fill="none" stroke="${BROWC[o.v]}" stroke-width="7" stroke-linecap="round"/></svg></span>`:`<span class="sw lipsw" style="font-size:11px">${t('auto')}</span>`;
+ if(tab==='bcol')return o.v?`<span class="sw lipsw"><svg viewBox="0 0 40 40" width="40" height="40"><path d="M6 24 Q20 8 34 22" fill="none" stroke="${BROWC[o.v]}" stroke-width="7" stroke-linecap="round"/></svg></span>`:`<span class="sw lipsw"><svg viewBox="0 0 40 40" width="40" height="40"><path d="M7 17 Q20 4 33 15" fill="none" stroke="${colOf(HAIRC,S.av.hc)}" stroke-width="6" stroke-linecap="round"/><text x="20" y="28.500" text-anchor="middle" font-size="7.600" font-weight="800" font-family="Rubik,sans-serif" fill="#1d1a17">${S.lang==='ru'?'как':'same as'}</text><text x="20" y="36.500" text-anchor="middle" font-size="7.600" font-weight="800" font-family="Rubik,sans-serif" fill="#1d1a17">${S.lang==='ru'?'волосы':'hair'}</text></svg></span>`;
  if(tab==='lipc')return o.v?`<span class="sw lipsw"><svg viewBox="0 0 40 40" width="40" height="40"><path d="M6 20 Q14 10 20 16 Q26 10 34 20 Q26 32 20 32 Q14 32 6 20Z" fill="${LIPC[o.v]}" stroke="${K}" stroke-width="2"/></svg></span>`:`<span class="sw lipsw">—</span>`;
  const crop=['eyes','ecol','lash','brows','bcol','mouth','face','beard','mus','glasses','pierce','earr'].includes(tab);
  return avatar(prev(tab,o.v),{crop:['outfit','pat','neck'].includes(tab)?'body':crop});
