@@ -1059,6 +1059,7 @@ body.dark .ccard.vic,body.dark .ccard.vic *{color:#1d1a17}
 .rprog{margin:9px 0 2px;text-align:center}.rprog b{font-size:14px}.rprog small{display:block;font-size:12.5px;opacity:.75;margin-top:4px}.rpd{display:flex;gap:4px;justify-content:center;margin-top:5px}.rpd i{width:15px;height:8px;border-radius:4px;border:1.500px solid currentColor;box-sizing:border-box}.rpd i.on{background:var(--mu,#E3A83B)}.rprog.full .rpd i{background:#4F8A4B}.rprog.big{margin:12px 0}.rprog.big b{font-size:18px}.rprog.big .rpd i{height:10px}
 .npm .npt,.npm .npt:first-child{background:#1d1a17;color:#F5ECD7;font:800 14px/1.25 Rubik,sans-serif;letter-spacing:.02em;text-transform:none;padding:5px 14px;border-radius:99px;margin-bottom:3px;text-align:center}
 .btn:has(.bsub){flex-wrap:wrap;row-gap:0}.btn .bsub{flex:0 0 100%;display:block;text-align:center;font-size:12px;font-weight:600;opacity:.9;margin-top:2px}html,body{overflow-x:clip}
+.tear{animation:tear 2.200s ease-in infinite}@keyframes tear{0%{transform:translateY(0);opacity:0}15%{opacity:1}75%{opacity:1}100%{transform:translateY(20px);opacity:0}}body.calm .tear{animation:none}body.calm .tear:nth-of-type(n){opacity:1}
 body.hasov #pbar{display:none}
 body.haspb:not(.ingame) main{padding-bottom:calc(176px + var(--sab))}body.haspb.ingame main{padding-top:calc(var(--pbh,70px) + 18px)}
 body.haspb:not(.hasov):not(.ingame) .toast{bottom:calc(164px + var(--sab))}
@@ -5863,13 +5864,12 @@ const AUTOADS=!!SHOP_API;
 // один раз спрашиваем про рекламу; после любого ответа игрок идёт туда, куда шёл
 function adAskOnce(cb){askAds();const iv=setInterval(()=>{if($('ov')&&$('ov').classList.contains('must'))return;clearInterval(iv);cb()},150)}
 function maybeAd(cb){if(adsOff())return chDue()?chAsk(cb):cb();if(AUTOADS&&(S.adOk===1?S.adV!==3:S.adOk!==0)&&!S.noAds&&S.wins>=ADFREE)adAskOnce(cb);else if(AUTOADS&&S.adOk===1&&S.adDue&&!S.noAds){S.adDue=false;if(!inTG){S.adPts=0;S.adTs=Date.now()}save();adCb=cb;showAd(false)}else if(chDue())chAsk(cb);else cb()}
-const CHAT4=[6,12];let chSeen=false,chWait=false;
+let chSeen=false,chWait=false;
 const chDone=()=>Object.keys(S.best).filter(k=>S.best[k]).length;
-// приглашаем после 6-го и 12-го дела. Канал открыт, но подписки нет — напомним один раз через 2 дела
-const chBack=()=>S.chOpen&&!S.chRe&&chDone()>=(S.chOpenAt??(S.chOpenAt=chDone()))+2;
-// сколько раз уже звали. Раньше тем, кто сразу прошёл 12 дел, приглашение могло показаться один раз или ни разу
+// первый раз зовём после 6-го сюжетного дела, второй и последний раз — через 5 любых дел после ответа.
+// ответом считается только нажатая кнопка: закрыл игру, не ответив, — позовём снова при следующем входе
 const chCnt=()=>S.chV??(S.chV=S.chRe?2:(S.chN|0)?1:0);
-const chDue=()=>!!TG_CHANNEL&&!S.chSub&&!chSeen&&(chBack()||chDone()>=(chCnt()<2?Math.max(CHAT4[chCnt()],chCnt()&&S.chAt?S.chAt+3:0):1e9));
+const chDue=()=>{if(!TG_CHANNEL||S.chSub||chSeen)return false;const c=chCnt();if(c>1)return false;if(!c)return chDone()>=6;if(S.chW===undefined)S.chW=S.chAt!==undefined?S.wins|0:-99;return (S.wins|0)>=S.chW+5};
 // зовём и на главной: игрок мог уйти из дела другой кнопкой или быть уже далеко
 let chTick=0;const chHome=()=>screen==='home'&&!$('ov')&&!$('langm')&&!TOUR&&!adBusy&&!document.hidden&&!document.querySelector('.toast');
 setInterval(()=>{if(!chHome()||chWait||!chDue()){chTick=0;return}if(++chTick<3)return;chTick=0;chAsk(()=>{},chHome)},700);
@@ -5878,9 +5878,12 @@ const chCheck=()=>!payLive()?Promise.resolve(null):Promise.race([shopApi('/sub',
 function chAsk(cb,ok){if(chWait)return;chWait=true;chCheck().then(sub=>{chWait=false;if($('ov')||(ok&&!ok()))return cb(); // занято другим окном: позовём позже
  // подписан — не беспокоим; сервер молчит, а канал уже открывали — тоже
  if(sub||(sub===null&&S.chOpen)){chSeen=true;return cb()}chShow(cb)})}
-function chShow(cb){const ru=S.lang==='ru',back=chBack();chSeen=true;if(back)S.chRe=1;if(!back||chCnt()<2&&chDone()>=CHAT4[chCnt()])S.chV=chCnt()+1;S.chAt=chDone();save();
- sheet(`<div class="chinv"><span class="chinvp">${petSVG(curPet()||'cat',{cls:'hop'})}</span><p><b>${back?(ru?'Канал всё ещё ждёт тебя':'The channel still awaits you'):(ru?'У тебя настоящий талант сыщика!':'You have a real gift for this!')}</b><br>${back?(ru?'Похоже, он закрылся раньше, чем удалось подписаться. Там загадки и новые дела на английском. Заглянешь ещё раз? 💛':'It looks like it closed before you could join. Puzzles and new cases are waiting. Would you like another look? 💛'):(ru?'Мы собрали в канале загадки, новости и новые дела. Он на английском. Подпишешься? Будем очень рады 💛':'Our channel has puzzles, news and new cases. Would you like to join? We would love to see you 💛')}</p></div><div class="row2"><button class="btn sm y" data-a="chgo">${ru?'Загляну':'Sure'}</button><button class="btn sm w" data-a="mclose">${ru?'Не сейчас':'Not now'}</button></div>`);
+// плачущий котик: ушки опущены, глаза на мокром месте
+const cryCat=()=>`<svg class="pet crycat" viewBox="-4 -4 68 66" aria-hidden="true"><g class="ptail">${cL('M43 53Q56 56 57 50',K,7.500)+cL('M43 53Q56 56 57 50','#8C95A6',4.600)}</g>`+cP('M15 56Q12 36 30 34Q48 36 45 56Z','#8C95A6')+cP('M23 56Q22 42 30 41Q38 42 37 56Z','#F5F1E6',1.300)+cP('M17 14L2 14L13 26ZM43 14L58 14L47 26Z','#8C95A6')+cN('M14.500 16.500L7 16.500L13 22.500ZM45.500 16.500L53 16.500L47 22.500Z','#E9A6A0')+cP('M30 9Q48 9 47 25Q46 38 30 38Q14 38 13 25Q12 9 30 9Z','#8C95A6')+cL('M30 10V15M25 11V14M35 11V14','#5E6779',2)+[22,38].map(x=>cC(x,23.500,5.200,'#C9E36B',1.400)+cC(x,23.200,3.900,K,0)+cC(x+1.500,21.200,1.500,'#fff',0)+cC(x-1.300,24.600,.9,'#fff',0)+cL(`M${x-3.800} 26.800Q${x} 29.500 ${x+3.800} 26.800`,'#8FD0F0',1.800)).join('')+cL('M16.500 17.500L24 14.500M43.500 17.500L36 14.500',K,1.700)+cP('M28 29.500h4l-2 2.300z','#E9A6A0',1)+cL('M26.500 35.500Q30 32 33.500 35.500',K,1.600)+cL('M12 28L18 29M48 28L42 29',K,.9)+cP('M30 42L22 38V46ZM30 42L38 38V46Z','#C8312B',1.400)+cC(30,42,2,'#F7D774')+cP('M18 56Q18 51 23 51Q28 51 28 56ZM32 56Q32 51 37 51Q42 51 42 56Z','#F5F1E6',1.500)+[[17.500,0],[42.500,.7],[17.500,1.100],[42.500,1.700]].map(([x,d])=>`<path class="tear" style="animation-delay:-${d}s" d="M${x} 27q-3.400 5 0 7q3.400-2 0-7z" fill="#8FD0F0" stroke="${K}" stroke-width="1"/>`).join('')+`</svg>`;
+function chShow(cb){const ru=S.lang==='ru',back=chCnt()>0;
+ sheet(`<div class="chinv"><span class="chinvp">${back?cryCat():petSVG(curPet()||'cat',{cls:'hop'})}</span><p><b>${back?(ru?'Ты точно не хочешь?':'Are you sure you don’t want to?'):(ru?'У тебя настоящий талант сыщика!':'You have a real gift for this!')}</b><br>${back?(ru?'Котик так ждал тебя в нашем канале. Там загадки, новости и новые дела на английском. Может, всё-таки заглянешь?':'The kitty has been waiting for you in our channel. It has puzzles, news and new cases. Maybe take a look after all?'):(ru?'Мы собрали в канале загадки, новости и новые дела. Он на английском. Подпишешься? Будем очень рады 💛':'Our channel has puzzles, news and new cases. Would you like to join? We would love to see you 💛')}</p></div><div class="row2"><button class="btn sm y" data-a="chgo">${back?(ru?'Ладно, загляну':'OK, I’ll look'):(ru?'Загляну':'Sure')}</button><button class="btn sm w" data-a="chno">${back?(ru?'Точно нет':'No, thanks'):(ru?'Не сейчас':'Not now')}</button></div>`,1);
  const o=$('ov'),iv=setInterval(()=>{if(document.body.contains(o))return;clearInterval(iv);if(!$('ov'))cb()},150)}
+const chAns=()=>{chSeen=true;S.chV=chCnt()+1;S.chAt=chDone();S.chW=S.wins|0;save()};
 // вернулся из канала: если подписка есть, благодарим
 let chWent=0;document.addEventListener('visibilitychange',()=>{if(document.hidden||!chWent||S.chSub)return;chWent=0;setTimeout(()=>chCheck().then(x=>{if(x)toast(S.lang==='ru'?'Спасибо, что ты с нами в канале 💛':'Thank you for joining our channel 💛',3500)}),700)});
 const A={
@@ -5923,7 +5926,8 @@ const A={
   if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData){try{Telegram.WebApp.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent(txt));return}catch(e){}}
   try{if(navigator.share){await navigator.share({text:txt,url:link});return}}catch(e){return}
   try{await navigator.clipboard.writeText(txt+' '+link);toast(t('copied'))}catch(e){toast(txt)}},
- chgo:()=>{closeModal();A.channel()},
+ chgo:()=>{chAns();closeModal();A.channel()},
+ chno:()=>{chAns();closeModal()},
  channel:()=>{S.chOpen=1;S.chOpenAt=chDone();chWent=1;save();try{TG.openTelegramLink(TG_CHANNEL)}catch(e){window.open(TG_CHANNEL)}},
  remind:()=>{if(S.rem)return remSet(false);const ru=S.lang==='ru';if(TG.requestWriteAccess&&(!TG.isVersionAtLeast||TG.isVersionAtLeast('6.9')))TG.requestWriteAccess(ok=>ok?remSet(true):toast(ru?'Без разрешения бот не сможет написать':'The bot cannot write without permission',3000));else remSet(true)},
  dplay:()=>{const k=today(),cfg=dailyCfg(k);if(S.cur&&S.cur.daily===k)return startGame({quick:true,cfg},S.cur);startGame({quick:true,cfg})},
