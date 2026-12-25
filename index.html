@@ -1078,6 +1078,7 @@ body.dark .ccard.vic,body.dark .ccard.vic *{color:#1d1a17}
 .howto .ldots{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:6px}.howto .ldots em{width:15px;height:15px;border-radius:50%;border:2px solid #1d1a17;box-sizing:border-box}.howto .ldots em.on{background:#E3A83B}.howto .ldots small{font-size:13px;color:#5a4f45;margin-left:4px}
 .btn.hpick{display:block;width:100%;text-align:center;margin:10px 0 0;position:relative;z-index:2}
 .erow{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-bottom:12px}.erp{width:88px;background:#FFF8E8;color:#1d1a17;border:2.500px solid #1d1a17;border-radius:14px;padding:7px 3px 8px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center}.erp .av{width:52px;height:52px}.erp b{font-size:13px;line-height:1.2;margin-top:4px;max-width:100%;overflow-wrap:anywhere}.erp small{font-size:12px;font-weight:700;color:#9b2b22;line-height:1.2}
+.wbtn.on{color:#C8312B}body.dark .wbtn.on{color:#ff9a8f}.wmk{position:absolute;right:3px;top:3px;font-style:normal;width:19px;height:19px;border-radius:50%;background:#C8312B;color:#fff;border:1.5px solid #1d1a17;font-size:11px;line-height:17px;text-align:center;box-sizing:border-box}.wishc .opts{margin-bottom:12px}.wishc .opt.can{border-color:#2F7D4F;box-shadow:0 0 0 2px #2F7D4F}.wishc .btn{margin:0;width:100%}.wn{font-size:13px;margin:8px 0 0}
 body.hasov #pbar{display:none}
 body.haspb:not(.ingame) main{padding-bottom:calc(176px + var(--sab))}body.haspb.ingame main{padding-top:calc(var(--pbh,70px) + 18px)}
 body.haspb:not(.hasov):not(.ingame) .toast{bottom:calc(164px + var(--sab))}
@@ -2134,7 +2135,7 @@ var Engine = (function () {
     { ru: 'Виктор', en: 'Victor', rr: 'констебль', re: 'constable', g: 'm', a: { skin: 1, hair: 'short', hc: 1, hat: 'police', outfit: 'uniform', top: 5, brows: 'thick' } },
     { ru: 'Лили', en: 'Lily', rr: 'цветочница', re: 'flower seller', g: 'f', a: { skin: 1, hair: 'twintails', hc: 3, flower: 1, top: 7, freck: 1, lash: 'curl' } },
     { ru: 'Мартин', en: 'Martin', rr: 'фотограф', re: 'photographer', g: 'm', a: { skin: 0, hair: 'curly', hc: 1, hat: 'beret', glasses: 'round', beard: 'stubble', top: 3 } },
-    { ru: 'Сабина', en: 'Sabine', rr: 'модельер', re: 'fashion designer', g: 'f', a: { skin: 2, hair: 'beehive', hc: 0, glasses: 'sun', top: 1, lash: 'full', lipc: 1 } },
+    { ru: 'Сабина', en: 'Sabine', rr: 'модельер', re: 'fashion designer', g: 'f', a: { skin: 2, hair: 'flip', hc: 0, glasses: 'sun', top: 1, lash: 'full', lipc: 1 } },
     { ru: 'Тео', en: 'Theo', rr: 'студент', re: 'student', g: 'm', a: { skin: 0, hair: 'spiky', hc: 3, freck: 1, outfit: 'cardigan', top: 2 } },
     { ru: 'Офелия', en: 'Ophelia', rr: 'медсестра', re: 'nurse', g: 'f', a: { skin: 3, hair: 'bun', hc: 0, top: 4, lash: 'short', lipc: 2 } },
     { ru: 'Игорь', en: 'Igor', rr: 'лаборант', re: 'lab assistant', g: 'm', a: { skin: 1, hair: 'afro', hc: 4, glasses: 'goggles', outfit: 'coat', top: 4 } },
@@ -2467,6 +2468,17 @@ const HAIR={
  twintails:{b:'M22 36 Q2 46 6 78 Q8 92 18 90 Q12 70 26 52Z M78 36 Q98 46 94 78 Q92 92 82 90 Q88 70 74 52Z',f:'M22 44 Q22 16 50 16 Q78 16 78 44 Q66 30 50 31 Q34 30 22 44Z',x2:'<circle cx="22" cy="40" r="4" fill="#C8312B"/><circle cx="78" cy="40" r="4" fill="#C8312B"/>'},
  sidebraid:{b:'M70 38 Q90 52 82 70 Q86 80 78 94 L70 92 Q76 82 72 72 Q78 58 64 48Z',f:'M22 46 Q19 13 52 14 Q81 16 78 44 Q73 25 58 23 Q42 34 22 46Z',x2:'<path d="M72 60h10M72 72h10M71 84h9" stroke="#1d1a17" stroke-width="1.4"/>'}
 };
+// под шляпой: cut — линия, выше которой волос не видно; w — полуширина убора, объёмные волосы ужимаем до неё
+const HATL={fedora:[25,33],top:[27,31],bowler:[26,30],straw:[29],pith:[28,38],sombrero:[33],cowboy:[30,40],witch:[27,36],bucket:[31,37],captain:[25,28],police:[25,28],cap:[31,28],cloche:[35,29],beanie:[31,29],deer:[33,28],santa:[32,30],newsboy:[31,31],baseball:[31,28],turban:[35,30],viking:[32,28],jester:[34,29],tricorne:[30,31],beret:[23,28],chef:[24,28],grad:[28,28],aviator:[61,31],scarfh:[99]};
+const HATF={pomp:1,spiky:1,tousle:1,quiff:1,curltop:1,undercut:1,mullet:1,curly:2,mohawk:1,bigcurls:2,dreads:2,glam:3},HATW={bob:33,flip:33,afro:38,wave:33,long:34,longwave:35,asym:34,victory:33,hime:34,bigcurls:40,crownb:33,dreads:37};
+const HATB={puffs:'M19 41Q31 41 31 54Q31 67 18 67Q6 66 6 54Q6 41 19 41Z M81 41Q69 41 69 54Q69 67 82 67Q94 66 94 54Q94 41 81 41Z',space:'M18 42a10 10 0 1 0 .1 0Z M82 42a10 10 0 1 0 .1 0Z',hpony:'M72 30 Q98 36 90 76 Q84 62 74 52Z',curly:'M24 33a9 9 0 1 0 .1 0Z M76 33a9 9 0 1 0 .1 0Z'};
+let HCN=0;
+function hatHair(a,h){const H=HATL[a.hat],k=a.hair;if(!a.hat)return h;
+ if(a.hat==='space'){const id='hh'+(++HCN);return Object.assign({},h,{x:h.nh?'':h.x,cb:`<defs><clipPath id="${id}"><circle cx="50" cy="46" r="36.500"/></clipPath></defs><g clip-path="url(#${id})">`,ca:1})}
+ if(!H)return Object.assign({},h,{x:h.nh||['bun','crownb'].includes(k)&&a.hat!=='earmuffs'?'':h.x});
+ const f=HATF[k]===1?HAIR.short.f:HATF[k]===2?HAIR.afro.f:HATF[k]===3?HAIR.side.f:h.f,own=HATB[k],b=own||h.b,id='hh'+(++HCN),w=H[1],s=w&&HATW[k]&&HATW[k]>w+1?(w+1)/HATW[k]:1;
+ return {f,fo:k==='mohawk'?h.fo:0,xf:HATF[k]||k==='puffs'?'':h.xf,b:a.hat==='scarfh'?'':b,x2:a.hat==='scarfh'||own||!h.b?'':h.x2,
+  cb:own?'<g>':`<defs><clipPath id="${id}"><rect x="-10" y="${H[0]}" width="120" height="100"/></clipPath></defs><g clip-path="url(#${id})"${s<1?` transform="translate(${(50*(1-s)).toFixed(2)} 0) scale(${s.toFixed(3)} 1)"`:''}>`}}
 const HAIRCAT=[['short',['crew','short','side','pixie','pomp','spiky','bald','buzz','tousle','quiff','curltop','undercut','mullet','mohawk']],['medium',['bob','flip','curly','afro','bun','beehive','wave','asym','fwave','puffs','space','victory']],['long',['long','longwave','pony','braids','twintails','sidebraid','hime','hpony','bubble','crownb','glam','bigcurls','dreads']]];
 /* o.victim + o.crime: murder (X eyes, grey), theft (worried, tear), kidnap (blindfold), poison (green face) */
 // узор ткани: на портрете и на одежде в полный рост
@@ -2495,7 +2507,7 @@ function lashes(k,ey,one,sh){const S0=LSET[k];if(!S0)return '';const [rx,ry,cy=5
   const lw={wing:2.6,full:1.4,curl:1}[k];if(lw){const a0=at(176),a1=at(['hearty','almond','cateye','vamp','demon','dragon'].includes(ey)?128:k==='wing'?40:70);lid+=`<path d="M${(cx+s*rx*a0[0]).toFixed(2)} ${(cy+ry*a0[1]).toFixed(2)}A${rx} ${ry} 0 0 ${s>0?1:0} ${(cx+s*rx*a1[0]).toFixed(2)} ${(cy+ry*a1[1]).toFixed(2)}" fill="none" stroke="${K}" stroke-width="${lw}" stroke-linecap="round"/>`}});
  return `<path d="${d}" fill="${K}" stroke="${K}" stroke-width=".55" stroke-linejoin="round"/>`+lid+dots}
 function avatar(a,o){
- o=o||{};const m=a.g==='m',hc=HAIRC[a.hc|0]||HAIRC[0],tp=topCol(a),h=HAIR[a.hair]||HAIR.short,vic=o.victim,cr=vic?(o.crime||'murder'):'';
+ o=o||{};const m=a.g==='m',hc=HAIRC[a.hc|0]||HAIRC[0],tp=topCol(a),h=hatHair(a,HAIR[a.hair]||HAIR.short),vic=o.victim,cr=vic?(o.crime||'murder'):'';
  let sk=skinCol(a);if(cr==='poison')sk='#BFD9A0';
  const W=`stroke="${K}" stroke-width="2.5" stroke-linejoin="round"`;
  const bc=BROWC[a.bcol|0]||([3,4,6,8,11,12,13,20,21,24].includes(a.hc|0)?'#7a6248':hc);
@@ -2504,8 +2516,7 @@ function avatar(a,o){
  const lc=LIPC[a.lipc|0],ec0=EYEC[a.ecol|0],ecs=Array.isArray(ec0)?ec0:[ec0,ec0],ec=ecs[0];
  let g='';
  if(o.bg&&a.bg)g+=bgSVG(a.bg);const bgL=g.length;let _n=0;
- if(h.b)g+=`<path d="${h.b}" fill="${hc}" ${W}/>`;
- if(h.x2&&h.b)g+=h.x2;
+ if(h.b)g+=(h.cb||'')+`<path d="${h.b}" fill="${hc}" ${W}/>`+(h.x2||'')+(h.cb?'</g>':'');
  if(m)g+=`<rect x="41" y="64" width="18" height="12" fill="${sk}" ${W}/>`;
  const body=m?'M10 100 Q10 72 50 70 Q90 72 90 100Z':'M19 100 Q21 76 50 74 Q79 76 81 100Z';
  const openB=body.replace('Z','');
@@ -2595,10 +2606,11 @@ function avatar(a,o){
  if(mus==='classic')g+=`<path d="M38 58 Q44 53 50 57 Q56 53 62 58 Q56 61 50 59 Q44 61 38 58Z" fill="${mc}" stroke="${K}" stroke-width="1.5"/>`;
  if(mus==='pencil')g+=`<path d="M41 58.5 Q50 55.5 59 58.5" fill="none" stroke="${mc}" stroke-width="2.4" stroke-linecap="round"/>`;
  if(mus==='handle')g+=`<path d="M50 57 Q42 53 37 58 Q33 62 31 56 Q34 62 40 60 Q46 59 50 59 Q54 59 60 60 Q66 62 69 56 Q67 62 63 58 Q58 53 50 57Z" fill="${mc}" stroke="${K}" stroke-width="1.5"/>`;
+ if(h.ca)g+=h.cb;
  if(h.f)g+=`<path d="${h.f}" fill="${hc}" ${W} ${h.fo?`fill-opacity="${h.fo}" stroke-opacity=".55"`:''}/>`;
  if(h.xf)g+=h.xf;
- if(h.x&&!(a.hat&&h.nh))g+=`<g fill="${hc}" ${W}>${h.x}</g>`;
- if(h.x2&&!h.b)g+=h.x2;
+ if(h.x)g+=`<g fill="${hc}" ${W}>${h.x}</g>`;
+ if(h.x2&&!h.b)g+=h.x2;if(h.ca)g+='</g>';
  if(cr==='kidnap')g+=`<path d="M21 44 Q50 38 79 44 L79 54 Q50 48 21 54Z" fill="#3a3430" stroke="${K}" stroke-width="2"/><path d="M79 48 l8 -4 M79 50 l8 4" stroke="#3a3430" stroke-width="3"/>`;
  _n=g.length;
  if(gBig&&GLB[gl])g+=GLB[gl]();
@@ -3017,6 +3029,7 @@ function office(T,name,spot,lang,fig,V,lbl,ri){
 /* ================= full-height figure (head reuses the portrait kit) ================= */
 const BOTC=['#1d1a17','#5b4636','#5B6FA8','#C8312B','#3E8E87','#a7a29a','#E3A83B','#F5ECD7','#ffffff','#2A3F8F','#4F8A4B','#7B4E8E','#E9A6A0','#8E2C48','#C49A5A','#2F4F3A'];
 const SHOEC=['#1d1a17','#6b4a2f','#C8312B','#F5ECD7','#5B6FA8','#E3A83B','#3E8E87','#E9A6A0','#a7a29a','#7B4E8E','#4F8A4B','#ffffff','#8E2C48','#C49A5A','#F07A2B'];
+const NOJ=['offsh','poncho','ball'];
 function fullBody(a,o){
  o=o||{};const m=a.g==='m',OO=OUx(a.outfit,m),NN=NEWO[a.outfit],tp=topCol(a),sk=skinCol(a);
  const of=outBase(a.outfit||'v',m),PO=armPose(a,o),sl=(NN||OO||{}).sl||'long',slc=NN&&NN.slc||tp,hc2=OO&&OO.gl||(sl==='gloves'?tp:sk),bt=a.bottom||(m?'pants':'skirt'),bc=visC(NN&&NN.bot?tp:colOf(BOTC,a.botc)),sh=a.shoes||(m?'oxford':'mary'),shc=visC(colOf(SHOEC,a.shoec));
@@ -3031,27 +3044,40 @@ function fullBody(a,o){
   if(sl==='short')q+=pt(`M${X(31)} 95 Q${X(41)} 105 ${X(43)} 117 L${X(29)} 119 Q${X(29)} 111 ${X(24)} 103Z`,slc);
   if(sl==='puff')q+=pt(`M${X(28)} 92Q${X(46)} 92 ${X(45)} 108Q${X(42)} 116 ${X(30)} 113Q${X(24)} 108 ${X(28)} 92Z`,slc);
   return q+hand};
- const downs=()=>(PO.L==='down'?arm(1):'')+(PO.R==='down'?(PO.h&&PO.h.d?`<g transform="translate(88 143)">${acc(a,'hand',a.hand,PO.h.f())}</g>`:'')+arm(-1):'');
+ const JN=!NOJ.includes(a.outfit)&&!(OO&&OO.o),downs=()=>(PO.L==='down'&&!JN?arm(1):'')+(PO.R==='down'?(PO.h&&PO.h.d?`<g transform="translate(88 143)">${acc(a,'hand',a.hand,PO.h.f())}</g>`:'')+(JN?'':arm(-1)):'');
  if(!o.bare&&back.includes(PO.L))g+=bentArm(PO.L,1,tp,hc2,ak);
  // ноги, обувь, потом низ: штанины и подолы ложатся поверх обуви
  const shoe=(SHO[sh]||SHO.oxford)(shc,sk),bare=o.bare;
  const LT=o.bare?110:144;let low=`<path d="M34.500 ${LT}L35 181H43.500L44.500 ${LT}Z" fill="${sk}" ${W}/><path d="M65.500 ${LT}L65 181H56.500L55.500 ${LT}Z" fill="${sk}" ${W}/>`+`<g transform="translate(39.500 0)">${shoe}</g><g transform="translate(60.500 0) scale(-1 1)">${shoe}</g>`;
  if(!bare&&!dress&&of!=='skate'&&!(coat&&WIDEB.includes(bt)))low+=(BOTT[bt]||BOTT.pants)(bc);
- g+=m?`<g transform="translate(-5.500 0) scale(1.110 1)">${low}</g>`:low;
+ g+=bare?low:`<g transform="translate(${m?-5.500:-4.500} 0) scale(${m?1.110:1.090} 1)">${low}</g>`;
  if(bare)return `<svg class="fig" viewBox="${o.vb||'18 143 64 50'}">${g}</svg>`;
  const armsTop=NN&&dress;if(!armsTop)g+=downs();
  // верх, платье или пальто
- const TD=NN&&NN.td?NN.td(m):coat?(m?'M11 96 L14 170 L48 170 L50 150 L52 170 L86 170 L89 96Z':'M19 96 L16 168 L48 168 L50 150 L52 168 L84 168 L81 96Z'):dress?(m?'M11 96 L22 126 L10 166 L90 166 L78 126 L89 96Z':'M19 96 L28 126 L14 164 L86 164 L72 126 L81 96Z'):(m?'M11 96 L22 130 L78 130 L89 96Z':'M19 96 L28 128 L72 128 L81 96Z');
+ const TD=NN&&NN.td?NN.td(m):coat?(m?'M11 96 L14 170 L48 170 L50 150 L52 170 L86 170 L89 96Z':'M19 96 L16 168 L48 168 L50 150 L52 168 L84 168 L81 96Z'):dress?(m?'M11 96 L22 126 L10 166 L90 166 L78 126 L89 96Z':'M19 96 L28 126 L14 164 L86 164 L72 126 L81 96Z'):(m?'M11 96 L22 130 L78 130 L89 96Z':'M19 96Q26.500 107 27 115Q27 123 26 131H74Q73 123 73 115Q73.500 107 81 96Z');
  g+=`<path d="${TD}" fill="${tp}" ${W}/>`+(pd?patSVG(a,TD,TD,pd):'');
  if(OO)g+=cosArt(a,TD,TD);
- else if(NN){g+=nArt(a,TD,TD);if(!coat&&!dress&&!['knit','poncho','puffer','hoodie','varsity','overall'].includes(a.outfit))g+=`<rect x="${m?22:28}" y="124" width="${m?56:44}" height="5" fill="#3a3430"/><rect x="46" y="123" width="8" height="7" fill="${MU}" stroke="${K}" stroke-width="1"/>`}
+ else if(NN){g+=nArt(a,TD,TD);if(!coat&&!dress&&!['knit','poncho','puffer','hoodie','varsity','overall'].includes(a.outfit))g+=`<rect x="${m?22:26.500}" y="124" width="${m?56:47}" height="5" fill="#3a3430"/><rect x="46" y="123" width="8" height="7" fill="${MU}" stroke="${K}" stroke-width="1"/>`}
  else if(coat)g+=`<rect x="${m?20:24}" y="124" width="${m?60:52}" height="6" fill="rgba(0,0,0,.3)"/><path d="M50 100 V168" stroke="${K}" stroke-width="1.6"/>`;
  else if(dress)g+=`<path d="M26 126 H74" stroke="#fff" stroke-width="3"/>`;
- else g+=`<rect x="${m?22:28}" y="124" width="${m?56:44}" height="5" fill="#3a3430"/><rect x="46" y="123" width="8" height="7" fill="${MU}" stroke="${K}" stroke-width="1"/>`;
+ else g+=`<rect x="${m?22:26.500}" y="124" width="${m?56:47}" height="5" fill="#3a3430"/><rect x="46" y="123" width="8" height="7" fill="${MU}" stroke="${K}" stroke-width="1"/>`;
  if(of==='suspenders'&&!coat)g+=`<path d="M36 96 L40 126 M64 96 L60 126" stroke="${RD}" stroke-width="4.5"/>`;
  if(of==='cardigan'||of==='uniform'||of==='vest')g+=`<path d="M50 100 V124" stroke="${K}" stroke-width="1.6"/>`;
  if(armsTop)g+=downs();
  g+=avatar(a,{crop:false,nb:1}).replace('<svg class="av" viewBox="0 0 100 100"','<svg x="0" y="0" width="100" height="100" style="overflow:visible" viewBox="0 0 100 100"');
+ // опущенные руки поверх плеч: одна линия от плеча до кисти, без шва
+ const armJ=s=>{const X=v=>s>0?v:100-v,S0=m?'13.6 85.5':'22.6 87.6',px=m?24.500:26.500,pt=(...n)=>n.map(([x,y])=>`${X(x)} ${y}`),st=m?[13.6,85.5]:[22.6,87.6],
+   out=(q)=>`M${X(st[0])} ${st[1]}C${pt(...q).join(' ')}`,F=(d,c)=>`<path d="${d}" fill="${c}" stroke="${pf&&c===slc?'none':c}" stroke-width="1"/>`+(pf&&c===slc?`<path d="${d}" fill="${pf}"/>`:''),L=d=>`<path d="${d}" fill="none" stroke="${K}" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"/>`,
+   skn=sl==='none'||sl==='gloves',top=skn?`L${X(m?18:23.500)} 95Z`:`L${X(px+2)} 92Z`,o1=out([[m?9:14,m?94:95],[8,112],[9,140]]),in1=`${X(18)} 140Q${X(18)} 120 ${X(px)} 106`,hand=`<circle cx="${X(13.5)}" cy="144" r="6" fill="${hc2}" ${W}/>`,
+   full=c=>F(`${o1}L${in1}${top}`,c)+L(o1)+L(`M${in1}`)+L(`M${X(9)} 140H${X(18)}`);
+  if(sl==='wide'){const o=out([[m?6:14,m?95:98],[m?4:7,118],[1,137]]),i=`${X(23)} 142L${X(px)} 105`;return hand+F(`${o}L${i}${top}`,slc)+L(`${o}L${i}`)}
+  if(sl==='long')return full(slc)+hand;
+  let q=full(sk);if(a.outfit==='tank')q+=L(m?`M${X(19)} 97Q${X(20)} 103 ${X(px)} 106`:`M${X(24.500)} 95Q${X(24.500)} 101 ${X(px)} 106`);
+  if(sl==='gloves')q+=`<path d="M${X(8.7)} 122L${X(9)} 140H${X(18)}L${X(18.5)} 122Z" fill="${tp}" ${W}/>`;
+  if(sl==='short'){const o=out([[m?9:14,m?93:95],[8,104],[6.5,116]]),i=`${X(21)} 119.500Q${X(21)} 112 ${X(px)} 104`;q+=F(`${o}L${i}${top}`,slc)+L(`${o}L${i}`)}
+  if(sl==='puff')q+=`<path d="M${X(23)} 88Q${X(6)} 86 ${X(5)} 103Q${X(7)} 116 ${X(20)} 113Q${X(28)} 107 ${X(27)} 93Q${X(26)} 88 ${X(23)} 88Z" fill="${slc}" ${W}/>`;
+  return q+hand};
+ if(JN){if(PO.L==='down')g+=armJ(1);if(PO.R==='down')g+=armJ(-1)}
  // руки перед телом: правая держит вещь
  if(!back.includes(PO.L)&&PO.L!=='down')g+=bentArm(PO.L,1,tp,hc2,ak);
  if(PO.L==='chin'&&a.hand==='magn')g+=cL('M41 66L30 72',K,4.6)+cL('M41 66L30 72','#6b3a24',2.4)+cP('M25 66h9v5q-1 6-4.500 6T25 71z','#6b3a24',1.6)+cL('M28 61q-4-4 0-8q3-4-1-8','rgba(255,255,255,.85)',2.4);
@@ -3290,7 +3316,7 @@ EXTRAS.push(
 );
 Object.assign(FIXED,{
  'Хоторн':{g:'m',skin:0,hair:'short',hc:4,hat:'captain',top:2,outfit:'coat',beard:'full',brows:'thick'},
- 'Валентина':{g:'f',skin:0,hair:'beehive',hc:0,jhead:'tiara',pearls:1,top:8,lash:'full',lipc:3,eyes:'sleepy',outfit:'dress',ear:1}
+ 'Валентина':{g:'f',skin:0,hair:'glam',hc:0,jhead:'tiara',pearls:1,top:8,lash:'full',lipc:3,eyes:'sleepy',outfit:'dress',ear:1}
 });
 const STORY23=`Последний гудок|The Last Whistle|причал|the pier|Хопкинс|Hopkins|кассир пароходства|shipping clerk|m|Рорк|Rourke|грузчик|docker|m|кассир запомнил, кто покупал билеты Догерти|the clerk remembered who bought Dougherty's tickets|тринадцать билетов на «Аврору», купленных одной рукой|thirteen tickets for the Aurora, bought by one hand|anchor|ticket
 Капитанский коктейль|The Captain's Cocktail|салон первого класса|the first-class lounge|Себастьян|Sebastian|распорядитель круиза|cruise director|m|Ирма|Irma|буфетчица|barmaid|f|он заметил, как она подсыпает снотворное|he saw her slipping sleeping powder into a glass|приглашение с фиолетовой печатью|an invitation with a violet seal|glass|seal
@@ -3839,7 +3865,7 @@ const PACKS={
  pirate:{ru:'Пират',en:'Pirate',d:{ru:'Капитанский камзол с золотом, повязка, крюк и попугай',en:'Gold-trimmed captain\'s coat, eye patch, hook and a parrot'},set:{hat:'tricorne',glasses:'patch',earr:'hoops',outfit:'vest',top:1,shoes:'boots',bg:19},p:'100 ⭐'},
  queen:{ru:'Королева',en:'Queen',d:{ru:'Горностаевая мантия, парчовое платье, корона и скипетр',en:'Ermine mantle, brocade gown, crown and sceptre'},set:{hat:'',jhead:'crown',outfit:'dress',neck:'pearls',top:8,earr:'drops',bg:10},p:'100 ⭐'},
  witch:{ru:'Ведьма',en:'Witch',d:{ru:'Платье с корсетом и рваным подолом, шляпа и метла',en:'Corset gown with a ragged hem, pointy hat and a broom'},set:{hat:'witch',outfit:'dress',top:0,hair:'longwave',hc:0,lipc:3,bg:16},p:'100 ⭐'},
- twist:{ru:'Королева твиста',en:'Twist Queen',d:{ru:'Красное платье в горох, косынка, очки-сердечки и пластинка',en:'Red polka-dot dress, headscarf, heart shades and a record'},set:{glasses:'heart',hair:'beehive',outfit:'dress',top:6,bg:18},p:'100 ⭐'},
+ twist:{ru:'Королева твиста',en:'Twist Queen',d:{ru:'Красное платье в горох, косынка, очки-сердечки и пластинка',en:'Red polka-dot dress, headscarf, heart shades and a record'},set:{glasses:'heart',hair:'flip',outfit:'dress',top:6,bg:18},p:'100 ⭐'},
  hippie:{ru:'Хиппи',en:'Hippie',d:{ru:'Радужная футболка, жилет с бахромой, венок и букет ромашек',en:'Tie-dye top, fringed vest, flower crown and daisies'},set:{hat:'',jhead:'flowerband',glasses:'round',hair:'longwave',top:7,bottom:'flare',bg:15},p:'100 ⭐'},
  astro:{ru:'Космонавт',en:'Astronaut',d:{ru:'Скафандр с пультом и шлангами, шлем-пузырь и флаг',en:'Space suit with a control pack, bubble helmet and a flag'},set:{hat:'space',glasses:'',outfit:'uniform',top:4,botc:7,bottom:'pants',shoes:'boots',shoec:4,bg:16},p:'100 ⭐'},
  sci:{ru:'Безумный учёный',en:'Mad Scientist',d:{ru:'Халат в пятнах опытов, гогглы, пробирка и бурлящая колба',en:'Stained lab coat, goggles, a test tube and a bubbling flask'},set:{hat:'',glasses:'goggles',outfit:'coat',top:4,hair:'afro',hc:4,bg:9},p:'100 ⭐'},
@@ -4070,11 +4096,11 @@ const almD=(cx,s)=>`M${cx-7.500*s} 51Q${cx-3*s} 43.500 ${cx+7*s} 48Q${cx+4*s} 56
 const NEY={
  open:(cx,s,c)=>`<ellipse cx="${cx}" cy="50" rx="6.200" ry="5.600" fill="#fff" stroke="${K}" stroke-width="1.700"/>`+cC(cx,50.400,3.700,c||'#6b4a2f',.8)+cC(cx,50.400,1.900,K,0)+cC(cx+1.500,48.700,1.100,'#fff',0),
  almond:(cx,s,c)=>cP(almD(cx,-s),'#fff',1.800)+cC(cx,50,3.500,c||'#6b4a2f',.8)+cC(cx,50,1.800,K,0)+cC(cx+1.300,48.600,1,'#fff',0)+cL(`M${cx+7.500*s} 51Q${cx+3*s} 43.500 ${cx-7*s} 48`,K,2.400),
- cateye:(cx,s,c)=>cP(almD(cx,-s),c||'#7FBF4D',1.900)+`<ellipse cx="${cx}" cy="50" rx="1.300" ry="4.100" fill="${K}"/>`+cC(cx+2,48,1,'#fff',0)+cL(`M${cx+7.500*s} 51l${2.500*s} 1.500M${cx-7*s} 48l${-3*s}-2.600`,K,1.900),
- snake:(cx,s,c)=>`<ellipse cx="${cx}" cy="50" rx="5.600" ry="6" fill="${c||'#D8D93B'}" stroke="${K}" stroke-width="1.700"/><ellipse cx="${cx}" cy="50" rx="3.800" ry="4.600" fill="none" stroke="rgba(29,26,23,.28)" stroke-width="1"/><path d="M${cx} 44.500Q${cx+1.6} 50 ${cx} 55.500Q${cx-1.6} 50 ${cx} 44.500Z" fill="${K}"/>`+[[-7.500,43.500],[-9,48],[-5,40.500]].map(([x,y])=>`<ellipse cx="${cx+x*s}" cy="${y}" rx="1.500" ry="1" fill="#4F8A4B" opacity=".8"/>`).join(''),
+ cateye:(cx,s,c)=>cP(almD(cx,-s),c||'#7FBF4D',1.900)+`<ellipse cx="${cx}" cy="50" rx="1.300" ry="4.100" fill="${K}"/>`+cC(cx+2,48,1,'#fff',0)+cL(`M${cx-7*s} 48l${-3*s}-2.600`,K,1.900),
+ snake:(cx,s,c)=>`<ellipse cx="${cx}" cy="50" rx="5.600" ry="6" fill="${c||'#D8D93B'}" stroke="${K}" stroke-width="1.700"/><ellipse cx="${cx}" cy="50" rx="3.800" ry="4.600" fill="none" stroke="rgba(29,26,23,.28)" stroke-width="1"/><path d="M${cx} 44.500Q${cx+1.6} 50 ${cx} 55.500Q${cx-1.6} 50 ${cx} 44.500Z" fill="${K}"/>`,
  vamp:(cx,s,c)=>`<ellipse cx="${cx}" cy="50.500" rx="8" ry="7.500" fill="#6b2a4a" opacity=".35"/>`+cP(almD(cx,-s),'#fff',1.800)+cC(cx,50,3.800,c||'#D3202A',.9)+cC(cx,50,1.300,K,0)+cC(cx+1.500,48.300,1.100,'#fff',0)+cL(`M${cx+7.500*s} 50.500Q${cx+2*s} 43 ${cx-8*s} 46.500`,K,2.600),
  demon:(cx,s,c)=>cP(almD(cx,-s),K,1.800)+cC(cx,50,3.300,c||'#FF5A1F',0)+cC(cx,50,1.300,K,0)+cL(`M${cx+7.500*s} 50Q${cx+2*s} 43 ${cx-8*s} 46.500`,K,2.600),
- ghost:(cx,s,c)=>`<ellipse cx="${cx}" cy="50" rx="5.400" ry="6" fill="${c||'#EAF6FF'}" stroke="${K}" stroke-width="1.700"/><ellipse cx="${cx}" cy="50" rx="3" ry="3.600" fill="none" stroke="#9FC3DA" stroke-width="1.200"/>`+cL(`M${cx-4} 58.500q4 2 8 0`,'#7B8FA8',1.300),
+ ghost:(cx,s,c)=>`<ellipse cx="${cx}" cy="50" rx="5.400" ry="6" fill="${c||'#EAF6FF'}" stroke="${K}" stroke-width="1.700"/><ellipse cx="${cx}" cy="50.400" rx="3.200" ry="3.800" fill="rgba(255,255,255,.55)" stroke="rgba(29,26,23,.4)" stroke-width="1"/>`+cC(cx+1.600,47.600,1.300,'#fff',0),
  starry:(cx,s,c)=>`<ellipse cx="${cx}" cy="50" rx="5.600" ry="6.400" fill="${c||K}" stroke="${K}" stroke-width="1.500"/>`+cStar(cx,50.300,4.400,'#F7D774'),
  hearty:(cx,s,c)=>cHeart(cx,50.500,6.500,c||'#E2462B',1.600)+cL(`M${cx-3.500} 48.500q.8-1.800 2.200-1.600`,'#fff',1.300),
  spiral:(cx,s,c)=>cC(cx,50,6.200,'#fff',1.700)+cL(`M${cx} 50a1.300 1.300 0 0 1 2.600 0a2.600 2.600 0 0 1-5.200 0a3.900 3.900 0 0 1 7.800 0`,c||'#7B4E8E',1.600),
@@ -4096,7 +4122,7 @@ Object.assign(HAIR,{
  fwave:{f:'M20 58Q14 49 20 42Q13 33 22 27Q22 11 50 11Q78 11 78 27Q87 33 80 42Q86 49 80 58Q73 54 75 45Q67 42 70 34Q59 38 52 28Q41 39 30 34Q33 42 25 45Q27 54 20 58Z',x2:cL('M28 24Q38 14 48 22Q58 28 70 20M26 31Q32 26 38 28M62 29Q70 32 76 28M21 48Q25 45 23 40M79 48Q75 45 77 40','rgba(255,255,255,.35)',1.800)},
  victory:{nh:1,b:'M18 46Q14 16 50 16Q86 16 82 46Q92 62 84 78Q76 84 70 72H30Q24 84 16 78Q8 62 18 46Z',f:'M22 46Q20 17 50 16.500Q80 17 78 46Q68 33 50 32Q32 33 22 46Z',x:'<ellipse cx="33" cy="16" rx="13" ry="11"/><ellipse cx="67" cy="16" rx="13" ry="11"/><path d="M33 16m5 0a5 4.500 0 1 0-5 5a8 7 0 0 0 7-8" fill="none"/><path d="M67 16m-5 0a5 4.500 0 1 1 5 5a8 7 0 0 1-7-8" fill="none"/>'},
  space:{f:'M22 47Q20 16 50 16Q80 16 78 47Q72 30 50 21Q28 30 22 47Z',nh:1,x:'<circle cx="25" cy="14" r="11"/><circle cx="75" cy="14" r="11"/><path d="M19 13q6-6 12 0M20 18q5 4 11-1M69 13q6-6 12 0M69 17q5 5 11 1" fill="none" stroke-width="1.500"/>'},
- puffs:{b:'M20 14Q34 18 32 32Q32 46 18 46Q2 44 4 28Q6 14 20 14Z M80 14Q66 18 68 32Q68 46 82 46Q98 44 96 28Q94 14 80 14Z',f:'M22 45Q22 17 50 17Q78 17 78 45Q70 28 50 24Q30 28 22 45Z',xf:'<path d="M25 22l5 9M75 22l-5 9" stroke="#F2C14E" stroke-width="3.500" stroke-linecap="round"/>'},
+ puffs:{b:'M19 9Q32 9 32 22Q32 35 19 35Q5 35 5 22Q5 9 19 9Z M81 9Q68 9 68 22Q68 35 81 35Q95 35 95 22Q95 9 81 9Z',x2:'<path d="M25.500 31.500Q30.500 27 33 20.500M74.500 31.500Q69.500 27 67 20.500" fill="none" stroke="#1d1a17" stroke-width="6.500" stroke-linecap="round"/><path d="M25.500 31.500Q30.500 27 33 20.500M74.500 31.500Q69.500 27 67 20.500" fill="none" stroke="#F2C14E" stroke-width="3" stroke-linecap="round"/>',f:'M22 45Q22 17 50 17Q78 17 78 45Q70 28 50 24Q30 28 22 45Z'},
  hime:{b:'M17 46Q13 11 50 11Q87 11 83 46V95H17Z',f:'M21 64V44Q19 14 50 14Q81 14 79 44V64H72V42Q50 37 28 42V64Z',xf:cL('M36 24Q37 32 36 39M50 22V38M64 24Q63 32 64 39','rgba(29,26,23,.3)',1.400)},
  hpony:{b:'M54 12Q70-6 88 10Q102 30 94 58Q96 78 82 92Q86 66 78 46Q74 28 58 22Z',f:'M22 45Q21 17 50 17Q79 17 78 45Q70 31 50 29Q30 31 22 45Z',x2:'<ellipse cx="60" cy="14" rx="7" ry="4.500" transform="rotate(20 60 14)" fill="#C8312B" stroke="#1d1a17" stroke-width="1.600"/>'},
  bigcurls:{b:'M50 8Q80 3 84 25Q97 33 89 48Q100 59 90 70Q97 84 84 92Q71 99 66 88H34Q29 99 16 92Q3 84 10 70Q0 59 11 48Q3 33 16 25Q20 3 50 8Z',f:'M21 47Q19 31 32 26Q30 16 44 17Q54 12 62 19Q76 18 74 29Q82 36 79 47Q74 37 66 38Q58 40 54 33Q46 41 38 36Q27 36 21 47Z',x2:cL('M10 60q6-6 9 0t-4 5M14 80q7-5 9 1t-5 5M81 60q7-5 9 1t-5 5M78 82q6-6 10 0','rgba(255,255,255,.35)',1.800)},
@@ -4375,7 +4401,11 @@ function cheerHTML(){const ru=S.lang==='ru',id=joyOf(),j=JOY[id]||['✨',ru?'Д�
 function thProp(){const x=THH[thCls()],h=S.av.hand||'';if(h&&HTH[h]===undefined)return;if(x&&S.themes[HTH[x]]&&prevTheme===null)S.av.hand=x;else if(h)S.av.hand=''}
 // раньше купленный и надетый образ переодеваем в новый наряд
 const OLDOUT={noir:'coat',riv:'dress',sher:'coat',spy:'tux',stew:'uniform',capt:'sailor',cowboy:'vest',cop:'uniform',pirate:'vest',queen:'dress',witch:'dress',twist:'dress',astro:'uniform',sci:'coat',poirot:'vest',marple:'cardigan',ski:'turtle',wsleuth:'coat',winsp:'coat',icecount:'dress',santadet:'coat',skater:'turtle'};
-function migAv(){if(!S.av57){S.av57=1;if(S.owned.i_fulllash){delete S.owned.i_fulllash;S.coins+=60}}if(!S.av51){S.av51=1;if(S.owned.i_6hc){delete S.owned.i_6hc;S.coins+=250}}if(S.av40)return;S.av40=1;const fix=a=>{if(!a||a.hand)return;const id=Object.keys(OLDOUT).find(id=>S.owned[id]&&a.outfit===OLDOUT[id]&&Object.keys(PACKS[id].set).every(k=>['shoes','shoec','bottom','botc','earr','outfit','hand','botc','shoes','shoec'].includes(k)||String(a[k]??'')===String(PACKS[id].set[k]??'')));if(id){a.outfit='x_'+id;a.hand=PACKS[id].set.hand;a.pat=''}};fix(S.av);(S.looks||[]).forEach(fix)}
+// вещи, которые убрали из гардероба: [раздел, вид, цена, чем заменить]
+const GONE=[['eyes','robo',200,'dot'],['hair','beehive',200,'bun'],['glasses','star',200,''],['jhead','pencilh',60,'']];
+function migGone(){if(S.av66)return;S.av66=1;let back=0;GONE.forEach(([k,v,c,to])=>{const id='i_'+v+k;if(S.owned[id]){delete S.owned[id];S.coins+=c;back+=c}[S.av,...(S.looks||[])].forEach(a=>{if(a&&a[k]===v)a[k]=to})});save();
+ if(back)setTimeout(()=>toast(S.lang==='ru'?`Несколько вещей убрали из гардероба. Вернули ${back} монет.`:`A few items left the wardrobe. ${back} coins refunded.`,5000),900)}
+function migAv(){migGone();if(!S.av57){S.av57=1;if(S.owned.i_fulllash){delete S.owned.i_fulllash;S.coins+=60}}if(!S.av51){S.av51=1;if(S.owned.i_6hc){delete S.owned.i_6hc;S.coins+=250}}if(S.av40)return;S.av40=1;const fix=a=>{if(!a||a.hand)return;const id=Object.keys(OLDOUT).find(id=>S.owned[id]&&a.outfit===OLDOUT[id]&&Object.keys(PACKS[id].set).every(k=>['shoes','shoec','bottom','botc','earr','outfit','hand','botc','shoes','shoec'].includes(k)||String(a[k]??'')===String(PACKS[id].set[k]??'')));if(id){a.outfit='x_'+id;a.hand=PACKS[id].set.hand;a.pat=''}};fix(S.av);(S.looks||[]).forEach(fix)}
 const figCard=(a,cls)=>`<div class="pfig ${cls||''}"><div class="figbg">${bgOnly(a.bg).replace('viewBox','preserveAspectRatio="xMidYMid slice" viewBox')}</div>${fullBody(a,{vb:'-10 -10 122 206'})}</div>`;
 const furnRow=c=>TFA[c]?`<div class="frow">${['armchair','rug','lamp','piano','bed'].map(k=>`<svg viewBox="0 0 40 40">${furnTh(k,c)}</svg>`).join('')}</div>`:'';
 function petShop(){const ru=S.lang==='ru';return `<div class="sec" id="sh-pets">${ru?'Напарники':'Partners'}</div><p class="mut" style="margin:-4px 0 8px">${ru?'Живут на главной, болтают по нажатию и радуются победе.':'They live on the home screen, chat when tapped and cheer when you win.'}</p>
@@ -4786,7 +4816,7 @@ const AVO={
  mouth:['smile','grin','smirk','flat','o','lips'].map(v=>({v})),
  lipc:[0,1,2,3,4,5].map(v=>({v,p:v>=3?20:0})),
  face:[{v:'freck'},{v:'mole'},{v:'blush'}],
- hair:[{v:'crew'},{v:'short'},{v:'side'},{v:'pixie'},{v:'pomp'},{v:'spiky',p:30},{v:'bald'},{v:'bob'},{v:'flip',p:40},{v:'curly'},{v:'afro',p:40},{v:'bun'},{v:'beehive',p:50},{v:'wave',pk:'riv'},{v:'long'},{v:'longwave',p:40},{v:'pony'},{v:'braids',p:40},{v:'twintails',p:40},{v:'sidebraid',p:50}],
+ hair:[{v:'crew'},{v:'short'},{v:'side'},{v:'pixie'},{v:'pomp'},{v:'spiky',p:30},{v:'bald'},{v:'bob'},{v:'flip',p:40},{v:'curly'},{v:'afro',p:40},{v:'bun'},{v:'wave',pk:'riv'},{v:'long'},{v:'longwave',p:40},{v:'pony'},{v:'braids',p:40},{v:'twintails',p:40},{v:'sidebraid',p:50}],
  hc:[0,1,2,3,4,5,6,7,8].map(v=>({v,p:v>=5?60:0})),
  beard:['','stubble','goatee','full'].map(v=>({v})),
  mus:[{v:''},{v:'classic'},{v:'pencil'},{v:'handle',p:30}],
@@ -4809,7 +4839,7 @@ const AVO={
 // цены вещей: здесь пересчёт в новые, чем дороже была вещь, тем сильнее
 const AVP={20:60,30:100,40:150,50:200,60:250,80:350};Object.values(AVO).forEach(l=>l.forEach(o=>{if(o.p&&!o.pk)o.p=AVP[o.p]||o.p*3}));
 const addO=(k,s)=>s.split(' ').forEach(x=>{const [v,c]=x.split(':');AVO[k].push(c?{v,p:+c}:{v})}),addN=(k,free,paid)=>{free.forEach(v=>AVO[k].push({v}));Object.keys(paid).forEach(c=>paid[c].forEach(v=>AVO[k].push({v,p:+c})))};
-addO('eyes','open almond cateye:150 snake:200 vamp:200 dragon:250 demon:250 ghost:150 starry:150 hearty:150 spiral:200 robo:200 cosmos:250');
+addO('eyes','open almond cateye:150 snake:200 vamp:200 dragon:250 demon:250 ghost:150 starry:150 hearty:150 spiral:200 cosmos:250');
 addN('ecol',[7,8,9,10,11,12],{100:[13,14,15,16,17],150:[20],200:[18,19,21]});
 addO('mouth','tongue catm:100 fangs:150');
 addN('lipc',[6,7,8,9,10],{60:[11,12,13],100:[14,15,16,17,19],150:[18]});
@@ -4817,8 +4847,8 @@ addN('hc',[6,9,10,11,12,13,14,15],{250:[16,17,18,19,20,21,22,23,24,25]});AVO.hc=
 addO('hair','buzz tousle quiff curltop undercut:100 mullet:100 mohawk:250 asym fwave:150 puffs:150 space:200 victory:200 hime hpony:150 bubble:200 crownb:200 glam:200 bigcurls:200 dreads:250');
 AVO.hair.forEach(o=>{if(['crew','pomp'].includes(o.v))o.old=1});
 addO('hat','newsboy bucket:60 party:60 baseball:100 straw:100 scarfh:100 grad:150 turban:150 aviator:200 pith:200 jester:250 viking:250 sombrero:250');
-addO('glasses','rect half:60 big:100 td:150 aviatorg:150 star:200 mask:200 pixel:250 visor:250');
-addO('jhead','bandana clips:60 starpin:60 pencilh:60 butter:100 catears:150 feather:150 antenna:150 phones:200 horns:200 bunny:200 halo:250');
+addO('glasses','rect half:60 big:100 td:150 aviatorg:150 mask:200 pixel:250 visor:250');
+addO('jhead','bandana clips:60 starpin:60 butter:100 catears:150 feather:150 antenna:150 phones:200 horns:200 bunny:200 halo:250');
 addO('earr','triple:60 hearts:100 stars:100 bolt:100 tassel:150 bighoop:150 moon:150 cherry:150 feath:150 spider:150 magnl:200');
 addO('neck','tie beads:60 locket:100 kerch:100 keyn:150 layers:150 spike:150 medal:150 lei:150 magnn:200 ruff:200');
 addO('pierce','bridge:60 dimple:60 bites:100 chainp:150');
@@ -4925,11 +4955,11 @@ SCR.profile=()=>{migAv();
  const isOn=(k,v)=>TOGGLE.includes(k)?togOn(S.av,v):(S.av[k]??(NUMK.includes(k)?0:''))===v;
  const prev=avTry;
  const ru=S.lang==='ru',colT=PALK.includes(tab);
- const optBtn=o=>{const lk=locked(o,tab),own=bought(o,tab),on=isOn(tab,o.v),tag=lk&&o.p?`<span class="ost">${o.p+' '+CO}</span>`:own?`<span class="ost own">✓ ${ru?'твоё':'yours'}</span>`:o.th!==undefined?`<span class="ost pk">${L(THEMES[o.th])}</span>`:o.pk?`<span class="ost pk">${L(PACKS[o.pk])}</span>`:'';return `<button class="opt ${on?'on':''}" data-a="avset" data-k="${tab}" data-v="${o.v}"><span class="oart">${optFace(tab,o,prev)}${on&&canCol(tab,o.v)?`<i class="pbr">${PBR}</i>`:''}</span>${tag}</button>`};
+ const optBtn=o=>{const lk=locked(o,tab),own=bought(o,tab),on=isOn(tab,o.v),tag=lk&&o.p?`<span class="ost">${o.p+' '+CO}</span>`:own?`<span class="ost own">✓ ${ru?'твоё':'yours'}</span>`:o.th!==undefined?`<span class="ost pk">${L(THEMES[o.th])}</span>`:o.pk?`<span class="ost pk">${L(PACKS[o.pk])}</span>`:'';return `<button class="opt ${on?'on':''}" data-a="avset" data-k="${tab}" data-v="${o.v}"><span class="oart">${optFace(tab,o,prev)}${on&&canCol(tab,o.v)?`<i class="pbr">${PBR}</i>`:''}${lk&&(S.wish||[]).includes(tab+'|'+o.v)?'<i class="wmk">♥</i>':''}</span>${tag}</button>`};
  const cur=S.av[tab],own1=isHex(cur),rk=colT?tab:tab==='bottom'&&['dress','coat','skate'].includes(outBase(S.av.outfit,m))?null:ROWK[tab],palBtn=0?`<button class="opt ${own1?'on':''}" data-a="pal" data-k="${tab}"><span class="oart"><span class="sw rain">${own1?`<i style="background:${cur}"></i>`:PBR}</span></span></button>`:'';
  const ck=!colT&&cur&&canCol(tab,cur)&&!locked(AVO[tab].find(o=>o.v===cur)||{},tab)?(S.av.ac||{})[acKey(tab,cur)]||'':null;
  const rc=rk?String(palCur(rk,S.av)).toLowerCase():'',rin=CLSW.some(c=>c.toLowerCase()===rc);
- const colRow=rk?`<div class="acrow"><b>${ru?(colT?'Любой цвет, бесплатно':tab==='outfit'?'Цвет одежды':tab==='bottom'?'Цвет низа':'Цвет обуви'):(colT?'Any colour, free':tab==='outfit'?'Clothes colour':tab==='bottom'?'Bottoms colour':'Shoe colour')}</b><div>${CLSW.map(c=>`<button class="cdot ${c.toLowerCase()===rc?'on':''}" data-a="acol" data-k="${rk}" data-v="${c}" aria-label="${c}" style="background:${c}"></button>`).join('')}<button class="cdot rain ${!rin&&isHex(S.av[rk])?'on':''}" data-a="pal" data-k="${rk}" aria-label="${ru?'палитра':'palette'}">${PBR}</button></div></div>`:ck===null?'':`<div class="acrow"><b>${tab==='pat'?(ru?'Цвет узора':'Pattern colour'):ru?'Цвет этой вещи':'Colour of this item'}</b><div>${`<button class="cdot ${ck?'':'on'}" data-a="acol" data-k="${tab}" data-v="" aria-label="${ru?'как было':'original'}" style="background:${acMain(tab,cur)||'#8a857c'}">↺</button>`+ACSW.map(c=>`<button class="cdot ${ck===c?'on':''}" data-a="acol" data-k="${tab}" data-v="${c}" aria-label="${c}" style="background:${c}"></button>`).join('')}<button class="cdot rain ${ck&&!ACSW.includes(ck)?'on':''}" data-a="pal" data-k="${tab}" aria-label="${ru?'палитра':'palette'}">${PBR}</button></div></div>`;
+ const colRow=rk?`<div class="acrow">${colT?'':`<b>${ru?(tab==='outfit'?'Цвет одежды':tab==='bottom'?'Цвет низа':'Цвет обуви'):(tab==='outfit'?'Clothes colour':tab==='bottom'?'Bottoms colour':'Shoe colour')}</b>`}<div>${CLSW.map(c=>`<button class="cdot ${c.toLowerCase()===rc?'on':''}" data-a="acol" data-k="${rk}" data-v="${c}" aria-label="${c}" style="background:${c}"></button>`).join('')}<button class="cdot rain ${!rin&&isHex(S.av[rk])?'on':''}" data-a="pal" data-k="${rk}" aria-label="${ru?'палитра':'palette'}">${PBR}</button></div></div>`:ck===null?'':`<div class="acrow"><b>${tab==='pat'?(ru?'Цвет узора':'Pattern colour'):ru?'Цвет этой вещи':'Colour of this item'}</b><div>${`<button class="cdot ${ck?'':'on'}" data-a="acol" data-k="${tab}" data-v="" aria-label="${ru?'как было':'original'}" style="background:${acMain(tab,cur)||'#8a857c'}">↺</button>`+ACSW.map(c=>`<button class="cdot ${ck===c?'on':''}" data-a="acol" data-k="${tab}" data-v="${c}" aria-label="${c}" style="background:${c}"></button>`).join('')}<button class="cdot rain ${ck&&!ACSW.includes(ck)?'on':''}" data-a="pal" data-k="${tab}" aria-label="${ru?'палитра':'palette'}">${PBR}</button></div></div>`;
  let opts;
  if(tab==='g')opts=`<div class="opts">${AVO.g.map(o=>`<button class="opt wide ${isOn('g',o.v)?'on':''}" data-a="avset" data-k="g" data-v="${o.v}">${avatar(genderize(S.av,o.v))}<b>${t(o.v==='f'?'female':'male')}</b></button>`).join('')}</div>`;
  else if(tab==='packs')opts=packsStrip();
@@ -4942,6 +4972,7 @@ SCR.profile=()=>{migAv();
   <label class="mut" for="nm" style="display:block;margin:12px 0 4px">${t('name')}</label><input class="inp" id="nm" maxlength="16" value="${esc(S.name)}" placeholder="${S.lang==='ru'?'Детектив':'Detective'}">
   <div class="stt">${t('statsT')}</div>${rankHTML()}<div class="stat"><div><b>${S.wins|0}</b><span>${S.lang==='ru'?'раскрыто':'solved'}</span></div><div><b>${accPct()}</b><span>${S.lang==='ru'?'с 1-й попытки':'first try'}</span></div><div><b>${S.times&&S.times.n?fmtT(S.times.total/S.times.n):'—'}</b><span>${S.lang==='ru'?'среднее время':'avg time'}</span></div><div><b>${Object.values(S.best).reduce((a,b)=>a+b,0)}</b><span>${t('starsT')}</span></div></div><button class="btn sm w" style="margin-top:10px;width:100%" data-a="go" data-s="stats">${S.lang==='ru'?'Вся статистика':'All statistics'} ›</button></div>
  <div class="sec" style="margin-top:4px">${t('packs')}</div><p class="mut" style="margin:-4px 0 8px;font-size:13px">⭐ ${t('packsLeg')} ${CO}</p>${packsStrip()}
+ ${wishHTML()}
  <div class="sec">${t('look')}</div>
  <div class="gwrap">${GROUPS.filter(x=>x[0]!=='packs').map(([id,l])=>`<button class="gb ${gid===id?'on':''}" data-a="go" data-s="profile" data-g="${id}">${t(l)}</button>`).join('')}</div>
  ${tabs.length>1?`<div class="twrap">${tabs.map(k=>`<button class="tb ${vt===k?'on':''}" data-a="go" data-s="profile" data-g="${gid}" data-t="${k}">${t(TABL[k])}</button>`).join('')}</div>`:''}
@@ -5295,7 +5326,7 @@ const STAFF=[
 const hired=id=>!!(S.staff&&S.staff[id]);
 const detMax=()=>3+(hired('dougherty')?1:0);
 function staffDaily(){if(!S.staff)return;const k=today();if(S.staffDay===k)return;S.staffDay=k;let m=[];
- if(hired('mary')){S.hintInv=(S.hintInv|0)+1;m.push(S.lang==='ru'?'Мэри: +1 подсказка':'Mary: +1 hint')}
+ if(hired('mary')){m.push(S.lang==='ru'?'Мэри: +1 подсказка':'Mary: +1 hint')}
  if(hired('vivian')){S.lives=(S.lives|0)+1;m.push(S.lang==='ru'?'Вивиан: +1 жизнь':'Vivian: +1 life')}
  if(m.length)setTimeout(()=>toast(m.join(' · '),2800),900)}
 function staffLine(id){S.ln=S.ln||{};const pool=LINES[id][S.lang]||LINES[id].en;let st=S.ln[id];
@@ -5423,7 +5454,7 @@ function ctlHTML(){const dl=detMax()-(G.det||0);
 function hintBtn(){const left=freeLeft(),inv=S.hintInv|0;const who=G&&G.sel>=0&&G.place[G.sel]<0?' '+Math.min(3,(((G.hs||{})[G.sel]||{}).lv||0)+1)+(S.lang==='ru'?' из 3 · ':' of 3 · ')+pname(G.pz,G.sel):'';return `${IC.bulb}<span>${t('hint')}${who}</span><small>${left?t('hintLeft')+' · '+left:inv?t('hintInv')+' · '+inv:'150 '+CO}</small>`}
 function noHints(){const al=adHintsLeft();modal(`<div class="bigic">${IC.bulb.replace('width=\"18\" height=\"18\"','width=\"44\" height=\"44\"')}</div><h2>${t('noHintsT')}</h2><p>${t('noHintsD')}</p>
  ${al?`<button class="btn t" data-a="adhint"><span>▶ ${S.lang==='ru'?'+2 подсказки за рекламу':'+2 hints for an ad'}</span><small class="bsub">${t('adHintLeft')}: ${al} ${S.lang==='ru'?'из':'of'} 3</small></button>`:`<button class="btn t" disabled><span>▶ ${S.lang==='ru'?'+2 подсказки за рекламу':'+2 hints for an ad'}</span><small class="bsub">${S.lang==='ru'?'сегодня уже 3 из 3, завтра будет снова':'3 of 3 used today, back tomorrow'}</small></button>`}<button class="btn y" data-a="mgo" data-s="shop" data-anchor="sh-hints">${t('toShopH')}</button><button class="btn w" data-a="hintcoin" ${S.coins<150?'disabled':''}>${t('hintCoin')}</button><button class="btn w" data-a="mclose">${t('cancel')}</button>`)}
-const freeLeft=()=>{const k=today();if(!S.frH||S.frH.k!==k)S.frH={k,n:0};return Math.max(0,3-S.frH.n)};
+const freeLeft=()=>{const k=today();if(!S.frH||S.frH.k!==k)S.frH={k,n:0};return Math.max(0,3+(hired('mary')?1:0)-S.frH.n)};
 const adHintsLeft=()=>{if(adsOff())return 0;const k=today();if(!S.adH||S.adH.k!==k)S.adH={k,n:0};return Math.max(0,3-S.adH.n)};
 // подсказка: 1 — где может стоять герой, 2 — меньше клеток и почему, 3 — точное место. Повтор уже открытого бесплатный.
 // объяснение для героя p: идём по цепочке выводов, без «а что если»
@@ -5630,7 +5661,15 @@ function finale(s){
  <button class="btn w" data-a="findone">${ru?'Закрыть':'Close'}</button>`,'fmo');
  if(!S.set.calm&&first)for(let i=0;i<34;i++){const q=document.createElement('i');q.className='fall f-conf';q.style.left=(Math.random()*100)+'vw';q.style.animationDelay=(Math.random()*1.5)+'s';q.style.animationDuration=(2.4+Math.random()*1.8)+'s';q.style.setProperty('--h',(Math.random()*360|0));document.body.appendChild(q);setTimeout(()=>q.remove(),5200)}
 }
-function confirmBuy(c,pv,name,price,cost){const lack=cost?cost-S.coins:0,ru=S.lang==='ru';if(lack>0)return modal(`<h2>${ru?'Примерка':'Try it on'}</h2>${pv}<p class="cfname"><b>${name}</b></p><div class="cfprice">${price}</div><button class="btn y" disabled>${ru?'Не хватает':'You need'} ${lack} ${CO}${ru?'':' more'}</button><p class="mut" style="font-size:13px;margin:8px 0">${ru?'Монеты дают за раскрытые дела и задания.':'You earn coins by solving cases and doing tasks.'}</p><button class="btn w" data-a="mclose">${t('close')}</button>`);modal(`<h2>${t('cfT')}</h2>${pv}<p class="cfname"><b>${name}</b></p><div class="cfprice">${price}</div><button class="btn y" data-a="cfok" data-c='${JSON.stringify(c)}'>${t('buy')} · ${price}</button><button class="btn w" data-a="mclose">${t('cancel')}</button>`)}
+// «Хочу»: вещи за монеты, на которые игрок копит
+const wKey=c=>c.k==='pet'?'pet|'+c.id:c.k==='av'?c.ak+'|'+c.av:'',wHas=c=>(S.wish||[]).includes(wKey(c));
+const wTxt=on=>on?(S.lang==='ru'?'♥ Убрать из «Хочу»':'♥ Remove from wish list'):(S.lang==='ru'?'♡ Добавить в «Хочу»':'♡ Add to wish list');
+const wBtn=c=>wKey(c)?`<button class="btn w wbtn ${wHas(c)?'on':''}" data-a="wish" data-c='${JSON.stringify(c)}'>${wTxt(wHas(c))}</button>`:'';
+function wList(){return (S.wish||[]).map(w=>{const i=w.indexOf('|'),k=w.slice(0,i),v=w.slice(i+1);if(k==='pet')return PETS[v]&&!S.owned['pet_'+v]?{k,v,p:PETS[v].c}:null;const o=(AVO[k]||[]).find(o=>String(o.v)===v);return o&&o.p&&locked(o,k)?{k,v,p:o.p,o}:null}).filter(Boolean)}
+function wishHTML(){const l=wList(),ru=S.lang==='ru';if(!l.length)return '';const sum=l.reduce((a,x)=>a+x.p,0),can=l.filter(x=>x.p<=S.coins).length;
+ return `<div class="sec" id="wishsec">♥ ${ru?'Хочу':'Wish list'} <small class="mut">${l.length}</small></div><div class="card wishc"><div class="opts n">${l.map(x=>`<button class="opt ${x.p<=S.coins?'can':''}" data-a="wopen" data-k="${x.k}" data-v="${x.v}"><span class="oart">${x.k==='pet'?petSVG(x.v):optFace(x.k,x.o,avTry)}</span><span class="ost">${x.p} ${CO}</span></button>`).join('')}</div>
+ <button class="btn y" data-a="wall" ${sum>S.coins?'disabled':''}>${sum>S.coins?(ru?`На всё не хватает ${sum-S.coins}`:`${sum-S.coins} short for everything`):(ru?`Купить всё · ${sum}`:`Buy everything · ${sum}`)} ${CO}</button>${sum>S.coins?`<p class="mut wn">${can?(ru?'На вещи в зелёной рамке монет уже хватает. Нажми, чтобы купить.':'You can already afford the items in green. Tap one to buy it.'):(ru?'Нажми на вещь, чтобы примерить её или убрать из списка.':'Tap an item to try it on or remove it.')}</p>`:''}</div>`}
+function confirmBuy(c,pv,name,price,cost){const lack=cost?cost-S.coins:0,ru=S.lang==='ru';if(lack>0)return modal(`<h2>${ru?'Примерка':'Try it on'}</h2>${pv}<p class="cfname"><b>${name}</b></p><div class="cfprice">${price}</div><button class="btn y" disabled>${ru?'Не хватает':'You need'} ${lack} ${CO}${ru?'':' more'}</button><p class="mut" style="font-size:13px;margin:8px 0">${ru?'Монеты дают за раскрытые дела и задания.':'You earn coins by solving cases and doing tasks.'}</p>${wBtn(c)}<button class="btn w" data-a="mclose">${t('close')}</button>`);modal(`<h2>${t('cfT')}</h2>${pv}<p class="cfname"><b>${name}</b></p><div class="cfprice">${price}</div><button class="btn y" data-a="cfok" data-c='${JSON.stringify(c)}'>${t('buy')} · ${price}</button>${wBtn(c)}<button class="btn w" data-a="mclose">${t('cancel')}</button>`)}
 function prodInfo(id){
  if(id.startsWith('pet_')){const x=PETS[id.slice(4)];return {n:(S.lang==='ru'?'Напарник':'Partner')+' «'+L(x)+'»',p:x.p,pv:`<div class="petpv">${petSVG(id.slice(4))}</div>`}}
  if(PACKS[id])return {n:t('packs')+' «'+L(PACKS[id])+'»',p:PACKS[id].p,pv:avPair(withPack(S.av,id))};
@@ -6044,7 +6083,7 @@ const A={
  savecopy:async()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));try{await navigator.clipboard.writeText(code);toast(t('copied2'))}catch(e){modal(`<h2>${t('saveT')}</h2><textarea class="svc" readonly>${code}</textarea><button class="btn w" data-a="mclose">${t('close')}</button>`)}},
  saveload:()=>modal(`<h2>${t('saveLoad')}</h2><textarea class="svc" id="svc"></textarea><button class="btn" data-a="saveloadok">${t('saveLoad')}</button><button class="btn w" data-a="mclose">${t('cancel')}</button>`),
  saveloadok:()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob($('svc').value.trim()))));if(!d||!d.ver)throw 0;load({S:d});closeModal();toast(t('saveOk'));go('home')}catch(e){toast(t('saveBad'))}},
- mclose:()=>{closeModal();if(screen==='agency')setTimeout(roomAuto,150)},
+ mclose:()=>{closeModal();wRedraw();if(screen==='agency')setTimeout(roomAuto,150)},
  erone:d=>{const c=+d.c,p=+d.p;push();G.pen[c]=(G.pen[c]||[]).filter(q=>q!==p);if(!G.pen[c].length)delete G.pen[c];closeModal();sfx('erase');refreshGame()},
  erall:d=>{const c=+d.c;push();delete G.pen[c];G.xs=G.xs.filter(x=>x!==c);closeModal();sfx('erase');refreshGame()},
  stalk:d=>{staffNext(d.id);sfx('tick');const y=window.scrollY,sx=(document.querySelector('.rstrip')||{}).scrollLeft;render();window.scrollTo(0,y);const r=document.querySelector('.rstrip');if(r&&sx)r.scrollLeft=sx},
@@ -6079,6 +6118,10 @@ const A={
  actfold:d=>{MAPO=MAPO===+d.c?-1:+d.c;const y=scrollY;render();const e=$('act'+d.c);if(e&&MAPO===+d.c){const q=e.getBoundingClientRect().top;if(q<70||q>innerHeight-260)window.scrollTo(0,Math.max(0,scrollY+q-76))}else window.scrollTo(0,y)},
  ldok:()=>{S.ldNew=0;save();closeModal();MSN=null;MAPO=null;go('map')},
  qagain:()=>{closeModal();maybeAd(()=>newQuick(Object.assign({},G.cfg,{seed:Math.floor(Math.random()*1e9)})))},
+ wish:d=>{const c=JSON.parse(d.c),k=wKey(c);S.wish=S.wish||[];const on=!S.wish.includes(k);S.wish=on?[...S.wish,k]:S.wish.filter(x=>x!==k);save();sfx('tick');const b=document.querySelector('#ov .wbtn');if(b){b.textContent=wTxt(on);b.classList.toggle('on',on)}WDIRTY=1},
+ wopen:d=>d.k==='pet'?A.petcoin({id:d.v}):A.avset({k:d.k,v:d.v}),
+ wall:()=>{const l=wList(),ru=S.lang==='ru',sum=l.reduce((a,x)=>a+x.p,0);if(!l.length||sum>S.coins)return;modal(`<h2>${t('cfT')}</h2><p class="cfname"><b>${ru?'Всё из списка «Хочу»':'Everything on your wish list'}: ${l.length}</b></p><div class="cfprice">${sum} ${CO}</div><button class="btn y" data-a="wallok">${t('buy')} · ${sum} ${CO}</button><button class="btn w" data-a="mclose">${t('cancel')}</button>`)},
+ wallok:()=>{const l=wList(),sum=l.reduce((a,x)=>a+x.p,0);closeModal();if(!l.length||sum>S.coins)return;S.coins-=sum;l.forEach(x=>{S.owned[x.k==='pet'?'pet_'+x.v:'i_'+x.v+x.k]=1});S.wish=[];save();sfx('win');hud();render();toast(S.lang==='ru'?'Куплено! Всё ждёт в гардеробе.':'Bought! Everything is in your wardrobe.',4000)},
  qset:d=>{S.q[d.k]=d.k==='crime'?d.v:+d.v;if(d.k==='liar')S.q.liar=!!+d.v;if(d.k==='n')S.q.k=Engine.roomsFor(+d.v);render()},
  qrand:()=>newQuick(rndCfg()),
  qcont:()=>startGame({quick:true,cfg:S.cur.cfg},S.cur),
@@ -6259,6 +6302,7 @@ let tipTap=Date.now(),dayAsk=false;addEventListener('pointerdown',()=>{tipTap=Da
 setInterval(()=>{if(screen==='game'&&G&&S.tour&&S.tour.game&&!document.hidden&&Date.now()-tipTap>40e3&&tipOn('hintt')&&$('main').querySelector('[data-a=hint]')){tipTap=Date.now();gameTip('hintt')}},3e3);
 function placeTip(all,two){if(!S.tour||!S.tour.game)return;const k=all&&!two?'rev':'tools';if((k==='rev'||G.place.some(c=>c>=0))&&tipOn(k)){const g=G;setTimeout(()=>{if(G===g&&screen==='game'&&tipOn(k)&&(k!=='rev'||G.place.every(c=>c>=0)))gameTip(k)},450)}}
 // главная: сначала награда дня (после первого дела), потом по одной подсказке за визит
+let WDIRTY=0;function wRedraw(){if(!WDIRTY)return;WDIRTY=0;if(screen!=='profile'&&screen!=='shop')return;const w0=$('wishsec')?document.querySelector('.wishc').offsetHeight+$('wishsec').offsetHeight:0,y=scrollY;render();const w1=$('wishsec')?document.querySelector('.wishc').offsetHeight+$('wishsec').offsetHeight:0;window.scrollTo(0,Math.max(0,y+w1-w0))}
 const agItems=()=>[S,...(S.rooms||[])].reduce((a,w)=>a+TASKS.filter(x=>w.tasks&&w.tasks[x.id]!==undefined).length,0);
 const plur=(n,a,b,c)=>{const d=n%10,h=n%100;return d===1&&h!==11?a:d>1&&d<5&&(h<11||h>14)?b:c};
 // один раз после обновления: игрок видит, что весь прогресс на месте, и попадает на доску своего акта
