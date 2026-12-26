@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Clocked Detective Agency — тестовая версия</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<meta name="claude:search" content="A retro 1950s-style logic puzzle game where you place suspects on a house floor plan so each row and column holds exactly one person, then name the murderer — the only one who shared a room with the victim. Includes lives, hints, a detective agency to renovate with earned coupons, achievements, daily cases, friend invites, a shop and an avatar editor. Similar to sudoku, Murdoku and Cluedo-style deduction games.">
+<meta name="claude:search" content="A retro 1950s-style logic puzzle game where you place suspects on a house floor plan so each row and column holds exactly one person, then name the culprit — the only one who shared a room with the victim. Eight kinds of crime. Includes lives, hints, a detective agency to renovate with earned coupons, achievements, daily cases, friend invites, a shop and an avatar editor.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Mono&family=Caveat:wght@600;700&family=Lobster&family=Rubik:wght@400;500;700;800&display=swap">
 <style>
@@ -1359,7 +1359,7 @@ var Engine = (function () {
     winterset: ['winter', 'fireside', 'rink', 'gingerkit', 'post', 'snowyard', 'workshop']
   };
   var ROOM_KEYS = Object.keys(ROOMS);
-  var CRIMES = ['murder', 'theft', 'kidnap', 'poison'];
+  var CRIMES = ['murder', 'theft', 'kidnap', 'poison', 'blackmail', 'forgery', 'sabotage', 'meeting'];
 
   // ---- difficulty: 0 easy .. 5 deadly. Higher = fewer direct clues, more clue kinds
   var DW = [
@@ -2183,7 +2183,8 @@ var Engine = (function () {
       case 'on': return ru ? fu.v[f ? 1 : 0] + ' ' + fu.ru : fu.en;
       case 'nofurn': return ru ? (f ? 'стояла' : 'стоял') + ' на пустом полу' : 'stood on bare floor';
       case 'next': return ru ? w + ' рядом ' + fu.ru : 'was right next to ' + fu.en;
-      case 'notnext': return ru ? 'не ' + w + ' рядом ' + fu.ru : 'was not next to ' + fu.en;
+      // за стенкой может стоять такой же предмет вплотную: уточняем, что речь о своей комнате
+      case 'notnext': return ru ? 'не ' + w + ' рядом ' + fu.ru + ' в своей комнате' : 'was not next to ' + fu.en + ' in the same room';
       case 'row': return ru ? w + ' в ряду №' + (cl.i + 1) : 'was in row ' + (cl.i + 1);
       case 'col': return ru ? w + ' в колонке №' + (cl.i + 1) : 'was in column ' + (cl.i + 1);
       case 'rowobj': return ru ? w + ' в одном ряду ' + fu.ru : 'was in the same row as ' + fu.en;
@@ -2197,7 +2198,9 @@ var Engine = (function () {
       case 'edge': return ru ? w + ' у ' + adjF[0] + ' стены' : 'was by the ' + D[1] + ' wall';
       case 'half': return ru ? w + ' в ' + adjF[0] + ' половине дома' : 'was in the ' + adjF[1] + ' half of the house';
       case 'dirobj': { var ln = cl.d === 'w' || cl.d === 'e'; // в одной линии с предметом, расстояние любое
-        return ru ? w + ' ' + { n: 'выше', s: 'ниже', w: 'левее', e: 'правее' }[cl.d] + ' ' + fu.gen + (ln ? ', в том же ряду' : ', в той же колонке') : 'was ' + { n: 'above', s: 'below', w: 'to the left of', e: 'to the right of' }[cl.d] + ' ' + fu.en + ', in the same ' + (ln ? 'row' : 'column'); }
+        // в каком-то ряду (колонке) два одинаковых предмета: считается любой из них
+        var seenL = {}, two = pz.furn.some(function (x, i) { if (x !== cl.f) return false; var k = ln ? Math.floor(i / pz.n) : i % pz.n; if (seenL[k]) return true; seenL[k] = 1; return false; });
+        return ru ? w + ' ' + { n: 'выше', s: 'ниже', w: 'левее', e: 'правее' }[cl.d] + ' ' + fu.gen + (two ? ' (считается любой такой предмет)' : '') + (ln ? ', в том же ряду' : ', в той же колонке') : 'was ' + { n: 'above', s: 'below', w: 'to the left of', e: 'to the right of' }[cl.d] + ' ' + fu.en + (two ? ' (any one counts)' : '') + ', in the same ' + (ln ? 'row' : 'column'); }
       case 'alone': return ru ? w + ' в комнате ' + (f ? 'одна' : 'один') : 'was alone in the room';
       case 'same': return ru ? w + ' в той же комнате, что и ' + Q : 'was in the same room as ' + Q;
       case 'diff': return ru ? w + ' не в той комнате, где ' + Q : 'was not in the same room as ' + Q;
@@ -2508,7 +2511,7 @@ function lashes(k,ey,one,sh){const S0=LSET[k];if(!S0)return '';const [rx,ry,cy=5
   const lw={wing:2.6,full:1.4,curl:1}[k];if(lw){const a0=at(176),a1=at(['hearty','almond','cateye','vamp','demon','dragon'].includes(ey)?128:k==='wing'?40:70);lid+=`<path d="M${(cx+s*rx*a0[0]).toFixed(2)} ${(cy+ry*a0[1]).toFixed(2)}A${rx} ${ry} 0 0 ${s>0?1:0} ${(cx+s*rx*a1[0]).toFixed(2)} ${(cy+ry*a1[1]).toFixed(2)}" fill="none" stroke="${K}" stroke-width="${lw}" stroke-linecap="round"/>`}});
  return `<path d="${d}" fill="${K}" stroke="${K}" stroke-width=".55" stroke-linejoin="round"/>`+lid+dots}
 function avatar(a,o){
- o=o||{};const m=a.g==='m',hc=HAIRC[a.hc|0]||HAIRC[0],tp=topCol(a),h=hatHair(a,HAIR[a.hair]||HAIR.short),vic=o.victim,cr=vic?(o.crime||'murder'):'';
+ o=o||{};const m=a.g==='m',hc=HAIRC[a.hc|0]||HAIRC[0],tp=topCol(a),h=hatHair(a,HAIR[a.hair]||HAIR.short),vic=o.victim,cr=vic?({blackmail:'theft',forgery:'theft',sabotage:'theft',meeting:''}[o.crime]??(o.crime||'murder')):'';
  let sk=skinCol(a);if(cr==='poison')sk='#BFD9A0';
  const W=`stroke="${K}" stroke-width="2.5" stroke-linejoin="round"`;
  const bc=BROWC[a.bcol|0]||([3,4,6,8,11,12,13,20,21,24].includes(a.hc|0)?'#7a6248':hc);
@@ -3439,7 +3442,11 @@ const CRI={
  murder:'<svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 3c-4.4 0-8 3.1-8 7.2 0 2.4 1.2 4.3 3 5.5V19h10v-3.3c1.8-1.2 3-3.1 3-5.5C20 6.1 16.4 3 12 3z" fill="#F5ECD7" stroke="#1d1a17" stroke-width="1.6"/><circle cx="9" cy="10.5" r="2" fill="#1d1a17"/><circle cx="15" cy="10.5" r="2" fill="#1d1a17"/><path d="M10 19v2M14 19v2" stroke="#1d1a17" stroke-width="1.6"/></svg>',
  theft:'<svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 4h12l4 5-10 12L2 9z" fill="#7fc3e8" stroke="#1d1a17" stroke-width="1.6" stroke-linejoin="round"/><path d="M2 9h20M9 4l3 17 3-17" fill="none" stroke="#1d1a17" stroke-width="1.2"/></svg>',
  kidnap:'<svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 8c0-3 3-5 7-5s7 2 7 5v10a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z" fill="#C9935E" stroke="#1d1a17" stroke-width="1.6"/><path d="M5 9c3 2 11 2 14 0" fill="none" stroke="#1d1a17" stroke-width="1.6"/><path d="M10 9.5l-2 3M14 9.5l2 3" stroke="#1d1a17" stroke-width="1.4"/></svg>',
- poison:'<svg viewBox="0 0 24 24" width="16" height="16"><path d="M9 2h6v5l4 6v6a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-6l4-6z" fill="#8CC56B" stroke="#1d1a17" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 2h8" stroke="#1d1a17" stroke-width="2"/><circle cx="10" cy="15" r="1.3" fill="#1d1a17"/><circle cx="14" cy="15" r="1.3" fill="#1d1a17"/><path d="M10 18.5h4" stroke="#1d1a17" stroke-width="1.4"/></svg>'
+ poison:'<svg viewBox="0 0 24 24" width="16" height="16"><path d="M9 2h6v5l4 6v6a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-6l4-6z" fill="#8CC56B" stroke="#1d1a17" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 2h8" stroke="#1d1a17" stroke-width="2"/><circle cx="10" cy="15" r="1.3" fill="#1d1a17"/><circle cx="14" cy="15" r="1.3" fill="#1d1a17"/><path d="M10 18.5h4" stroke="#1d1a17" stroke-width="1.4"/></svg>',
+ blackmail:'<svg viewBox="0 0 24 24" width="16" height="16"><rect x="2.5" y="5.5" width="19" height="13" rx="1.5" fill="#F5ECD7" stroke="#1d1a17" stroke-width="1.6"/><path d="M3 6.5l9 7 9-7" fill="none" stroke="#1d1a17" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="14" r="2.6" fill="#C8312B" stroke="#1d1a17" stroke-width="1.2"/></svg>',
+ forgery:'<svg viewBox="0 0 24 24" width="16" height="16"><path d="M3 4h18v16H3z" fill="#E3A83B" stroke="#1d1a17" stroke-width="1.6"/><path d="M6 7h12v10H6z" fill="#F5ECD7" stroke="#1d1a17" stroke-width="1.2"/><path d="M7 16l3.5-5 2.5 3 2-2 2.5 4z" fill="#3E8E87"/><path d="M5 19L19 5" stroke="#1d1a17" stroke-width="1.8"/></svg>',
+ sabotage:'<svg viewBox="0 0 24 24" width="16" height="16"><circle cx="10.5" cy="14.5" r="6.5" fill="#5B6FA8" stroke="#1d1a17" stroke-width="1.6"/><path d="M15 9.5l2.5-2.5c1.5-1.5 3 .5 4-1.5" fill="none" stroke="#1d1a17" stroke-width="1.6" stroke-linecap="round"/><path d="M8 14.5h5M10.5 12v5" stroke="#F5ECD7" stroke-width="1.6" stroke-linecap="round"/></svg>',
+ meeting:'<svg viewBox="0 0 24 24" width="16" height="16"><path d="M2 11c3-5 7-6 10-3 3-3 7-2 10 3-3 5-7 6-10 3-3 3-7 2-10-3z" fill="#2b2420" stroke="#1d1a17" stroke-width="1.4" stroke-linejoin="round"/><ellipse cx="7.8" cy="11" rx="2.1" ry="1.5" fill="#F5ECD7"/><ellipse cx="16.2" cy="11" rx="2.1" ry="1.5" fill="#F5ECD7"/></svg>'
 };
 const CRIME={
  murder:{ru:'Убийство',en:'Murder',vic:{ru:['жертва','жертва'],en:['victim','victim']},cul:{ru:'УБИЙЦА',en:'KILLER'},
@@ -3453,7 +3460,19 @@ const CRIME={
   rule:{ru:'Похититель — единственный, кто был в одной комнате с похищенным.',en:'The kidnapper is the only person who was in the same room as the victim.'}},
  poison:{ru:'Отравление',en:'Poisoning',vic:{ru:['отравлен','отравлена'],en:['poisoned','poisoned']},cul:{ru:'ОТРАВИТЕЛЬ',en:'POISONER'},
   intro:{ru:(V,r,f)=>`<b>${V}</b>, ${r}, ${f?'почувствовала':'почувствовал'} себя плохо после бокала шампанского — к счастью, ${f?'жива':'жив'}. Яд подсыпали там, где ${f?'она была не одна':'он был не один'}.`,en:(V,r)=>`<b>${V}</b> the ${r} fell ill after a glass of champagne — luckily still alive. The poison was slipped in where they were not alone.`},
-  rule:{ru:'Отравитель — единственный, кто был в одной комнате с отравленным.',en:'The poisoner is the only person who was in the same room as the victim.'}}
+  rule:{ru:'Отравитель — единственный, кто был в одной комнате с отравленным.',en:'The poisoner is the only person who was in the same room as the victim.'}},
+ blackmail:{ru:'Шантаж',en:'Blackmail',vic:{ru:['жертва','жертва'],en:['victim','victim']},cul:{ru:'ШАНТАЖИСТ',en:'BLACKMAILER'},
+  intro:{ru:(V,r,f)=>`<b>${V}</b>, ${r}, ${f?'получила':'получил'} письмо без подписи: «Заплати, или все узнают». Конверт передали из рук в руки, без свидетелей.`,en:(V,r)=>`<b>${V}</b> the ${r} was handed an unsigned letter: “Pay up, or everyone will know.” It changed hands with no witnesses around.`},
+  rule:{ru:'Шантажист — единственный, кто был в одной комнате с жертвой.',en:'The blackmailer is the only person who was in the same room as the victim.'}},
+ forgery:{ru:'Подделка',en:'Forgery',vic:{ru:['обманут','обманута'],en:['duped','duped']},cul:{ru:'ПОДДЕЛЬЩИК',en:'FORGER'},
+  intro:{ru:(V,r,f)=>`<b>${V}</b>, ${r}, ${f?'купила':'купил'} старинную картину, а краска на ней ещё не высохла. Сделка прошла с глазу на глаз.`,en:(V,r)=>`<b>${V}</b> the ${r} bought an old master, but the paint is still wet. The deal was made in private.`},
+  rule:{ru:'Поддельщик — единственный, кто был в одной комнате с обманутым.',en:'The forger is the only person who was in the same room as the person duped.'}},
+ sabotage:{ru:'Саботаж',en:'Sabotage',vic:{ru:['жертва','жертва'],en:['victim','victim']},cul:{ru:'ДИВЕРСАНТ',en:'SABOTEUR'},
+  intro:{ru:(V,r,f)=>`<b>${V}</b>, ${r}, готовил${f?'а':''} главный номер вечера, но кто-то перерезал провода, и всё сорвалось. Испортить их могли только в той комнате, где ${f?'она была':'он был'}.`,en:(V,r)=>`<b>${V}</b> the ${r} was preparing the highlight of the evening when someone cut the wires and ruined it. It could only be done in the room they were in.`},
+  rule:{ru:'Диверсант — единственный, кто был в одной комнате с потерпевшим.',en:'The saboteur is the only person who was in the same room as the victim.'}},
+ meeting:{ru:'Тайная встреча',en:'Secret meeting',vic:{ru:['под слежкой','под слежкой'],en:['watched','watched']},cul:{ru:'СВЯЗНОЙ',en:'CONTACT'},
+  intro:{ru:(V,r,f)=>`<b>${V}</b>, ${r}, весь вечер ${f?'была':'был'} под наблюдением. Известно, что ${f?'она':'он'} с кем-то встречал${f?'ась':'ся'} наедине и передал${f?'а':''} конверт. Выясни, с кем.`,en:(V,r)=>`<b>${V}</b> the ${r} was being watched all evening. We know they met someone alone and passed an envelope. Find out who it was.`},
+  rule:{ru:'Связной — единственный, кто был в одной комнате с тем, за кем следили.',en:'The contact is the only person who was in the same room as the person being watched.'}}
 };
 const TX={
  ru:{home:'Главная',agency:'Агентство',friends:'Друзья',shop:'Магазин',profile:'Профиль',tag:'Расставь подозреваемых — найди преступника',case:'Дело',start:'Начать расследование',keyCase:'Ключевое дело',seaFinal:'Финал сезона',allCases:'Все дела',ch:'Глава',cases:'дела',
@@ -3783,7 +3802,7 @@ const dKey=D=>D.getFullYear()+'-'+(D.getMonth()+1)+'-'+D.getDate();
 const dGap=(a,b)=>Math.round((dParse(b)-dParse(a))/864e5);
 const DDIFF=[4,1,1,1,2,2,3]; // вс, пн…сб; легче «Нормально» дело дня не бывает (решение Натальи, 22.12)
 function dailyCfg(k){const D=dParse(k),wd=D.getDay(),diff=DDIFF[wd],n=Math.min(7,Engine.sizeForDiff(diff)),seed=(D.getFullYear()*372+D.getMonth()*31+D.getDate())*2654435761%2147483647;
- return {seed,n,k:Engine.roomsFor(n),diff,crime:Engine.CRIMES[seed%4],liar:wd===0||wd===6,daily:k,rep:1}}
+ return {seed,n,k:Engine.roomsFor(n),diff,crime:Engine.CRIMES[seed%(D>=new Date(2026,11,28)?8:4)],liar:wd===0||wd===6,daily:k,rep:1}}
 function dStreakNow(){const c=S.dc;if(!c.last)return 0;const g=dGap(c.last,today());if(g<=1)return c.streak;return g-1<=c.fr?c.streak:0}
 function dComplete(k){const c=S.dc;if(c.done[k])return 0;let saved=0;
  if(c.last&&dGap(c.last,k)===1)c.streak++;else if(c.last&&dGap(c.last,k)>1&&dGap(c.last,k)-1<=c.fr){saved=dGap(c.last,k)-1;c.fr-=saved;c.streak++}else c.streak=1;
@@ -5606,7 +5625,7 @@ function win(){
  if(G.daily)txt+=`<div class="dwin">${IC.flame}<b>${t('dWin')}: ${S.dc.streak} ${t('days')}</b>${dres>0?`<small>${t('dSaved')}</small>`:''}${S.dc.streak%7===0?`<small>${t('dBonus')}</small>`:''}</div>`;
  const nt=nextTask();
  const ru=S.lang==='ru';
- const fm=pfem(pz,m),cul=L(CRIME[pz.crime].cul),caught=ru?(fm?'ПОЙМАНА':'ПОЙМАН'):'CAUGHT',dd=new Date(),MN=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+ const fm=pfem(pz,m),cul=L(CRIME[pz.crime].cul),caught=pz.crime==='meeting'?(ru?(fm?'НАЙДЕНА':'НАЙДЕН'):'FOUND'):ru?(fm?'ПОЙМАНА':'ПОЙМАН'):'CAUGHT',dd=new Date(),MN=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
  const caseLbl=G.daily?t('dcase'):G.cfg&&G.cfg.event!==undefined?L(EV)+' · '+(ru?'папка №':'file #')+(G.cfg.event+1):q?t('quickCase'):t('case')+' №'+l;
  const ag=S.agencyName&&!['Агентство','Agency',t('agencyDefault')].includes(S.agencyName)?(ru?`Агентство «${S.agencyName}»`:`${S.agencyName} agency`):(ru?'Агентство Clocked':'Clocked Agency');
  modal(`<div class="flash"></div><div class="np">
@@ -5862,6 +5881,13 @@ function liarBody(){const ru=S.lang==='ru';
  <div class='no'><span class='smp q2'>💬 ${ru?'«Я не была в гостиной»':'“I was not in the living room”'}</span><small><b>${ru?'? Слова в кавычках — показания.':'? Words in quotes are a statement.'}</b> ${ru?'Говорят все, кроме жертвы. Врёт только один — преступник.':'Everyone speaks except the victim. Only one lies: the culprit.'}</small></div></div>
  <ol class='lst'>${(ru?['Слова 💬 пока только предположение: каждый может говорить и правду, и ложь.','Расставь, кого можешь, по жёлтым уликам.','Лжец был в комнате с жертвой. Кто туда попасть не мог, тот говорит правду, и его слова — тоже улика.','Чьи слова не сходятся с полем, тот и лжец.']:['The 💬 words are only a guess for now: anyone may be telling the truth or lying.','Place whoever you can using the yellow clues.','The liar was in the room with the victim. Anyone who could not be there is honest, so their words are clues too.','If those words do not match the board, that person is the liar.']).map(x=>`<li>${x}</li>`).join('')}</ol>`}
 function liarInfo(first){const ru=S.lang==='ru';modal(`<div class='hw'><h2 style='text-align:center'>${first?(ru?'Новое: в деле есть лжец':'New: there is a liar'):(ru?'Дело с лжецом':'A case with a liar')}</h2>${liarBody()}</div><button class='btn' data-a='mclose'>${ru?'Понятно, ищу лжеца':'Got it'}</button>`)}
+const G0=()=>screen==='game'&&G&&G.pz;
+// код дела, по которому его можно открыть заново и проверить
+const caseCode=()=>{const z=G.pz,c=G.cfg||{};return G.daily?'D-'+G.daily:c.event!==undefined?'E-'+(c.event+1):G.quick?`Q-${c.seed}-${c.n}-${c.k}-${c.diff}-${c.liar?1:0}-${z.crime}`:'S-'+G.l};
+const clueMsg=()=>{const ru=S.lang==='ru',l=G.sel>=0?factsOf0(G.sel):'';return `Clocked · ${caseCode()} · ${S.lang}${l?'\n'+pname(G.pz,G.sel)+': '+l:''}`};
+const factsOf0=p=>G.pz.clues.filter(c=>c.p===p).map(c=>Engine.factText(G.pz,c,S.lang).replace(/<[^>]+>/g,'')).join('; ');
+function clueHelp(){const ru=S.lang==='ru',M='clocked.agency.game@gmail.com';
+ modal(`<h2>${ru?'Улика непонятна?':'Unclear clue?'}</h2><p>${ru?'Скопируй код дела и напиши нам, что смутило. Мы проверим улику.':'Copy the case code and tell us what confused you. We will check the clue.'}</p><p class="okcode" style="user-select:text;-webkit-user-select:text;background:#F5ECD7;color:#1d1a17;border:2px solid #1d1a17;border-radius:12px;padding:10px;font-size:14px;text-align:left;white-space:pre-line;overflow-wrap:anywhere">${clueMsg()}</p><p style="overflow-wrap:anywhere;user-select:text;-webkit-user-select:text"><b>${M}</b></p><button class="btn y" data-a="cluecopy">${ru?'Скопировать код и адрес':'Copy the code and address'}</button><button class="btn w" data-a="mclose">${ru?'Вернуться к делу':'Back to the case'}</button>`)}
 function howto(){
  const ru=S.lang==='ru',G='#CFE8C8',R='#F4C6C0',Y='#F7E58C';
  const fig=(ok,cap,svg)=>`<figure class='hf ${ok?'ok':'no'}'>${svg}<figcaption><b>${ok?'✓':'✕'}</b>${cap}</figcaption></figure>`;
@@ -5900,10 +5926,10 @@ function howto(){
  ${tool(IC.eraser.replace('width="18" height="18"','width="24" height="24"'),ru?'Ластик':'Eraser',ru?'стирает отметку. Если в клетке несколько заметок, спросит, какую убрать.':'removes a mark. If a cell has several notes, it asks which one to remove.')}
  ${tool(IC.bulb.replace('width="18" height="18"','width="24" height="24"'),ru?'Подсказка':'Hint',ru?'сначала выбери подозреваемого внизу, потом нажми на лампочку. Первое нажатие подскажет, с чего начать. Второе сузит выбор клеток. Третье покажет его точное место.':'pick a suspect below, then tap the bulb. The first tap tells you where to start, the second narrows down the cells, the third shows the exact spot.')}
  <p class='mut' style='margin-top:10px'>${ru?'Когда все на местах, нажми «Раскрыть дело», и игра проверит расстановку. Если кто-то стоит не там, ты потеряешь одну жизнь и сможешь всё поправить. На сложности «Смертельно ☠️» ошибка забирает сразу все жизни.':'When everyone is placed, tap “Solve the case” and the game checks the board. If someone is in the wrong spot, you lose one life and can fix it. On Deadly ☠️ a mistake takes all your lives.'}</p>
- </div><button class='btn' data-a='mclose'>${t('ok')}</button>`);
+ </div>${G0()?`<button class='btn w' data-a='cluehelp'>${ru?'Улика непонятна?':'Unclear clue?'}</button>`:''}<button class='btn' data-a='mclose'>${t('ok')}</button>`);
 }
 function newQuick(cfg){cfg=Object.assign({},cfg,{rep:1});delete cfg.b;go('intro',{quick:true,cfg})}
-function rndCfg(){const d=Math.floor(Math.random()*5),n=Engine.sizeForDiff(d)-(Math.random()<.4?1:0);return {seed:Math.floor(Math.random()*1e9),n,k:Engine.roomsFor(n),diff:d,liar:d>=3&&Math.random()<.4,crime:Engine.CRIMES[Math.floor(Math.random()*4)]}}
+function rndCfg(){const d=Math.floor(Math.random()*5),n=Engine.sizeForDiff(d)-(Math.random()<.4?1:0);return {seed:Math.floor(Math.random()*1e9),n,k:Engine.roomsFor(n),diff:d,liar:d>=3&&Math.random()<.4,crime:Engine.CRIMES[Math.floor(Math.random()*Engine.CRIMES.length)]}}
 
 /* ================= events ================= */
 let adCb=null;
@@ -6121,7 +6147,7 @@ const A={
  qrand:()=>newQuick(rndCfg()),
  qcont:()=>startGame({quick:true,cfg:S.cur.cfg},S.cur),
  qdrop:()=>{S.cur=null;render()},
- qstart:()=>{const q=S.q;newQuick({seed:Math.floor(Math.random()*1e9),n:q.n,k:q.k,diff:q.diff,liar:q.diff>=2&&!!q.liar,crime:q.crime==='any'?Engine.CRIMES[Math.floor(Math.random()*4)]:q.crime})},
+ qstart:()=>{const q=S.q;newQuick({seed:Math.floor(Math.random()*1e9),n:q.n,k:q.k,diff:q.diff,liar:q.diff>=2&&!!q.liar,crime:q.crime==='any'?Engine.CRIMES[Math.floor(Math.random()*Engine.CRIMES.length)]:q.crime})},
  ad:()=>{adCb=null;showAd(true)},
  addbl:()=>adDouble(),
  adcoup:()=>adCoupon(),
@@ -6149,6 +6175,8 @@ const A={
  renameok:()=>{S.agencyName=($('agn').value||'').trim().slice(0,22);closeModal();render()},
  invite:async()=>{try{await navigator.clipboard.writeText(TG_APP_LINK);toast(t('copied'))}catch(e){toast(TG_APP_LINK)}},
  gift:()=>toast(t('sent')),
+ cluehelp:()=>clueHelp(),
+ cluecopy:async()=>{const x=clueMsg()+'\nclocked.agency.game@gmail.com';try{await navigator.clipboard.writeText(x);toast(t('copied'))}catch(e){toast(S.lang==='ru'?'Не получилось. Выдели текст и скопируй вручную.':'That did not work. Select the text and copy it by hand.',4000)}},
  buy:d=>{const pi=prodInfo(d.id);modal(`<h2>${t('cfT')}</h2>${pi.pv||''}<p class="cfname"><b>${pi.n}</b></p><div class="cfprice">${pi.p}</div>${moneyRow(eurN(pi.p))}<p class="mut">${payNote()}</p>${waiveBox()}<button class="btn y" data-a="buyok" data-id="${d.id}">${t('buy')} · ${pi.p}</button><button class="btn w" data-a="mclose">${t('cancel')}</button>`)},
  buyok:d=>{if(payLive())return waiveOk()&&pay([d.id]);BUY[d.id]();closeModal();tune([600,900]);toast(t('bought'));render()},
  tryon:d=>{prevPack=d.id;go('profile')},
