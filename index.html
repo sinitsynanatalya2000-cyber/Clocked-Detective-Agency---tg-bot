@@ -135,7 +135,8 @@ body.dark .evtile .mut,body.dark .qstile .mut{color:#dfe6f2}
 .cell.blk{cursor:default}
 .cell.blk .fu{inset:4%}
 .cell .fu.under{inset:auto 4% 2% auto;width:44%;height:44%;opacity:.95}
-.cell .pp{position:absolute;inset:4%;z-index:2;animation:drop .25s cubic-bezier(.2,1.5,.5,1)}
+.cell .pp{position:absolute;inset:4%;z-index:2}
+.cell .pp.in{animation:drop .25s cubic-bezier(.2,1.5,.5,1)}
 @keyframes drop{from{transform:translateY(-30%) scale(.7);opacity:0}}
 .cell .x{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;color:rgba(29,26,23,.28);font-size:min(7vw,30px);z-index:1;pointer-events:none}
 .cell .x.m{color:var(--red);opacity:.85}
@@ -4688,8 +4689,11 @@ function roomLabels(pz,el){
 // стены комнат: один жирный контур поверх клеток и пунктира
 function wallsSVG(pz){const n=pz.n;let d='';for(let c=0;c<n*n;c++){const y=Math.floor(c/n),x=c%n;if(x<n-1&&pz.room[c+1]!==pz.room[c])d+=`M${x+1} ${y}v1`;if(y<n-1&&pz.room[c+n]!==pz.room[c])d+=`M${x} ${y+1}h1`}
  return `<svg class="walls" viewBox="0 0 ${n} ${n}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`}
+// где кто стоял при прошлой отрисовке и когда поставлен: поле рисуется заново на каждое нажатие
+const DROPS=new WeakMap();
 function drawBoard(){
  const pz=G.pz,n=pz.n,el=$('board');if(!el)return;
+ const now=Date.now(),was=DROPS.get(G),dr=G.place.map((c,p)=>!was?{c,t:0}:was[p].c===c?was[p]:{c,t:now});DROPS.set(G,dr);
  const occ={};G.place.forEach((c,p)=>{if(c>=0)occ[c]=p});
  const rowU={},colU={};G.place.forEach(c=>{if(c>=0){rowU[Math.floor(c/n)]=1;colU[c%n]=1}});
  const LB=roomLabels(pz,el),firstOf={};Object.keys(LB).forEach(k=>firstOf[k]=LB[k].c);
@@ -4704,7 +4708,7 @@ function drawBoard(){
   if(firstOf[rm]===c)inner+=`<span class="lbl${LB[rm].v?' vert':''}" style="font-size:${LB[rm].fs}px">${Engine.ROOMS[rt][S.lang]}</span>`;
   const p=occ[c];
   if(f)inner+=`<div class="fu ${f==='rug'?'rug':p!==undefined?'under':''}">${furnSVG(f)}</div>`;
-  if(p!==undefined)inner+=`<div class="pp">${pav(pz,p)}</div>`;
+  if(p!==undefined){const ms=now-dr[p].t;inner+=`<div class="pp${ms<250?' in':''}"${ms<250?` style="animation-delay:-${ms}ms"`:''}>${pav(pz,p)}</div>`}
   else{
    if(G.xs.includes(c))inner+=XSVG('m');
    else if(S.set.autoX&&(rowU[r]||colU[col]))inner+=XSVG('a');
