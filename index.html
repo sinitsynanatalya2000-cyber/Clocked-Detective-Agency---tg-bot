@@ -2199,9 +2199,8 @@ var Engine = (function () {
       case 'edge': return ru ? w + ' у ' + adjF[0] + ' стены' : 'was by the ' + D[1] + ' wall';
       case 'half': return ru ? w + ' в ' + adjF[0] + ' половине дома' : 'was in the ' + adjF[1] + ' half of the house';
       case 'dirobj': { var ln = cl.d === 'w' || cl.d === 'e'; // в одной линии с предметом, расстояние любое
-        // в каком-то ряду (колонке) два одинаковых предмета: считается любой из них
-        var seenL = {}, two = pz.furn.some(function (x, i) { if (x !== cl.f) return false; var k = ln ? Math.floor(i / pz.n) : i % pz.n; if (seenL[k]) return true; seenL[k] = 1; return false; });
-        return ru ? w + ' ' + { n: 'выше', s: 'ниже', w: 'левее', e: 'правее' }[cl.d] + ' ' + fu.gen + (two ? ' (считается любой такой предмет)' : '') + (ln ? ', в том же ряду' : ', в той же колонке') : 'was ' + { n: 'above', s: 'below', w: 'to the left of', e: 'to the right of' }[cl.d] + ' ' + fu.en + (two ? ' (any one counts)' : '') + ', in the same ' + (ln ? 'row' : 'column'); }
+        // если таких предметов несколько, подходит любой; в тексте улики это не пишем (решение Натальи, 28.12)
+        return ru ? w + ' ' + { n: 'выше', s: 'ниже', w: 'левее', e: 'правее' }[cl.d] + ' ' + fu.gen + (ln ? ', в том же ряду' : ', в той же колонке') : 'was ' + { n: 'above', s: 'below', w: 'to the left of', e: 'to the right of' }[cl.d] + ' ' + fu.en + ', in the same ' + (ln ? 'row' : 'column'); }
       case 'alone': return ru ? w + ' в комнате ' + (f ? 'одна' : 'один') : 'was alone in the room';
       case 'same': return ru ? w + ' в той же комнате, что и ' + Q : 'was in the same room as ' + Q;
       case 'diff': return ru ? w + ' не в той комнате, где ' + Q : 'was not in the same room as ' + Q;
