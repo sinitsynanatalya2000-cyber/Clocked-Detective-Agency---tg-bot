@@ -28,6 +28,7 @@ b{font-weight:700}
 .pill{display:flex;align-items:center;gap:5px;background:var(--ink);border-radius:99px;padding:4px 10px 4px 5px;font-weight:700;font-size:14px;white-space:nowrap}
 .pill svg{width:22px;height:22px;flex:none}
 .pill small{font-weight:500;opacity:.75;font-size:11px}
+.pill.hpl svg{color:#F2C14E}
 .hud .sp{flex:1}
 .ib{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(0,0,0,.18)}
 .ib svg{width:24px;height:24px}
@@ -639,7 +640,8 @@ body.dark .like{background:#3a332b;color:#F5ECD7}
 .hop{font-style:normal;font-weight:800;color:var(--red)}
 .hintc span{line-height:1.35}
 .pfil{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
-@media (max-width:360px){#hud .pill{padding:0 8px;font-size:15px;gap:4px}#hud .pill small{font-size:10px}.tools button{font-size:12px;gap:4px}.tools .tico.pp,.tools .tico.pn{width:20px;height:20px}.gsel button{font-size:13px;padding:0 6px}.gb{font-size:13px}}
+@media (max-width:340px){.hud#hud{gap:4px;padding-left:6px;padding-right:6px}.hud#hud .pill{padding:0 5px;font-size:13px;gap:2px;flex:none}.hud#hud .pill svg{width:17px;height:17px}.hud#hud .pill small{font-size:9px}.hud#hud .ib{width:36px}}
+@media (max-width:360px){#hud:has(.hpl){gap:5px;padding-left:8px;padding-right:8px}#hud:has(.hpl) .pill{padding:0 6px;font-size:14px;gap:3px}#hud:has(.hpl) .pill svg{width:18px;height:18px}#hud .pill{padding:0 8px;font-size:15px;gap:4px}#hud .pill small{font-size:10px}.tools button{font-size:12px;gap:4px}.tools .tico.pp,.tools .tico.pn{width:20px;height:20px}.gsel button{font-size:13px;padding:0 6px}.gb{font-size:13px}}
 .gtop{display:flex;align-items:center;gap:8px}.gtop h2{flex:1}
 .gtime{font-variant-numeric:tabular-nums;background:var(--ink);color:#F5ECD7;border-radius:999px;padding:4px 10px;font-size:14px;white-space:nowrap}
 .wtime{margin:6px 0 2px;font-size:17px}.wtime small{opacity:.7}.wtime .rec{background:var(--mus);border:2px solid var(--ink);border-radius:999px;padding:1px 8px;font-size:13px;font-weight:800}
@@ -3608,12 +3610,12 @@ if(!S.looks)S.looks=[];
 }
 function save(){S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(window.tgCloudSave)tgCloudSave()}
 Object.assign(TX.ru,{statsT:'Статистика',packsLeg:'Наборы покупаются за Telegram Stars (⭐). Отдельные вещи ниже — за монеты',hintLeft:'сегодня',hintPaid:'Бесплатные подсказки на сегодня закончились — дальше по 150 монет',newRoom:'Открыть новую комнату',roomsT:'История агентства',roomsD:'Все обставленные комнаты сохраняются здесь — нажми, чтобы посмотреть.',roomN:'Комната',chDone2:'Все 12 вещей на месте! Открой следующую комнату — эта останется в истории агентства.',luxSeeAll:'Посмотреть',cfT:'Подтверди покупку',contCase:'Продолжить',newCase:'Начать заново',unfin:'Незаконченное дело',placed:'на месте',decWhere:'Где видно оформление',decW1:'Гирлянда над верхней панелью',decW2:'Снег, листья, сердечки и другие частицы на всех экранах',decW3:'Люкс: украшенная карточка дела на главной и в два раза больше частиц',decW4:'Во время расследования эффекты прячутся, чтобы не мешать',decOnT:'Оформление включено — посмотри на гирлянду сверху',livesD:'Жизнь сгорает, только если раскрыть дело с ошибкой.<br>Начать заново — бесплатно.<br>В уровне сложности «Смертельно ☠️» ошибка сжигает все жизни.<br>Жизни восстанавливаются сами: одна каждые 30 минут, максимум жизней: 5.',fair:'Начатое дело никогда не сбрасывается: ни рекламой, ни кончившимися жизнями. Прогресс сохраняется после каждого хода.',
- dcase:'Дело дня',dcaseD:'Одно новое дело каждый день — одинаковое у всех игроков',streak:'Серия',best:'Рекорд',days:'дн.',dPlay:'Играть дело дня',dDone:'Раскрыто! Новое дело — завтра',dCont:'Продолжить дело дня',freeze:'Заморозка серии',freezeD:'Спасает серию, если пропустишь день. Срабатывает сама. Можно хранить до 3.',freezeBuy:'Купить · 150',dWeek:'Сложность по дням',dBonus:'Каждые 7 дней серии — бонус +25 монет',dLost:'Серия прервалась — начни новую сегодня',dSaved:'Пропуск закрыт заморозкой',dWin:'Серия',wd:['Вс','Пн','Вт','Ср','Чт','Пт','Сб'],months:['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],
+ dcase:'Дело дня',dcaseD:'Одно новое дело каждый день — одинаковое у всех игроков',streak:'Серия',best:'Рекорд',days:'дн.',dPlay:'Играть дело дня',dDone:'Раскрыто! Новое дело — завтра',dCont:'Продолжить дело дня',freeze:'Заморозка серии',freezeD:'Спасает серию, если пропустишь день. Срабатывает сама. Можно хранить до 3.',freezeBuy:'Купить · 200',dWeek:'Сложность по дням',dBonus:'Каждые 7 дней серии — бонус +25 монет',dLost:'Серия прервалась — начни новую сегодня',dSaved:'Пропуск закрыт заморозкой',dWin:'Серия',wd:['Вс','Пн','Вт','Ср','Чт','Пт','Сб'],months:['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],
  expl:'Разбор решения',explD:'Как дело раскрывается чистой логикой, шаг за шагом',back2:'Назад',
  liarT:'Лжец',liarRule:'Один подозреваемый лжёт в своих показаниях 💬 — и это преступник. Все остальные улики правдивы.',liarQ:'С лжецом',lieWas:'Ложные показания',tsL:'показания',
  a11y:'Доступность',big:'Крупный текст',cb:'Без опоры на цвет',calm:'Меньше анимации',saveT:'Сохранение',saveD:'Игра работает без интернета, прогресс хранится на устройстве. В версии для App Store и Google Play — синхронизация через iCloud и Google Play Games. Пока можно перенести прогресс кодом.',saveCopy:'Скопировать код',saveLoad:'Загрузить из кода',saveBad:'Код не подошёл',saveOk:'Прогресс загружен',copied2:'Код скопирован'});
 Object.assign(TX.en,{statsT:'Statistics',packsLeg:'Packs are bought with Telegram Stars (⭐). Single items below cost coins',hintLeft:'today',hintPaid:'No free hints left today — now 150 coins each',newRoom:'Open a new room',roomsT:'Agency history',roomsD:'Every furnished room is kept here — tap to look.',roomN:'Room',chDone2:'All 12 items are in place! Open the next room — this one stays in the agency history.',luxSeeAll:'Preview',cfT:'Confirm purchase',contCase:'Continue',newCase:'Start over',unfin:'Unfinished case',placed:'placed',decWhere:'Where the decor shows',decW1:'A garland above the top bar',decW2:'Snow, leaves, hearts and other particles on every screen',decW3:'Luxe: a decorated case card on the home screen and twice the particles',decW4:'During an investigation the effects hide so they don\'t get in the way',decOnT:'Decor is on — look at the garland at the top',livesD:'You only lose a life when you solve a case with a mistake.<br>Starting over is free.<br>On the Deadly ☠️ difficulty a mistake burns all your lives.<br>Lives come back on their own: one every 30 minutes, up to 5 lives.',fair:'A started case is never reset — not by ads, not by running out of lives. Progress is saved after every move.',
- dcase:'Case of the day',dcaseD:'One new case every day — the same for every player',streak:'Streak',best:'Best',days:'d',dPlay:'Play today\'s case',dDone:'Solved! A new case tomorrow',dCont:'Continue today\'s case',freeze:'Streak freeze',freezeD:'Saves your streak if you miss a day. Works automatically. Hold up to 3.',freezeBuy:'Buy · 150',dWeek:'Difficulty by day',dBonus:'Every 7 days of streak — +25 coins bonus',dLost:'Streak broken — start a new one today',dSaved:'Missed day covered by a freeze',dWin:'Streak',wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],months:['January','February','March','April','May','June','July','August','September','October','November','December'],
+ dcase:'Case of the day',dcaseD:'One new case every day — the same for every player',streak:'Streak',best:'Best',days:'d',dPlay:'Play today\'s case',dDone:'Solved! A new case tomorrow',dCont:'Continue today\'s case',freeze:'Streak freeze',freezeD:'Saves your streak if you miss a day. Works automatically. Hold up to 3.',freezeBuy:'Buy · 200',dWeek:'Difficulty by day',dBonus:'Every 7 days of streak — +25 coins bonus',dLost:'Streak broken — start a new one today',dSaved:'Missed day covered by a freeze',dWin:'Streak',wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],months:['January','February','March','April','May','June','July','August','September','October','November','December'],
  expl:'Solution walkthrough',explD:'How the case is cracked with pure logic, step by step',back2:'Back',
  liarT:'Liar',liarRule:'One suspect lies in their statement 💬 — and the liar is the culprit. Every other clue is true.',liarQ:'With a liar',lieWas:'False statement',tsL:'statement',
  a11y:'Accessibility',big:'Larger text',cb:'Don\'t rely on colour',calm:'Reduce motion',saveT:'Saving',saveD:'The game works offline and keeps progress on this device. The App Store and Google Play versions sync via iCloud and Google Play Games. For now you can move progress with a code.',saveCopy:'Copy save code',saveLoad:'Load from code',saveBad:'That code didn\'t work',saveOk:'Progress loaded',copied2:'Code copied'});
@@ -3886,8 +3888,8 @@ const ACH=[
  {id:'quick',ru:'Быстрый ум',en:'Quick mind',dr:'5 быстрых дел',de:'5 quick cases',g:5,v:()=>S.stats.quick,r:10},
  {id:'reno',ru:'Новосёл',en:'Moving in',dr:'3 вещи в агентстве',de:'3 agency items',g:3,v:()=>(S.rooms||[]).length?3:tasksDone(),r:10},
  {id:'agency',ru:'Своё агентство',en:'My own agency',dr:'Обставь комнату целиком',de:'Fit out a whole room',g:12,v:()=>(S.rooms||[]).length?12:tasksDone(),r:50},
- {id:'daily',ru:'Постоянство',en:'Regular',dr:'Заходи 3 дня подряд',de:'Visit 3 days in a row',g:3,v:()=>S.streak,r:15},
- {id:'winter3',ru:'Снежинка сыщика',en:'Sleuth\'s Snowflake',dr:'Раскрой 3 бесплатные зимние папки',de:'Solve the 3 free winter files',g:3,v:()=>S.ev?[0,1,2].filter(i=>S.ev.done&&S.ev.done[i]).length:0,r:20},
+ {id:'daily',ru:'Постоянство',en:'Regular',dr:'Заходи 3 дня подряд',de:'Visit 3 days in a row',g:3,v:()=>Math.max(S.streak|0,S.stMax|0),r:15},
+ {id:'winter3',ru:'Снежинка сыщика',en:'Sleuth\'s Snowflake',dr:'Раскрой 3 бесплатные зимние папки',de:'Solve the 3 free winter files',g:3,v:()=>S.evTro?3:S.ev?[0,1,2].filter(i=>S.ev.done&&S.ev.done[i]).length:0,r:20},
  ...[0,1,2].map(s=>({id:'sea'+(s+1),ru:'Сезон '+(s+1)+' раскрыт',en:'Season '+(s+1)+' solved',dr:'Раскрой все дела: '+SEASONS[s].ru,de:'Solve every case: '+SEASONS[s].en,g:PER,v:()=>seaDone(s),r:40})),
  {id:'stylish',ru:'Модник',en:'Stylish',dr:'Купи вещь для персонажа',de:'Buy a character item',g:1,v:()=>Object.keys(S.owned).filter(k=>k!=='i_fedorahat').length?1:0,r:10}
 ];
@@ -4514,7 +4516,7 @@ function hud(){if(window.tgSync)setTimeout(tgSync,0);
  const inf=unlimited();
  const lives=inf?`${IC.heartInf}<span>∞</span>${S.infL?'':`<small>${mmss(S.passUntil-Date.now())}</small>`}`:`${IC.heart}<span>${S.lives}</span>${S.lives<MAXL?`<small>${mmss(nextLifeIn())}</small>`:''}`;
  $('hud').innerHTML=(['game','map','intro','settings','ach','quick','season','dcase','legal','stats','event','quests'].includes(screen)?`<button class="ib" data-a="back" aria-label="back">${IC.back}</button>`:'')+
- `<button class="pill" data-a="info" data-k="lives">${lives}</button><button class="pill" data-a="info" data-k="coins">${IC.coin}<span>${S.coins}</span></button><button class="pill" data-a="info" data-k="stars">${IC.coup}<span>${S.stars}</span></button><span class="sp"></span><button class="ib" data-a="go" data-s="settings" aria-label="${t('settings')}">${IC.gear}</button>`+garland();
+ `<button class="pill" data-a="info" data-k="lives">${lives}</button><button class="pill" data-a="info" data-k="coins">${IC.coin}<span>${S.coins}</span></button><button class="pill" data-a="info" data-k="stars">${IC.coup}<span>${S.stars}</span></button>${['home','agency','friends','shop','profile'].includes(screen)?`<button class="pill hpl" data-a="info" data-k="hints" aria-label="${t('hintsT')}">${IC.bulb}<span>${freeLeft()+(S.hintInv|0)}</span></button>`:''}<span class="sp"></span><button class="ib" data-a="go" data-s="settings" aria-label="${t('settings')}">${IC.gear}</button>`+garland();
 }
 function nav(){
  const tabs=[['home','home'],['agency','agency'],['friends','friends'],['shop','shop'],['profile','user']];
@@ -4523,7 +4525,7 @@ function nav(){
  $('nav').innerHTML=tabs.map(([k,i])=>`<button class="${screen===k?'on':''}" data-a="go" data-tab="1" data-s="${k}">${dots[k]?'<span class="dot"></span>':''}${IC[i]}${t(k)}</button>`).join('');
 }
 function render(){
- staffDaily();applyTheme();themeFx();document.body.classList.toggle('ev-winter',screen==='event'||(screen==='game'&&!!G&&!!G.cfg&&G.cfg.event!==undefined));if(MUS&&MUS.mood!==musicMood())setTimeout(musicOn,50);hud();nav();pbar();renderDecor();document.body.classList.toggle('ingame',screen==='game');document.body.classList.toggle('adsoff',adsOff());document.body.classList.toggle('nosnow',['intro','legal'].includes(screen));['big','cb','calm'].forEach(k=>document.body.classList.toggle(k,!!S.set[k]));
+ evEnd();if(S.due)dueShow();staffDaily();applyTheme();themeFx();document.body.classList.toggle('ev-winter',screen==='event'||(screen==='game'&&!!G&&!!G.cfg&&G.cfg.event!==undefined));if(MUS&&MUS.mood!==musicMood())setTimeout(musicOn,50);hud();nav();pbar();renderDecor();document.body.classList.toggle('ingame',screen==='game');document.body.classList.toggle('adsoff',adsOff());document.body.classList.toggle('nosnow',['intro','legal'].includes(screen));['big','cb','calm'].forEach(k=>document.body.classList.toggle(k,!!S.set[k]));
  const m=$('main');m.className=screen==='game'?'game':'';
  m.innerHTML=(SCR[screen]||SCR.home)();
  if(screen==='game'){drawBoard();requestAnimationFrame(drawStrings)}
@@ -4771,7 +4773,7 @@ SCR.agency=()=>{
  ${itemsOf(curRoom()).map(x=>{const dn=S.tasks[x.id]!==undefined;return `<div class="task ${dn?'dn':''}"><span class="tx">${dn?'✓ ':''}${L(x)}</span>${dn?`<button class="btn sm w" data-a="stylepick" data-id="${x.id}">${swatch(STYLES[S.tasks[x.id]|0])} ${modelName(curRoom(),x.id,S.tvar[x.id])}</button>`:`<button class="btn sm ${S.stars>=x.c&&nt&&x.id===nt.id?'y':'w'}" data-a="task" data-id="${x.id}" ${nt&&x.id===nt.id?'':'disabled'}>${coupTxt(x.c)}</button>`}</div>`}).join('')}
  <div class="card progc"><div class="row"><b>${t('agencyProgT')}</b><b class="nf">${tasksDone()} / ${TASKS.length}</b></div><div class="bar" style="margin:8px 0"><i style="width:${tasksDone()/TASKS.length*100}%"></i></div><span class="mut">${tasksDone()<TASKS.length?t('agencyProgD'):(S.lang==='ru'?'Все комнаты агентства обставлены. Отличная работа!':'Every room of the agency is furnished. Great work!')}</span></div>
 
- <div class="sec">${t('trophies')} <small class="mut">${Object.keys(S.best).length}/${(1+[1,2].filter(seaOpen).length)*PER}</small></div><p class="mut" style="margin:-4px 0 8px">${t('trophiesD')}</p><div class="twall">${S.ev&&[0,1,2].every(i=>S.ev.done&&S.ev.done[i])?`<span class="tro evtrow" title="${S.lang==='ru'?'Снежинка сыщика':'Sleuth’s Snowflake'}">${SNOWTRO}</span>`:''}${[...Array(PER)].map((_,i)=>S.best[i+1]?`<button class="tro" data-a="tro" data-i="${i}">${troSVG(i)}</button>`:`<span class="tro lock">${i+1}</span>`).join('')}</div>${[1,2].filter(seaOpen).map(s=>`<p class="seat" style="margin-top:12px"><b>${L(SEASONS[s])}</b> · ${seaDone(s)}/${PER}</p><div class="twall">${[...Array(PER)].map((_,q)=>s*PER+q).map(i=>S.best[i+1]?`<button class="tro" data-a="tro" data-i="${i}">${troSVG(i)}</button>`:`<span class="tro lock">${i+1}</span>`).join('')}</div>`).join('')}`;
+ <div class="sec">${t('trophies')} <small class="mut">${Object.keys(S.best).length}/${(1+[1,2].filter(seaOpen).length)*PER}</small></div><p class="mut" style="margin:-4px 0 8px">${t('trophiesD')}</p><div class="twall">${S.evTro||S.ev&&[0,1,2].every(i=>S.ev.done&&S.ev.done[i])?`<span class="tro evtrow" title="${S.lang==='ru'?'Снежинка сыщика':'Sleuth’s Snowflake'}">${SNOWTRO}</span>`:''}${[...Array(PER)].map((_,i)=>S.best[i+1]?`<button class="tro" data-a="tro" data-i="${i}">${troSVG(i)}</button>`:`<span class="tro lock">${i+1}</span>`).join('')}</div>${[1,2].filter(seaOpen).map(s=>`<p class="seat" style="margin-top:12px"><b>${L(SEASONS[s])}</b> · ${seaDone(s)}/${PER}</p><div class="twall">${[...Array(PER)].map((_,q)=>s*PER+q).map(i=>S.best[i+1]?`<button class="tro" data-a="tro" data-i="${i}">${troSVG(i)}</button>`:`<span class="tro lock">${i+1}</span>`).join('')}</div>`).join('')}`;
 };
 const swatch=s=>`<span class="swt"><i style="background:${s.m}"></i><i style="background:${s.a}"></i><i style="background:${s.t}"></i></span>`;
 function stylePicker(id,ri){
@@ -5053,7 +5055,9 @@ function evDates(){const now=new Date(),y=now.getMonth()===0?now.getFullYear()-1
 function evActive(){const d=evDates(),n=new Date();return n>=d.s&&n<=d.e?d:null}
 function evDay(){const d=evDates();return Math.floor((new Date().setHours(12)-d.s.setHours(12))/864e5)}
 function evLeftTxt(full){const d=evActive();if(!d)return '';const n=Math.ceil((d.e-Date.now())/864e5),M=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],ME=['January','February','March','April','May','June','July','August','September','October','November','December'];const end=S.lang==='ru'?`до ${d.e.getDate()} ${M[d.e.getMonth()]}`:`until ${ME[d.e.getMonth()]} ${d.e.getDate()}`;const left=S.lang==='ru'?`ещё ${n} ${n%10===1&&n%100!==11?'день':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'дня':'дней'}`:`${n} day${n>1?'s':''} left`;return full?left+' · '+end:left}
-function evSt(){const y=evDates().s.getFullYear(),k=EV.id+y;if(!S.ev||S.ev.k!==k)S.ev={k,done:{},seals:0,spent:0,ms:{},paid:{},pass:0};if(!S.ev.paid)S.ev.paid={};return S.ev}
+function evEnd(){const e=S.ev;if(!e||!e.done)return;if([0,1,2].every(i=>e.done[i]))S.evTro=1;
+ const y=+String(e.k).slice(EV.id.length),n=Math.floor(((e.seals|0)-(e.spent|0))/3);if(y&&n>0&&Date.now()>+new Date(y+1,EV.end[0]-1,EV.end[1]+1)){e.spent+=n*3;dueAdd(0,n)}}
+function evSt(){evEnd();const y=evDates().s.getFullYear(),k=EV.id+y;if(!S.ev||S.ev.k!==k)S.ev={k,done:{},seals:0,spent:0,ms:{},paid:{},pass:0};if(!S.ev.paid)S.ev.paid={};return S.ev}
 const EVFREE=3;function evUnl(i){const e=evSt();return i<EVFREE||e.pass||e.paid[i]}
 const evFree3=()=>{const e=evSt();return [0,1,2].filter(i=>e.done[i]).length}
 function evCfg(i){const diff=[0,0,1,1,1,2,2,2,3,3,3,4,4,4,5][i],n=[5,5,5,6,6,6,6,7,7,7,7,7,8,8,8][i],y=evDates().s.getFullYear();return {seed:(y*977+i*7919+31)%2147483647,n,k:Engine.roomsFor(n),diff,crime:Engine.CRIMES[i%4],liar:diff>=3&&i%3===0,set:'winterset',event:i,rep:1,b:'W'+(y===2026?i:'')}}
@@ -5134,7 +5138,16 @@ const QW=[
  {id:'fast3',g:3,ru:'3 дела быстрее, чем за 3 минуты',en:'3 cases in under 3 minutes',r:35},
  {id:'hard3',g:3,ru:'3 дела «Тяжело» или выше',en:'3 cases on Hard or above',r:40}];
 function qPick(pool,n,seed){const R=Engine.rng(seed),a=pool.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n).map(x=>x.id)}
+// выполнено, но не забрано: награда приходит сама, когда список заданий сменился
+function dueAdd(c,h){if(!c&&!h)return;S.coins+=c;S.hintInv=(S.hintInv|0)+h;const d=S.due||{c:0,h:0};S.due={c:d.c+c,h:d.h+h};dueShow()}
+function qDue(b,P,w){if(!b||!b.ids)return;let c=0,h=0;const ok=id=>{const o=P.find(z=>z.id===id);return b.got[id]||(o&&(b.p[id]|0)>=o.g)};
+ b.ids.forEach(id=>{if(!b.got[id]&&ok(id))c+=P.find(z=>z.id===id).r});if(!b.all&&b.ids.every(ok)){c+=w?40:10;h+=w?5:1}dueAdd(c,h)}
+let dueT=0;
+function dueShow(){clearTimeout(dueT);dueT=setTimeout(()=>{if(!S.due)return;if($('ov')||screen==='game'||TOUR||document.hidden)return dueShow();
+ const d=S.due,ru=S.lang==='ru';S.due=null;save();hud();sfx('coin');
+ modal(`<div class="bigic">${SI.h3}</div><h2>${ru?'Награды на месте!':'Your rewards are safe!'}</h2><p>${ru?'Не все награды были забраны вовремя. Они уже на счету:':'Some rewards were left unclaimed. They are already in your account:'}</p><div class="rew">${d.c?`<span class="pill">${IC.coin}+${d.c}</span>`:''}${d.h?`<span class="pill hpl">${IC.bulb}+${d.h}</span>`:''}</div><button class="btn y" data-a="mclose">${t('ok')}</button>`)},2000)}
 function qSt(){const dk=today(),wk=weekKey();S.qs=S.qs||{};
+ {const od=S.qs.d,ow=S.qs.w;if(od&&od.k!==dk){S.qs.d=null;qDue(od,QD,0)}if(ow&&ow.k!==wk){S.qs.w=null;qDue(ow,QW,1)}}
  if(!S.qs.d||S.qs.d.k!==dk)S.qs.d={k:dk,ids:qDaily(dk),p:{},got:{},all:0};
  if(!S.qs.w||S.qs.w.k!==wk)S.qs.w={k:wk,ids:qPick(QW,3,hashS(wk)),p:{},got:{},all:0};return S.qs}
 function qEvent(x){const q=qSt();const inc=(blk,id,v)=>{if(blk.ids.includes(id))blk.p[id]=(blk.p[id]|0)+(v||1)};
@@ -5537,7 +5550,7 @@ function ctlHTML(){const dl=detMax()-(G.det||0);
  <button class="cb" data-a="det" aria-label="${t('detT')}">${IC.magn}<small>${t('det')}</small><i class="cbn ${dl?'':'z'}">${dl}</i></button>
  <button class="cb" data-a="restartq" aria-label="${t('restart')}">${IC.redo}<small>${t('restart')}</small></button>
  <button class="cb" data-a="howto" aria-label="${t('helpS')}">${IC.qmark}<small>${t('helpS')}</small></button>`}
-function hintBtn(){const left=freeLeft(),inv=S.hintInv|0;const who=G&&G.sel>=0&&G.place[G.sel]<0?' '+Math.min(3,(((G.hs||{})[G.sel]||{}).lv||0)+1)+(S.lang==='ru'?' из 3 · ':' of 3 · ')+pname(G.pz,G.sel):'';return `${IC.bulb}<span>${t('hint')}${who}</span><small>${left?t('hintLeft')+' · '+left:inv?t('hintInv')+' · '+inv:'150 '+CO}</small>`}
+function hintBtn(){const left=freeLeft(),inv=S.hintInv|0,ruH=S.lang==='ru';const who=G&&G.sel>=0&&G.place[G.sel]<0?' '+Math.min(3,(((G.hs||{})[G.sel]||{}).lv||0)+1)+(S.lang==='ru'?' из 3 · ':' of 3 · ')+pname(G.pz,G.sel):'';return `${IC.bulb}<span>${t('hint')}${who}</span><small>${left&&inv?`${t('hintLeft')} ${left} + ${ruH?'запас':'stock'} ${inv}`:left?t('hintLeft')+' · '+left:inv?t('hintInv')+' · '+inv:'150 '+CO}</small>`}
 function noHints(){const al=adHintsLeft();modal(`<div class="bigic">${IC.bulb.replace('width=\"18\" height=\"18\"','width=\"44\" height=\"44\"')}</div><h2>${t('noHintsT')}</h2><p>${t('noHintsD')}</p>
  ${al?`<button class="btn t" data-a="adhint"><span>▶ ${S.lang==='ru'?'+2 подсказки за рекламу':'+2 hints for an ad'}</span><small class="bsub">${t('adHintLeft')}: ${al} ${S.lang==='ru'?'из':'of'} 3</small></button>`:`<button class="btn t" disabled><span>▶ ${S.lang==='ru'?'+2 подсказки за рекламу':'+2 hints for an ad'}</span><small class="bsub">${S.lang==='ru'?'сегодня уже 3 из 3, завтра будет снова':'3 of 3 used today, back tomorrow'}</small></button>`}<button class="btn y" data-a="mgo" data-s="shop" data-anchor="sh-hints">${t('toShopH')}</button><button class="btn w" data-a="hintcoin" ${S.coins<150?'disabled':''}>${t('hintCoin')}</button><button class="btn w" data-a="mclose">${t('cancel')}</button>`)}
 const freeLeft=()=>{const k=today();if(!S.frH||S.frH.k!==k)S.frH={k,n:0};return Math.max(0,3+(hired('mary')?1:0)-S.frH.n)};
@@ -5800,6 +5813,7 @@ SCR.dcase=()=>{
  <div class="card"><b>${t('dWeek')}</b><div class="dweek">${[1,2,3,4,5,6,0].map(i=>`<span><i>${wd[i]}</i>${dbadge(DDIFF[i])}${i===0||i===6?'<small>💬 '+t('liarT')+'</small>':''}</span>`).join('')}</div><p class="mut" style="margin:8px 0 0;font-size:13px">${t('dBonus')}</p></div>`;
 };
 function info(k){
+ if(k==='hints'){const ru=S.lang==='ru',f=freeLeft(),n=S.hintInv|0;return modal(`<div class="bigic">${SI.h3}</div><h2>${t('hintsT')}: ${f+n}</h2><div class="stat" style="grid-template-columns:1fr 1fr"><div><b>${f}</b><span>${ru?'бесплатно сегодня':'free today'}</span></div><div><b>${n}</b><span>${t('hintInv')}</span></div></div><p>${ru?'Сначала тратятся бесплатные, они обновляются каждый день. Запас не сгорает: в нём подсказки за друзей, задания, рекламу и покупки.':'Free hints are used first and refresh every day. Your stock never expires: it holds hints from friends, tasks, ads and purchases.'}</p><button class="btn y" data-a="mgo" data-s="shop" data-anchor="sh-hints">${t('toShop')}</button><button class="btn w" data-a="mclose">${t('ok')}</button>`)}
  if(k==='lives'){
   const st=unlimited()?(S.infL?t('infF'):`∞ · ${mmss(S.passUntil-Date.now())}`):S.lives>=MAXL?t('livesFull'):`${t('nextLife')} <b id="nlt">${mmss(nextLifeIn())}</b>`;
   modal(`<div class="bigic">${IC.heart}</div><h2>${t('livesT')}: ${unlimited()?'∞':S.lives>MAXL?MAXL+' + '+(S.lives-MAXL):S.lives+'/'+MAXL}</h2>${!unlimited()&&S.lives>MAXL?`<p class="mut" style="margin:-6px 0 6px">${S.lang==='ru'?'бонусные жизни сверх запаса':'bonus lives on top'}</p>`:''}<p>${t('livesD')}</p><p><b>${st}</b></p>${S.lives<MAXL&&!unlimited()?`<button class="btn t" data-a="ad">${t('watchAd')} · ${t('lifeAd')}</button>`:''}<button class="btn y" data-a="mgo" data-s="shop" data-anchor="passes">${t('buyPass')}</button><button class="btn w" data-a="mclose">${t('ok')}</button>`);
@@ -6035,7 +6049,9 @@ function paySync(){
   for(const p of d.back||[])if((await shopApi('/revoke',{id:p.id})).ok){p.items.forEach(revokeItem);gone.push(...p.items)}
   if(gone.length)setTimeout(()=>toast((S.lang==='ru'?'Звёзды возвращены, покупка убрана: ':'Stars refunded, purchase removed: ')+gone.map(id=>prodInfo(id).n).join(', '),5000),900);
   for(const p of d.list){p.items.forEach(restoreOwn);
-   if(!p.claimed&&(await shopApi('/claim',{id:p.id})).ok){p.items.forEach(id=>BUY[id]&&BUY[id]());save();n++}}
+   const w=(S.clP||{})[p.id];if(p.claimed&&!w)continue;
+   if(!p.claimed){(S.clP=S.clP||{})[p.id]=1;save();const c=await shopApi('/claim',{id:p.id});if(!c.ok){if(S.clP)delete S.clP[p.id];save();continue}}
+   if(S.clP)delete S.clP[p.id];p.items.forEach(id=>BUY[id]&&BUY[id]());save();n++}
   save();if(screen!=='game')render();else hud();return n})().finally(()=>{paySyncing=null}))}
 // нажатия и время на экранах для /clicks: на сервер уходят только суммы
 let TK={},tkTouch=Date.now();
@@ -6066,9 +6082,9 @@ function ping(){if(!payLive())return;clearTimeout(pingT);pingT=setTimeout(async(
  pingN=0;
  const fr0=JSON.stringify(S.fr),rem0=S.rem;S.fr={n:d.invited,d:d.done};S.rem=d.rem;
  // S.frGot — за скольких друзей награда уже получена
- if(S.frGot===undefined)S.frGot=Math.max(0,d.done-(d.gift|0));
- const gift=d.done-S.frGot;S.frGot=d.done;
- if(gift>0){S.hintInv=(S.hintInv|0)+gift*10;giftWait+=gift;showGift()}
+ const gift=d.done-(S.frGot|0);S.frGot=Math.max(S.frGot|0,d.done);
+ if(gift>0){S.hintInv=(S.hintInv|0)+gift*10;S.giftW=(S.giftW|0)+gift}
+ if(S.giftW)showGift();
  save();if((screen==='friends'&&JSON.stringify(S.fr)!==fr0)||(screen==='dcase'&&S.rem!==rem0))render()},1500)}
 // счётчик друзей обновляется, когда игрок открывает страницу «Друзья» или возвращается на неё из чата
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a="go"][data-s="friends"]');if(b)ping()});
@@ -6076,10 +6092,10 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&screen===
 // пока открыта страница «Друзья», число обновляется само
 setInterval(()=>{if(screen==='friends'&&!document.hidden&&!$('ov'))ping()},8000);
 try{TG.onEvent('activated',()=>ping())}catch(e){}
-let giftWait=0;
-function showGift(){if(!giftWait)return;if($('ov')||screen==='game'||TOUR){setTimeout(showGift,2500);return}
- const n=giftWait*10,ru=S.lang==='ru';giftWait=0;sfx('win');
- modal(`<div class="bigic">${SI.h3}</div><h2>${ru?'Твой друг — настоящий детектив!':'Your friend is a real detective!'}</h2><p>${ru?`Друг раскрыл 10 дел. Тебе +${n} подсказок!`:`Your friend solved 10 cases. You get +${n} hints!`}</p><button class="btn y" data-a="mclose">${t('ok')}</button>`)}
+let giftT=0;
+function showGift(){clearTimeout(giftT);if(!S.giftW)return;if($('ov')||screen==='game'||TOUR){giftT=setTimeout(showGift,2500);return}
+ const n=S.giftW*10,ru=S.lang==='ru';S.giftW=0;save();hud();sfx('win');
+ modal(`<div class="bigic">${SI.h3}</div><h2>${ru?'Твой друг — настоящий детектив!':'Your friend is a real detective!'}</h2><p>${ru?`Друг раскрыл 10 дел. Тебе +${n} подсказок!`:`Your friend solved 10 cases. You get +${n} hints!`}</p><p class="okbox">${ru?'Подсказок в запасе':'Hints in stock'}: <b>${S.hintInv|0}</b></p><button class="btn y" data-a="mclose">${t('ok')}</button>`)}
 // напоминания о деле дня: только по желанию игрока
 const remCard=()=>payLive()?`<div class="card"><div class="set col2" style="border:0;padding:0"><span class="sl"><b>🔔 ${S.lang==='ru'?'Напоминать о деле дня':'Remind me about the daily case'}</b><small>${S.lang==='ru'?'Бот напишет вечером, если дело ещё не раскрыто. Не чаще раза в день.':'The bot writes in the evening if the case is still open. Once a day at most.'}</small></span><button class="tg ${S.rem?'on':''}" data-a="remind" role="switch" aria-checked="${!!S.rem}" aria-label="${S.lang==='ru'?'Напоминать о деле дня':'Remind me about the daily case'}"></button></div></div>`:'';
 function remSet(on){const ru=S.lang==='ru';shopApi('/remind',{on,daily:!!S.dc.done[today()]}).then(d=>{if(!d.ok)throw 0;S.rem=on?1:0;save();if(screen==='dcase')render();toast(on?(ru?'Напоминания включены':'Reminders are on'):(ru?'Напоминания выключены':'Reminders are off'))}).catch(()=>toast(ru?'Не получилось. Попробуй позже':'That did not work. Try again later',3000))}
@@ -6177,8 +6193,8 @@ const A={
  erall:d=>{const c=+d.c;push();delete G.pen[c];G.xs=G.xs.filter(x=>x!==c);closeModal();sfx('erase');refreshGame()},
  stalk:d=>{staffNext(d.id);sfx('tick');const y=window.scrollY,sx=(document.querySelector('.rstrip')||{}).scrollLeft;render();window.scrollTo(0,y);const r=document.querySelector('.rstrip');if(r&&sx)r.scrollLeft=sx},
  shire:d=>{const x=STAFF.find(z=>z.id===d.id);if(S.stars<x.c){toast(t('needStars'));return}if(!d.ok)return confirmBuy({k:'staff',id:x.id},`<div class="cfprev">${avatar(Object.assign({g:x.p.g},genAv(x.p)),{bg:1})}</div>`,(S.lang==='ru'?'Нанять: ':'Hire: ')+L(x.p)+'<br><small class="mut">'+L(x.b)+'</small>',x.c+' '+IC.coup.replace('<svg','<svg width="18" height="18" style="vertical-align:-3px"'))},
- qclaim:d=>{const q=qSt(),b=+d.w?q.w:q.d,P=+d.w?QW:QD,o=P.find(z=>z.id===d.id);if(b.got[o.id]||(b.p[o.id]|0)<o.g)return;b.got[o.id]=1;S.coins+=o.r;sfx('coin');render()},
- qall:d=>{const q=qSt(),b=+d.w?q.w:q.d;if(b.all||!b.ids.every(id=>b.got[id]))return;b.all=1;if(+d.w){S.hintInv=(S.hintInv|0)+5;S.coins+=40}else{S.hintInv=(S.hintInv|0)+1;S.coins+=10}sfx('win');toast(S.lang==='ru'?'Награда получена!':'Reward claimed!');render()},
+ qclaim:d=>{const q=qSt(),b=+d.w?q.w:q.d,P=+d.w?QW:QD,o=P.find(z=>z.id===d.id);if(b.got[o.id]||(b.p[o.id]|0)<o.g)return;b.got[o.id]=1;S.coins+=o.r;sfx('coin');toast(`+${o.r} ${t('coinsW')}`);render()},
+ qall:d=>{const q=qSt(),b=+d.w?q.w:q.d;if(b.all||!b.ids.every(id=>b.got[id]))return;b.all=1;if(+d.w){S.hintInv=(S.hintInv|0)+5;S.coins+=40}else{S.hintInv=(S.hintInv|0)+1;S.coins+=10}sfx('win');toast(+d.w?`+40 ${t('coinsW')} · +${t('hintN')(5)}`:`+10 ${t('coinsW')} · +${t('hintN')(1)}`);render()},
  dcat:d=>{S.dcat=d.v;const y=window.scrollY;render();window.scrollTo(0,y)},
  thcoin:d=>{const i=+d.v,th=THEMES[i];confirmBuy({k:'th',i},`<div class="cfprev wide">${themePreview(i)}</div>`,t('theme')+' «'+L(th)+'»',th.c+' '+CO,th.c)},
  evplay:d=>{const i=+d.i;if(i>evDay())return;if(!evUnl(i))return evLockModal(i);const cfg=evCfg(i);if(S.cur&&S.cur.quick&&S.cur.cfg&&S.cur.cfg.event===i)return startGame({quick:true,cfg},S.cur);startGame({quick:true,cfg})},
@@ -6280,16 +6296,16 @@ const A={
  lsave:()=>{if(prevPack&&!S.owned[prevPack])return;S.looks.unshift(JSON.parse(JSON.stringify(S.av)));S.looks=S.looks.slice(0,8);toast(t('lookSaved'));render()},
  lload:d=>{pushAv();S.av=JSON.parse(JSON.stringify(S.looks[+d.i]));render()},
  ldel:d=>{S.looks.splice(+d.i,1);render()},
- claim:d=>{const a=ACH.find(x=>x.id===d.id);S.claimed[a.id]=1;S.coins+=a.r;tune([700,900]);render()},
+ claim:d=>{const a=ACH.find(x=>x.id===d.id);if(!a||S.claimed[a.id]||a.v()<a.g)return;S.claimed[a.id]=1;S.coins+=a.r;toast(`+${a.r} ${t('coinsW')}`);tune([700,900]);render()},
  lang:d=>{S.lang=d.v;document.documentElement.lang=d.v;render();ping()},
  langpick:d=>{A.lang(d);closeModal();const f=window.afterFirst;window.afterFirst=null;if(f)f()},
  tog:d=>{S.set[d.k]=!S.set[d.k];if(d.k==='music'||d.k==='sound'){S.set.music&&S.set.sound?musicOn():musicOff()}const y=window.scrollY;render();window.scrollTo(0,y)},
  howto:howto,
  liarinfo:()=>liarInfo(),
  daily:daily,
- dclaim:()=>{S.streak=nextStreak();const r=DAILY[S.streak-1];S.coins+=r.c;if(r.l)S.lives+=1;if(r.inf)pass(1);S.lastDaily=today();tune([523,659,784]);closeModal();toast(rewardTxt(r));render()},
+ dclaim:()=>{if(S.lastDaily===today())return;S.stMax=Math.max(S.stMax|0,S.streak|0);S.streak=nextStreak();S.stMax=Math.max(S.stMax,S.streak);const r=DAILY[S.streak-1];S.coins+=r.c;if(r.l)S.lives+=1;if(r.inf)pass(1);S.lastDaily=today();tune([523,659,784]);closeModal();toast(rewardTxt(r));render()},
  reset:()=>modal(`<h2>${t('resetQ')}</h2><button class="btn" data-a="resetok">${t('yes')}</button><button class="btn w" data-a="mclose">${t('cancel')}</button>`),
- resetok:()=>{const l=S.lang;S=fresh();S.lang=l;closeModal();go('home')}
+ resetok:()=>{const l=S.lang,fg=S.frGot;S=fresh();S.lang=l;if(fg!==undefined)S.frGot=fg;closeModal();go('home')}
 };
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const f=A[el.dataset.a];if(f){e.preventDefault();try{tkClick(el.dataset)}catch(x){}f(el.dataset,el)}});
 document.addEventListener('click',e=>{if(e.target.id==='ov'&&!$('adc')&&!e.target.classList.contains('must'))closeModal()});
